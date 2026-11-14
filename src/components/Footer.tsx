@@ -15,6 +15,10 @@ export function Footer() {
   const t = useTranslations('footer');
   const edition = getEdition(year);
   const isArchivedEdition = edition !== undefined && !edition.isLive;
+  // legacy-stats years don't have their own donations/journey/finish-line/about
+  // routes yet, so none of the usual Site links or the bottom "about" link
+  // resolve. See .ai/tasks/active/historical-editions-and-site-pages.md.
+  const isLegacyStructure = edition?.structure === 'legacy-stats';
 
   const aboutHref = `/${year}/about`;
 
@@ -25,19 +29,24 @@ export function Footer() {
       : [{ external: true, href: MAIN_DONATION_URL, label: t('causeLinkDonate') }]),
   ];
 
-  const siteLinks = [
-    { href: `/${year}/donations/live`, label: t('siteLinkLiveDonations') },
-    { href: `/${year}/donations/search`, label: t('siteLinkSearch') },
-    { href: `/${year}/journey`, label: t('siteLinkJourney') },
-    { href: `/${year}/finish-line`, label: t('siteLinkFinishLine') },
-    { href: aboutHref, label: t('siteLinkAbout') },
-  ];
+  const siteLinks = isLegacyStructure
+    ? []
+    : [
+        { href: `/${year}/donations/live`, label: t('siteLinkLiveDonations') },
+        { href: `/${year}/donations/search`, label: t('siteLinkSearch') },
+        { href: `/${year}/journey`, label: t('siteLinkJourney') },
+        { href: `/${year}/finish-line`, label: t('siteLinkFinishLine') },
+        { href: aboutHref, label: t('siteLinkAbout') },
+      ];
 
   return (
     <Box as="footer" bg="fg" color="bg">
       <PageContainer>
         <Box py={{ base: 10, md: 12 }}>
-          <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>
+          <SimpleGrid
+            columns={{ base: 1, md: isLegacyStructure ? 2 : 3 }}
+            gap={{ base: 8, md: 10 }}
+          >
             {/* Brand */}
             <Stack gap={3}>
               <Text fontFamily="heading" fontSize="2xl" fontWeight={400} letterSpacing="-0.02em">
@@ -85,29 +94,31 @@ export function Footer() {
             </Stack>
 
             {/* Site */}
-            <Stack gap={3}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('siteHeading')}
-              </Text>
-              {siteLinks.map(({ href, label }) => (
-                <Link
-                  _hover={{ color: 'bg', textDecoration: 'none' }}
-                  asChild
-                  color="bg"
+            {isLegacyStructure ? null : (
+              <Stack gap={3}>
+                <Text
+                  color="fg.subtle"
+                  fontFamily="mono"
                   fontSize="sm"
-                  key={label}
-                  opacity={0.65}
+                  letterSpacing="widest"
+                  textTransform="uppercase"
                 >
-                  <NextLink href={href}>{label}</NextLink>
-                </Link>
-              ))}
-            </Stack>
+                  {t('siteHeading')}
+                </Text>
+                {siteLinks.map(({ href, label }) => (
+                  <Link
+                    _hover={{ color: 'bg', textDecoration: 'none' }}
+                    asChild
+                    color="bg"
+                    fontSize="sm"
+                    key={label}
+                    opacity={0.65}
+                  >
+                    <NextLink href={href}>{label}</NextLink>
+                  </Link>
+                ))}
+              </Stack>
+            )}
           </SimpleGrid>
 
           {/* Bottom rule */}
@@ -119,10 +130,14 @@ export function Footer() {
             pt={4}
           >
             <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>
-              <Link _hover={{ opacity: 1 }} asChild color="bg" textDecoration="none">
-                <NextLink href={aboutHref}>{t('about')}</NextLink>
-              </Link>
-              {' · '}
+              {isLegacyStructure ? null : (
+                <>
+                  <Link _hover={{ opacity: 1 }} asChild color="bg" textDecoration="none">
+                    <NextLink href={aboutHref}>{t('about')}</NextLink>
+                  </Link>
+                  {' · '}
+                </>
+              )}
               {t('disclaimer')}
             </Text>
             <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>

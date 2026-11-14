@@ -55,18 +55,24 @@ export function Header() {
     { href: donationsTopHref, labelKey: 'top' },
   ];
 
-  const allNavLinks = [
-    { href: homeHref, labelKey: 'home' },
-    { href: donationsLiveHref, labelKey: 'liveDonations' },
-    { href: donationsSearchHref, labelKey: 'searchDonations' },
-    { href: donationsTopHref, labelKey: 'topDonors' },
-    { href: journeyHref, labelKey: 'journey' },
-    { href: aboutCyclethonHref, labelKey: 'aboutCyclethon' },
-  ];
-
   const isDonationsActive = pathname.includes('/donations/');
   const edition = getEdition(year);
   const isArchivedEdition = edition !== undefined && !edition.isLive;
+  // legacy-stats years don't have a donations/journey/about-cyclethon route
+  // tree yet, so they get a minimal nav rather than links into pages that
+  // don't exist. See .ai/tasks/active/historical-editions-and-site-pages.md.
+  const isLegacyStructure = edition?.structure === 'legacy-stats';
+
+  const allNavLinks = isLegacyStructure
+    ? [{ href: homeHref, labelKey: 'home' }]
+    : [
+        { href: homeHref, labelKey: 'home' },
+        { href: donationsLiveHref, labelKey: 'liveDonations' },
+        { href: donationsSearchHref, labelKey: 'searchDonations' },
+        { href: donationsTopHref, labelKey: 'topDonors' },
+        { href: journeyHref, labelKey: 'journey' },
+        { href: aboutCyclethonHref, labelKey: 'aboutCyclethon' },
+      ];
 
   return (
     <Box as="header" borderBottomWidth="1px" px={{ base: 4, md: 8 }} py={3}>
@@ -115,23 +121,27 @@ export function Header() {
             {t('home')}
           </NavLink>
 
-          {/* Donations group */}
-          <NavLink active={isDonationsActive} href={donationsLiveHref}>
-            {t('donations')}
-          </NavLink>
-          {isDonationsActive
-            ? donationNavLinks.map(({ href, labelKey }) => (
-                <NavLink active={pathname.startsWith(href)} href={href} key={href} sub>
+          {isLegacyStructure ? null : (
+            <>
+              {/* Donations group */}
+              <NavLink active={isDonationsActive} href={donationsLiveHref}>
+                {t('donations')}
+              </NavLink>
+              {isDonationsActive
+                ? donationNavLinks.map(({ href, labelKey }) => (
+                    <NavLink active={pathname.startsWith(href)} href={href} key={href} sub>
+                      {t(labelKey)}
+                    </NavLink>
+                  ))
+                : null}
+
+              {standaloneNavLinks.map(({ href, labelKey }) => (
+                <NavLink active={pathname.startsWith(href)} href={href} key={href}>
                   {t(labelKey)}
                 </NavLink>
-              ))
-            : null}
-
-          {standaloneNavLinks.map(({ href, labelKey }) => (
-            <NavLink active={pathname.startsWith(href)} href={href} key={href}>
-              {t(labelKey)}
-            </NavLink>
-          ))}
+              ))}
+            </>
+          )}
         </HStack>
 
         <Spacer display={{ base: 'flex', md: 'none' }} />

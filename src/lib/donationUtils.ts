@@ -123,3 +123,21 @@ export function getTotalRaisedUSD(stats: DonationsStats): number {
     (getLastDailyTotal(stats)?.cumulative_by_currency?.USD?.amount_cent ?? 0) / 100
   );
 }
+
+export interface DailyCumulativePoint {
+  cumulative: number;
+  date: string;
+}
+
+// Cumulative USD total per calendar date, in chronological order. Deliberately
+// keyed by the raw date string rather than an event "Day N": mapping to day
+// numbers needs each edition's event date range, which isn't confirmed for
+// 2022-2025 yet (see .ai/tasks/active/historical-editions-and-site-pages.md).
+export function getDailyCumulativeUSD(stats: DonationsStats): DailyCumulativePoint[] {
+  return stats.stats.daily_totals
+    .filter((entry) => entry.cumulative_by_currency.USD)
+    .map((entry) => ({
+      cumulative: Math.floor(entry.cumulative_by_currency.USD.amount_cent / 100),
+      date: entry.date,
+    }));
+}

@@ -81,6 +81,14 @@ sourced separately. See Phase A's checklist.
 - JA translation and any missing image assets are backfilled once content for
   a given page is actually finalized, not built bilingually/fully-asseted
   from the start.
+- **`Header`/`Footer` branch on `structure`, discovered 2026-11-14**: both
+  hardcoded nav links assuming the `full-2026` route shape for any year
+  (`/donations/live`, `/journey`, `/finish-line`, `/about-cyclethon`,
+  `/about`), none of which exist yet for `legacy-stats` years. Fixed by
+  branching both on `getEdition(year)?.structure === 'legacy-stats'` to a
+  minimal nav (home link only, no "Site" footer column) rather than forking
+  separate components, per ADR 0001's own stated condition for when to
+  refork them.
 
 ## Phases
 
@@ -89,8 +97,18 @@ sourced separately. See Phase A's checklist.
 - [x] Verify what donation data exists per edition — done 2026-10-11 (see
       Context): full ledger + aggregate stats confirmed present for all four
       editions on R2.
+- [x] Design/build the `legacy-stats` template tier's edition overview page,
+      done 2026-11-14 (`LegacyEditionOverview.tsx`, shared across 2022-2025
+      per ADR 0001). Built ahead of the content inventory since it only
+      needed to render donation data (confirmed present) plus optional
+      sections that each omit themselves cleanly when their content is
+      absent, which is the shape it needs regardless of how much of the
+      inventory below ever arrives. Per-edition content slots in for later
+      via `src/lib/editionContent.ts`, one entry per year, all fields
+      optional and currently empty.
+- [x] Wire `/${year}/page.tsx` for 2022-2025 to it, done 2026-11-14.
 - [ ] **Content inventory, per edition (2022-2025) — none of this is
-      confirmed to exist anywhere yet, gather before designing the page:**
+      confirmed to exist anywhere yet, gather to finish the page:**
   - [ ] Event start/end date range (not recorded in either repo, see
         Context — needed before per-day journal pages can even be
         scaffolded, since it's the only way to map "day N" to a calendar
@@ -103,9 +121,6 @@ sourced separately. See Phase A's checklist.
         legacy editions warrant, given the "don't spend too much time on
         these" steer).
   - [ ] Photos (`public/images/` currently only has a `2026/` folder).
-- [ ] Design/build the `legacy-stats` template tier's edition overview page
-      (already named in `editions.ts`'s `TemplateTier`, not yet built).
-- [ ] Wire `/${year}/page.tsx` for 2022-2025 to it.
 
 ### Phase B — Daily journal pages for 2022-2025
 
@@ -123,16 +138,21 @@ sourced separately. See Phase A's checklist.
       `/stats/donation-war`: dropped entirely, or folded into the 1-pager as
       static sections. `/2026/donations/live` is dropped per the decision
       above.
-- [ ] Split `editions.ts`'s tier field into a structure axis (2026 moves to
-      `legacy-stats`-shaped structure) and a theme axis (2026 keeps its own
-      theme), per the Decisions made above.
+- [x] Split `editions.ts`'s tier field into a structure axis (`structure:
+'legacy-stats' | 'full-2026'`) and a theme axis (`theme: 'legacy' |
+'cyclethon-5'`), done 2026-11-14, ahead of this phase since it's pure
+      registry schema, not content-gated. 2026 stays `structure: 'full-2026'`
+      for now; this phase is still what actually moves it to `legacy-stats`.
 - [ ] Convert `cyclethonHistory.ts`'s Cyclethon 5 entry from the dynamic
       `buildCyclethon5Totals()` to a static array, matching editions 1-4
       (carried from `year-scoped-editions.md` Phase 3).
 - [ ] Re-add the "view previous edition" link (`AboutCyclethonContent`,
       footer) now that it's meaningful again (carried from Phase 3).
 - [ ] Re-add `ArchivedEditionBanner` to 2026's pages, adapted to whatever
-      template this phase ends up building (carried from Phase 3).
+      template this phase ends up building (carried from Phase 3). Already
+      wired into the new 2022-2025 layouts as of 2026-11-14 (those are
+      genuinely archived today), so 2026's version just needs the same
+      treatment once this phase converts its tree.
 - [ ] Replace remaining hardcoded "2026"/"Cyclethon 5" strings (layout
       metadata, hero, progress components, translations) with reads from the
       registry, for whatever stays shared across years (carried from
@@ -225,5 +245,9 @@ section just isn't it yet.
 
 ## Next step
 
-Work Phase A's content inventory checklist per edition (2022-2025), start
-with the event date ranges since Phase B can't be scoped without them.
+`/2022`-`/2025` now render real donation data behind a shared
+`legacy-stats` template (2026-11-14); work Phase A's content inventory
+checklist per edition (2022-2025) next, starting with the event date ranges
+since Phase B can't be scoped without them. Content fields slot into
+`src/lib/editionContent.ts` as they're confirmed, no further code changes
+needed per field.

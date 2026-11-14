@@ -1,8 +1,16 @@
 // One entry per Cyclethon. Bookkeeping for which years exist, which are
-// live, and which presentation tier each uses — see
+// live, and which presentation each uses, see
 // .ai/tasks/active/year-scoped-editions.md for the architecture this
 // supports.
-export type TemplateTier = 'full-2026' | 'legacy-stats';
+//
+// `structure` and `theme` are independent axes (split from a single
+// `templateTier` per .ai/tasks/active/historical-editions-and-site-pages.md):
+// structure is the page shape (legacy 1-pager/journal vs. the full live-era
+// tree), theme is the visual skin. 2022-2025 share both; 2026 keeps its own
+// theme even once (if ever) it moves to the legacy structure, so a future
+// theme change for one doesn't retroactively reskin the other.
+export type Structure = 'full-2026' | 'legacy-stats';
+export type Theme = 'cyclethon-5' | 'legacy';
 
 export interface Edition {
   dayCount: number;
@@ -12,7 +20,8 @@ export interface Edition {
   // and its archived data, parallel to tiltifyUrl.
   eventKey: string;
   isLive: boolean;
-  templateTier: TemplateTier;
+  structure: Structure;
+  theme: Theme;
   // Unconfirmed for past editions; only set where verified (see MAIN_DONATION_URL).
   tiltifyUrl?: string;
   year: number;
@@ -24,7 +33,8 @@ export const EDITIONS: Edition[] = [
     editionNumber: 1,
     eventKey: 'cyclethon-1',
     isLive: false,
-    templateTier: 'legacy-stats',
+    structure: 'legacy-stats',
+    theme: 'legacy',
     year: 2022,
   },
   {
@@ -32,7 +42,8 @@ export const EDITIONS: Edition[] = [
     editionNumber: 2,
     eventKey: 'cyclethon-2',
     isLive: false,
-    templateTier: 'legacy-stats',
+    structure: 'legacy-stats',
+    theme: 'legacy',
     year: 2023,
   },
   {
@@ -40,7 +51,8 @@ export const EDITIONS: Edition[] = [
     editionNumber: 3,
     eventKey: 'cyclethon-3',
     isLive: false,
-    templateTier: 'legacy-stats',
+    structure: 'legacy-stats',
+    theme: 'legacy',
     year: 2024,
   },
   {
@@ -48,7 +60,8 @@ export const EDITIONS: Edition[] = [
     editionNumber: 4,
     eventKey: 'cyclethon-4',
     isLive: false,
-    templateTier: 'legacy-stats',
+    structure: 'legacy-stats',
+    theme: 'legacy',
     year: 2025,
   },
   {
@@ -56,7 +69,8 @@ export const EDITIONS: Edition[] = [
     editionNumber: 5,
     eventKey: 'cyclethon-5',
     isLive: false,
-    templateTier: 'full-2026',
+    structure: 'full-2026',
+    theme: 'cyclethon-5',
     tiltifyUrl: 'https://tiltify.com/@cdawgva/cyclethon-5',
     year: 2026,
   },

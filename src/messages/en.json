@@ -374,5 +374,16 @@
     "bannerBody": "This is a frozen record of the {year} campaign. It no longer updates.",
     "bannerTitle": "Archived: Cyclethon {editionNumber}",
     "bannerViewCurrent": "View the current campaign"
+  },
+  "legacyEdition": {
+    "chartHeading": "Daily total",
+    "goalHeading": "Goal",
+    "highlightsHeading": "Highlights",
+    "newsHeading": "News coverage",
+    "photosHeading": "Photos",
+    "raisedHeading": "Raised",
+    "recapVideoHeading": "Recap video",
+    "routeMapHeading": "Route",
+    "title": "Cyclethon {editionNumber}, {year}"
   }
 }

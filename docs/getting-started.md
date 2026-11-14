@@ -98,6 +98,12 @@ Used only for `npm run snapshot`. Not wired into the test suite — just a Node 
 ```
 src/
   app/                          # Next.js App Router
+    2022/                       # Cyclethon 1 legacy-stats 1-pager (shares LegacyEditionOverview)
+      layout.tsx                # This year's own Header/Footer + ArchivedEditionBanner
+      page.tsx
+    2023/                       # Cyclethon 2 legacy-stats 1-pager, same shape as 2022/
+    2024/                       # Cyclethon 3 legacy-stats 1-pager, same shape as 2022/
+    2025/                       # Cyclethon 4 legacy-stats 1-pager, same shape as 2022/
     2026/                       # This edition's real implementation of every route
       layout.tsx                # This year's own Header/Footer (nav links point at /2026/...)
       about/
@@ -144,7 +150,8 @@ src/
   lib/                          # Pure utilities, data, and type definitions
     types.ts
     constants.ts
-    editions.ts                 # Registry of Cyclethon years, live flag, template tier
+    editions.ts                 # Registry of Cyclethon years, live flag, structure/theme axes
+    editionContent.ts           # Optional recap/route/news/highlights/photos content, per legacy year
     theme.ts
     journey-data.ts             # Static per-day journey data
     donations-emitter.ts        # In-memory SSE event emitter
