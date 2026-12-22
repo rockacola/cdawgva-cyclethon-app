@@ -8,7 +8,7 @@ export const DONATIONS_STATS_FILE = 'donations-stats.json';
 
 // eventKey-prefixed R2 paths for an archived edition's frozen data snapshot,
 // written by the cdawgva-cyclethon pipeline's archive-event.ts into the
-// shared `cdawgva` bucket. See .ai/tasks/active/year-scoped-editions.md.
+// shared `cdawgva` bucket. See docs/adr/0001-year-scoped-editions.md.
 export function getArchivedDonationsUrl(eventKey: string): string {
   return `${R2_BASE_URL}/${eventKey}/${DONATIONS_FILE}`;
 }

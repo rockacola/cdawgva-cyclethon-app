@@ -126,4 +126,3 @@ a real route tree to link to, is undecided.
 - `/about` and `/about-cyclethon` are provisionally year-scoped but
   expected to move; anything that assumes they stay under `/${year}/...`
   should stay easy to change.
-- The full phased plan lives in `.ai/tasks/active/year-scoped-editions.md`.

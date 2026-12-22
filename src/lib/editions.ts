@@ -1,12 +1,11 @@
 // One entry per Cyclethon. Bookkeeping for which years exist, which are
 // live, and which presentation each uses, see
-// .ai/tasks/active/year-scoped-editions.md for the architecture this
+// docs/adr/0001-year-scoped-editions.md for the architecture this
 // supports.
 //
 // `structure` and `theme` are independent axes (split from a single
-// `templateTier` per .ai/tasks/active/historical-editions-and-site-pages.md):
-// structure is the page shape (legacy 1-pager/journal vs. the full live-era
-// tree), theme is the visual skin. 2022-2025 share both; 2026 keeps its own
+// `templateTier`): structure is the page shape (legacy 1-pager/journal vs. the
+// full live-era tree), theme is the visual skin. 2022-2025 share both; 2026 keeps its own
 // theme even once (if ever) it moves to the legacy structure, so a future
 // theme change for one doesn't retroactively reskin the other.
 export type Structure = 'full-2026' | 'legacy-stats';

@@ -4,6 +4,10 @@ A real-time donation tracker built for the [CDawgVA Cyclethon 5](https://tiltify
 
 Built with **Next.js 15**, **React 19**, **Chakra UI v3**, and **TypeScript**. Supports English and Japanese with timezone-aware formatting.
 
+## Why this exists
+
+CDawgVA's Cyclethons raise money for the Immune Deficiency Foundation. Tiltify's own page shows a total, but not the day-by-day picture. This site gives donors and viewers a place to follow progress during the ride (the route, daily totals, who is donating) and to look back at earlier editions. The copy stays plain and factual because the cause does not need dressing up.
+
 ## Demo
 
 **Live site:** [cdawgva-cyclethon.vercel.app](https://cdawgva-cyclethon.vercel.app/)

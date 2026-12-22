@@ -132,7 +132,7 @@ export interface DailyCumulativePoint {
 // Cumulative USD total per calendar date, in chronological order. Deliberately
 // keyed by the raw date string rather than an event "Day N": mapping to day
 // numbers needs each edition's event date range, which isn't confirmed for
-// 2022-2025 yet (see .ai/tasks/active/historical-editions-and-site-pages.md).
+// 2022-2025 yet.
 export function getDailyCumulativeUSD(stats: DonationsStats): DailyCumulativePoint[] {
   return stats.stats.daily_totals
     .filter((entry) => entry.cumulative_by_currency.USD)

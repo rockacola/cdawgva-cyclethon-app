@@ -17,7 +17,7 @@ export function Footer() {
   const isArchivedEdition = edition !== undefined && !edition.isLive;
   // legacy-stats years don't have their own donations/journey/finish-line/about
   // routes yet, so none of the usual Site links or the bottom "about" link
-  // resolve. See .ai/tasks/active/historical-editions-and-site-pages.md.
+  // resolve.
   const isLegacyStructure = edition?.structure === 'legacy-stats';
 
   const aboutHref = `/${year}/about`;

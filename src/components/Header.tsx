@@ -60,7 +60,7 @@ export function Header() {
   const isArchivedEdition = edition !== undefined && !edition.isLive;
   // legacy-stats years don't have a donations/journey/about-cyclethon route
   // tree yet, so they get a minimal nav rather than links into pages that
-  // don't exist. See .ai/tasks/active/historical-editions-and-site-pages.md.
+  // don't exist.
   const isLegacyStructure = edition?.structure === 'legacy-stats';
 
   const allNavLinks = isLegacyStructure
