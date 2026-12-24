@@ -67,6 +67,12 @@ Right now `/2026/...` fetches the same live R2/Tiltify data as any current year'
 
 ---
 
+## Data audit
+
+`src/lib/audit/` holds pure TypeScript checks over the app's data: EN/JA message parity (`translation.ts`), journey translation and structure (`journey.ts`), registry and R2 stats consistency (`registry.ts`), and the coverage matrix of editions by content slot (`coverage.ts`). Each returns findings (`{ area, severity, where, message }`) and takes plain data, with no React and no value imports from the rest of the app, so `npm run test` runs them under `node:test` without a bundler. The `/data` pages that render them come later, see `docs/adr/0002-data-audit-and-data-pages.md`.
+
+---
+
 ## Provider tree
 
 The root layout wraps the app in four providers (innermost first):

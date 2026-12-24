@@ -36,13 +36,14 @@ Open `http://localhost:3000`. Next.js hot-reloads on file save.
 npm run dev             # local development server
 npm run build           # production build
 npm run start           # serve the production build locally
+npm run test            # unit tests for the data audit layer (node:test, no extra dependency)
 npm run typecheck       # check TypeScript types without building
 npm run typecheck:cy    # check Cypress TypeScript types
 npm run lint            # report ESLint issues
 npm run lint:fix        # auto-fix ESLint issues
 npm run format          # auto-format all files with Prettier
 npm run format:check    # check formatting without writing
-npm run check           # format + lint:fix + typecheck + typecheck:cy (run before committing)
+npm run check           # format + lint:fix + typecheck + typecheck:cy + test (run before committing)
 npm run cy:open         # open Cypress Test Runner
 npm run cy:run          # run Cypress tests
 npm run cy:run:headless # run Cypress tests headless
@@ -152,6 +153,7 @@ src/
     constants.ts
     editions.ts                 # Registry of Cyclethon years, live flag, structure/theme axes
     editionContent.ts           # Optional recap/route/news/highlights/photos content, per legacy year
+    audit/                      # Pure data audit checks and coverage matrix, with node:test tests (ADR 0002)
     theme.ts
     journey-data.ts             # Static per-day journey data
     donations-emitter.ts        # In-memory SSE event emitter
