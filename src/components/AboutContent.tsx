@@ -80,24 +80,9 @@ export function AboutContent() {
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '4xl', md: '6xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '4xl', md: '6xl' }} textStyle="display">
           {t('title')}
         </Text>
         <Text

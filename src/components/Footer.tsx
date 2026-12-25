@@ -42,16 +42,10 @@ export function Footer() {
           <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>
             {/* Brand */}
             <Stack gap={3}>
-              <Text fontFamily="heading" fontSize="2xl" fontWeight={400} letterSpacing="-0.02em">
+              <Text fontSize="2xl" fontWeight={400} textStyle="heading">
                 CDawgVA Cyclethon
               </Text>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
+              <Text color="fg.subtle" textStyle="labelLarge">
                 {t('brandTagline')}
               </Text>
               <Text color="bg" fontSize="xs" lineHeight={1.6} opacity={0.6}>
@@ -61,13 +55,7 @@ export function Footer() {
 
             {/* The Cause */}
             <Stack gap={3}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
+              <Text color="fg.subtle" textStyle="labelLarge">
                 {t('causeHeading')}
               </Text>
               {causeLinks.map(({ href, label }) => (
@@ -86,13 +74,7 @@ export function Footer() {
 
             {/* Site */}
             <Stack gap={3}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
+              <Text color="fg.subtle" textStyle="labelLarge">
                 {t('siteHeading')}
               </Text>
               {siteLinks.map(({ href, label }) => (
@@ -118,10 +100,10 @@ export function Footer() {
             mt={{ base: 8, md: 10 }}
             pt={4}
           >
-            <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>
+            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="captionLarge">
               {t('disclaimer')}
             </Text>
-            <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>
+            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="captionLarge">
               v{process.env.APP_VERSION}
             </Text>
           </HStack>

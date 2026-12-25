@@ -59,44 +59,12 @@ export function DonationWarTable({ type, donations, maxCount }: Props) {
     <Table.Root borderRadius="0" data-testid="DonationWarTable" size="sm" variant="outline">
       <Table.Header bg="bg.subtle">
         <Table.Row>
-          <Table.ColumnHeader
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textAlign="center"
-            textTransform="uppercase"
-            w={10}
-          />
-          <Table.ColumnHeader
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {typeLabel}
-          </Table.ColumnHeader>
-          <Table.ColumnHeader
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textAlign="right"
-            textTransform="uppercase"
-            width="80px"
-          >
+          <Table.ColumnHeader textAlign="center" textStyle="labelMuted" w={10} />
+          <Table.ColumnHeader textStyle="labelMuted">{typeLabel}</Table.ColumnHeader>
+          <Table.ColumnHeader textAlign="right" textStyle="labelMuted" width="80px">
             {t('count')}
           </Table.ColumnHeader>
-          <Table.ColumnHeader
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textAlign="right"
-            textTransform="uppercase"
-            width="120px"
-          >
+          <Table.ColumnHeader textAlign="right" textStyle="labelMuted" width="120px">
             {t('total')}
           </Table.ColumnHeader>
         </Table.Row>

@@ -29,7 +29,7 @@ export function YouTubeThumbnail({ alt, quality = 'standard', sizes, videoId }: 
     <Box
       aspectRatio={16 / 9}
       bg="bg.muted"
-      borderRadius="2px"
+      borderRadius="media"
       data-testid="YouTubeThumbnail"
       overflow="hidden"
       position="relative"

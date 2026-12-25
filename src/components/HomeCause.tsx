@@ -21,11 +21,11 @@ export function HomeCause() {
         <Text
           as="h2"
           color="fg"
-          fontFamily="heading"
           fontSize={{ base: '3xl', md: '4xl', lg: '5xl' }}
           fontWeight={400}
           letterSpacing="-0.03em"
           lineHeight={1.05}
+          textStyle="body"
         >
           {t('heading')}
         </Text>
@@ -59,7 +59,7 @@ export function HomeCause() {
       <Box
         _hover={{ filter: 'opacity(0.9)' }}
         aspectRatio={1 / 1}
-        borderRadius="2px"
+        borderRadius="media"
         filter="opacity(0.85)"
         overflow="hidden"
         position="relative"

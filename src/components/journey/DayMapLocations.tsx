@@ -47,13 +47,10 @@ export function DayMapLocations({ locations }: Props) {
               borderWidth="1px"
               color={isTerminal ? 'accent' : 'fg.subtle'}
               display="inline-block"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="wide"
               px={2}
               py={0.5}
               textAlign="center"
-              textTransform="uppercase"
+              textStyle="labelWide"
             >
               {categoryLabel}
             </Box>
@@ -66,32 +63,21 @@ export function DayMapLocations({ locations }: Props) {
               {loc.googleMapsUrl || loc.websiteUrl || loc.socials?.length ? (
                 <Flex flexWrap="wrap" gap={3} mt={1}>
                   {loc.googleMapsUrl ? (
-                    <ExternalLink
-                      color="fg.subtle"
-                      fontFamily="mono"
-                      fontSize="xs"
-                      href={loc.googleMapsUrl}
-                    >
+                    <ExternalLink color="fg.subtle" href={loc.googleMapsUrl} textStyle="caption">
                       {t('googleMaps')}
                     </ExternalLink>
                   ) : null}
                   {loc.websiteUrl ? (
-                    <ExternalLink
-                      color="fg.subtle"
-                      fontFamily="mono"
-                      fontSize="xs"
-                      href={loc.websiteUrl}
-                    >
+                    <ExternalLink color="fg.subtle" href={loc.websiteUrl} textStyle="caption">
                       {t('website')}
                     </ExternalLink>
                   ) : null}
                   {loc.socials?.map((social) => (
                     <ExternalLink
                       color="fg.subtle"
-                      fontFamily="mono"
-                      fontSize="xs"
                       href={social.url}
                       key={social.url}
+                      textStyle="caption"
                     >
                       {social.platform}
                     </ExternalLink>

@@ -78,14 +78,10 @@ export function DonationWarsSummary() {
           t('donationWarsShare'),
         ].map((col, i) => (
           <Text
-            color="fg.subtle"
             display={i === 3 ? { base: 'none', sm: 'block' } : undefined}
-            fontFamily="mono"
-            fontSize="xs"
             key={col}
-            letterSpacing="widest"
             textAlign={i === 2 ? 'right' : 'left'}
-            textTransform="uppercase"
+            textStyle="labelMuted"
           >
             {col}
           </Text>
@@ -111,11 +107,11 @@ export function DonationWarsSummary() {
             px={5}
             py={3.5}
           >
-            <Text color="accent" fontFamily="mono" fontSize="xs" letterSpacing="wide">
+            <Text color="accent" textStyle="captionWide">
               {row.dayLabel}
             </Text>
             <Text fontSize="sm">{row.title}</Text>
-            <Text fontFamily="mono" fontSize="xs" textAlign="right">
+            <Text textAlign="right" textStyle="caption">
               {formatted}
             </Text>
             <Box

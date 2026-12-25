@@ -1,4 +1,4 @@
-import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
+import { createSystem, defaultConfig, defineConfig, defineRecipe } from '@chakra-ui/react';
 
 // The Ledger palette
 const L = {
@@ -23,9 +23,225 @@ const L = {
   darkRuleStrong: '#564540',
 };
 
+// Named styles. Phase A of docs/adr/0003-visual-direction.md: the values equal the look the
+// components had before they were named, so changing the look later is a change in this file.
+const buttonRecipe = defineRecipe({
+  variants: {
+    variant: {
+      accent: {
+        _hover: { opacity: 0.85 },
+        bg: 'accent',
+        color: 'white',
+      },
+    },
+  },
+});
+
 const config = defineConfig({
   theme: {
+    layerStyles: {
+      // A bordered box with 1px rules
+      card: {
+        value: {
+          borderColor: 'border',
+          borderWidth: '1px',
+          padding: '5',
+        },
+      },
+      // A card that reacts to the pointer (same as card until the look changes)
+      cardInteractive: {
+        value: {
+          borderColor: 'border',
+          borderWidth: '1px',
+          padding: '5',
+        },
+      },
+      // A filled call to action
+      accentSolid: {
+        value: {
+          background: 'accent',
+          color: 'white',
+        },
+      },
+      // Menus, popovers and tooltips
+      panel: {
+        value: {
+          background: 'bg',
+          borderRadius: 'panel',
+          borderWidth: '1px',
+        },
+      },
+      // A filter or selector pill
+      chip: {
+        value: {
+          background: 'transparent',
+          borderColor: 'border',
+          borderRadius: 'pill',
+          borderWidth: '1px',
+          color: 'fg.muted',
+          paddingBlock: '1',
+          paddingInline: '3',
+        },
+      },
+      chipActive: {
+        value: {
+          background: 'accent',
+          borderColor: 'accent',
+          borderRadius: 'pill',
+          borderWidth: '1px',
+          color: 'bg',
+          paddingBlock: '1',
+          paddingInline: '3',
+        },
+      },
+    },
+    textStyles: {
+      // Large figures, serif with tight tracking. Size stays on the element
+      display: {
+        value: {
+          fontFamily: 'heading',
+          fontWeight: '400',
+          letterSpacing: '-0.03em',
+          lineHeight: '0.95',
+        },
+      },
+      title: {
+        value: {
+          fontFamily: 'heading',
+          letterSpacing: '-0.03em',
+          lineHeight: '1',
+        },
+      },
+      heading: {
+        value: {
+          fontFamily: 'heading',
+          letterSpacing: '-0.02em',
+        },
+      },
+      headingTight: {
+        value: {
+          fontFamily: 'heading',
+          letterSpacing: '-0.02em',
+          lineHeight: '1',
+        },
+      },
+      headingSoft: {
+        value: {
+          fontFamily: 'heading',
+          letterSpacing: '-0.01em',
+        },
+      },
+      // Serif face with no tracking of its own (small figures and names)
+      body: {
+        value: {
+          fontFamily: 'heading',
+        },
+      },
+      // Small monospace captions
+      caption: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'xs',
+        },
+      },
+      captionWide: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'xs',
+          letterSpacing: 'wide',
+        },
+      },
+      captionLarge: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'sm',
+        },
+      },
+      // Uppercase monospace labels. Not named label: Chakra ships a label text style of its own
+      sectionLabel: {
+        value: {
+          color: 'accent',
+          fontFamily: 'mono',
+          fontSize: 'xs',
+          letterSpacing: 'widest',
+          textTransform: 'uppercase',
+        },
+      },
+      labelCaps: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'xs',
+          letterSpacing: 'widest',
+          textTransform: 'uppercase',
+        },
+      },
+      labelMuted: {
+        value: {
+          color: 'fg.subtle',
+          fontFamily: 'mono',
+          fontSize: 'xs',
+          letterSpacing: 'widest',
+          textTransform: 'uppercase',
+        },
+      },
+      labelWide: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'xs',
+          letterSpacing: 'wide',
+          textTransform: 'uppercase',
+        },
+      },
+      labelStrong: {
+        value: {
+          fontSize: 'xs',
+          fontWeight: 'semibold',
+          letterSpacing: 'wide',
+          textTransform: 'uppercase',
+        },
+      },
+      wordmark: {
+        value: {
+          fontSize: 'sm',
+          fontWeight: 'semibold',
+          textTransform: 'uppercase',
+        },
+      },
+      labelLarge: {
+        value: {
+          fontFamily: 'mono',
+          fontSize: 'sm',
+          letterSpacing: 'widest',
+          textTransform: 'uppercase',
+        },
+      },
+      ui: {
+        value: {
+          fontFamily: 'heading',
+          fontSize: 'sm',
+          fontWeight: '500',
+        },
+      },
+      numeric: {
+        value: {
+          fontFamily: 'mono',
+        },
+      },
+    },
+    recipes: {
+      button: buttonRecipe,
+    },
     tokens: {
+      radii: {
+        // Current values: Chakra's sm is 4px, the literal radii were 2px. Phase B sets the real scale
+        badge: { value: '2px' },
+        card: { value: '4px' },
+        control: { value: '4px' },
+        embed: { value: '4px' },
+        media: { value: '2px' },
+        panel: { value: '2px' },
+        pill: { value: '9999px' },
+      },
       fonts: {
         heading: { value: 'var(--font-playfair), "Playfair Display", Georgia, serif' },
         mono: { value: 'var(--font-mono), "JetBrains Mono", ui-monospace, Menlo, monospace' },

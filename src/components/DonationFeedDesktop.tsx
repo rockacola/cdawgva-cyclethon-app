@@ -55,13 +55,12 @@ export function DonationFeedDesktop({ donations }: Props) {
             {/* Amount */}
             <Text
               color={isLarge ? 'accent' : 'fg'}
-              fontFamily="heading"
               fontSize={isLarge ? '2xl' : 'lg'}
               fontVariantNumeric="tabular-nums"
-              letterSpacing="-0.01em"
+              textStyle="headingSoft"
             >
               {whole}
-              <Span color="fg.subtle" fontFamily="heading" fontSize="sm">
+              <Span color="fg.subtle" fontSize="sm" textStyle="body">
                 {cents}
               </Span>
             </Text>
@@ -79,13 +78,7 @@ export function DonationFeedDesktop({ donations }: Props) {
             </Box>
 
             {/* Time */}
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="wide"
-              textAlign="right"
-            >
+            <Text color="fg.subtle" textAlign="right" textStyle="captionWide">
               <RelativeTime timestamp={d.completed_at} />
               <br />
               <DonationTime timestamp={d.completed_at} />

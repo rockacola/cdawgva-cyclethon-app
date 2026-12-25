@@ -10,14 +10,7 @@ import type { LegacyEditionContent } from '@/lib/editionContent';
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <Heading
-      color="fg.subtle"
-      fontFamily="mono"
-      fontSize="sm"
-      letterSpacing="widest"
-      mb={3}
-      textTransform="uppercase"
-    >
+    <Heading color="fg.subtle" mb={3} textStyle="labelLarge">
       {children}
     </Heading>
   );
@@ -58,7 +51,7 @@ export function LegacyEditionSections({ content }: Props) {
           <Stack gap={2}>
             {content.highlights.map((highlight) => (
               <Text key={highlight.day}>
-                <Text as="span" color="fg.subtle" fontFamily="mono">
+                <Text as="span" color="fg.subtle" textStyle="numeric">
                   {highlight.day}
                 </Text>{' '}
                 {highlight.text}
@@ -75,7 +68,7 @@ export function LegacyEditionSections({ content }: Props) {
             {content.photos.map((src) => (
               <Box
                 aspectRatio={1}
-                borderRadius="2px"
+                borderRadius="media"
                 key={src}
                 overflow="hidden"
                 position="relative"

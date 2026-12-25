@@ -47,7 +47,7 @@ export function DayNav({ availableDaySlugs, days }: Props) {
           if (!hasData) {
             return (
               <Box
-                borderRadius="sm"
+                borderRadius="control"
                 cursor="not-allowed"
                 key={slug}
                 opacity={0.35}
@@ -70,7 +70,7 @@ export function DayNav({ availableDaySlugs, days }: Props) {
               _hover={{ bg: 'bg.subtle', color: 'fg', textDecoration: 'none' }}
               asChild
               bgColor={isActive ? 'bg.subtle' : undefined}
-              borderRadius="sm"
+              borderRadius="control"
               color={isActive ? 'fg' : 'fg.muted'}
               display="block"
               fontWeight={isActive ? 'semibold' : 'normal'}

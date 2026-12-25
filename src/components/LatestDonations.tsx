@@ -55,20 +55,11 @@ export function LatestDonations({ donations }: Props) {
             <Box
               _hover={{ borderColor: 'accent', color: 'fg' }}
               as="button"
-              bg={isActive ? 'accent' : 'transparent'}
-              borderColor={isActive ? 'accent' : 'border'}
-              borderRadius="full"
-              borderWidth="1px"
-              color={isActive ? 'bg' : 'fg.muted'}
               cursor="pointer"
-              fontFamily="mono"
-              fontSize="xs"
               key={key}
-              letterSpacing="widest"
+              layerStyle={isActive ? 'chipActive' : 'chip'}
               onClick={() => setActiveFilter(key)}
-              px={3}
-              py={1}
-              textTransform="uppercase"
+              textStyle="labelCaps"
               transition="all 0.12s"
             >
               {label}
@@ -86,10 +77,9 @@ export function LatestDonations({ donations }: Props) {
             borderBottomColor="accent"
             borderBottomWidth="1px"
             color="fg"
-            fontFamily="mono"
-            fontSize="xs"
             pb={0.5}
             textDecoration="none"
+            textStyle="caption"
           >
             <NextLink href={`/${year}/donations/search`}>{t('viewAll')} →</NextLink>
           </Link>

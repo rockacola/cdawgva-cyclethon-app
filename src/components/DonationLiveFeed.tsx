@@ -132,25 +132,10 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
 
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '5xl', md: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
           <Box as="em" color="accent" fontStyle="italic">
             {t('headlineAccent')}
@@ -179,36 +164,14 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
         <Flex align="center" flexWrap="wrap" gap={8}>
           <Flex align="center" gap={2.5}>
             <LiveDot active={isConnected} />
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              textTransform="uppercase"
-            >
-              {isConnected ? t('connected') : t('disconnected')}
-            </Text>
+            <Text textStyle="labelMuted">{isConnected ? t('connected') : t('disconnected')}</Text>
           </Flex>
           <Box flex={1} />
           {campaignFact ? (
             <>
               <Box textAlign="right">
-                <Text
-                  color="fg.subtle"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  letterSpacing="widest"
-                  textTransform="uppercase"
-                >
-                  {t('totalRaised')}
-                </Text>
-                <Text
-                  fontFamily="heading"
-                  fontSize="2xl"
-                  letterSpacing="-0.02em"
-                  lineHeight={1}
-                  mt={1}
-                >
+                <Text textStyle="labelMuted">{t('totalRaised')}</Text>
+                <Text fontSize="2xl" mt={1} textStyle="headingTight">
                   {raisedWhole}
                 </Text>
               </Box>
@@ -228,15 +191,7 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
           <Box order={{ base: 1, md: 0 }}>
             <Flex align="center" gap={3} mb={5}>
               <Box bg="accent" flexShrink={0} h="1px" w={5} />
-              <Text
-                color="accent"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('feedLabel')}
-              </Text>
+              <Text textStyle="sectionLabel">{t('feedLabel')}</Text>
             </Flex>
             <DonationFeed donations={donations} />
             <Text color="fg.subtle" fontSize="xs" mt={6}>
@@ -250,30 +205,14 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
               <Box borderBottomWidth="1px" borderColor="border" p={5}>
                 <Flex align="center" gap={3} mb={4}>
                   <Box bg="accent" flexShrink={0} h="1px" w={5} />
-                  <Text
-                    color="accent"
-                    fontFamily="mono"
-                    fontSize="xs"
-                    letterSpacing="widest"
-                    textTransform="uppercase"
-                  >
-                    {t('activityLabel')}
-                  </Text>
+                  <Text textStyle="sectionLabel">{t('activityLabel')}</Text>
                 </Flex>
                 <DonationActivityChart />
               </Box>
               <Box p={5}>
                 <Flex align="center" gap={3} mb={3}>
                   <Box bg="accent" flexShrink={0} h="1px" w={5} />
-                  <Text
-                    color="accent"
-                    fontFamily="mono"
-                    fontSize="xs"
-                    letterSpacing="widest"
-                    textTransform="uppercase"
-                  >
-                    {t('campaignProgressLabel')}
-                  </Text>
+                  <Text textStyle="sectionLabel">{t('campaignProgressLabel')}</Text>
                 </Flex>
                 <DonationProgressBar fact={campaignFact} />
               </Box>

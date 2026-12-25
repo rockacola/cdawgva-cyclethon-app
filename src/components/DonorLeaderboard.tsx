@@ -40,32 +40,9 @@ export function DonorLeaderboard({ donations }: Props) {
         gridTemplateColumns="36px 1fr auto"
         pb={2.5}
       >
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textTransform="uppercase"
-        >
-          #
-        </Text>
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textTransform="uppercase"
-        >
-          {t('donor')}
-        </Text>
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textAlign="right"
-          textTransform="uppercase"
-        >
+        <Text textStyle="labelMuted">#</Text>
+        <Text textStyle="labelMuted">{t('donor')}</Text>
+        <Text textAlign="right" textStyle="labelMuted">
           {t('total')}
         </Text>
       </Grid>
@@ -91,10 +68,9 @@ export function DonorLeaderboard({ donations }: Props) {
           >
             <Text
               color={isTop ? 'accent' : 'fg.subtle'}
-              fontFamily="heading"
               fontSize="xl"
               fontVariantNumeric="tabular-nums"
-              letterSpacing="-0.02em"
+              textStyle="heading"
             >
               {rank.toString().padStart(2, '0')}
             </Text>
@@ -103,18 +79,13 @@ export function DonorLeaderboard({ donations }: Props) {
               <Text fontSize="sm" fontWeight={500}>
                 <DonorName name={donor.donor_name} />
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={0.5}>
+              <Text color="fg.subtle" mt={0.5} textStyle="caption">
                 {giftsLabel}
               </Text>
             </Box>
 
             <Box textAlign="right">
-              <Text
-                fontFamily="heading"
-                fontSize="lg"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.02em"
-              >
+              <Text fontSize="lg" fontVariantNumeric="tabular-nums" textStyle="heading">
                 {whole}
                 <Text as="span" color="fg.subtle" fontSize="xs">
                   {cents}

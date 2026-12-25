@@ -65,25 +65,10 @@ export function TopDonors() {
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
 
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '5xl', md: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
           <Box as="em" color="accent" fontStyle="italic">
             {t('headlineAccent')}
@@ -110,29 +95,14 @@ export function TopDonors() {
             gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(4, 1fr)' }}
           >
             <Box p={5}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('topDonorTotal')}
-              </Text>
-              <Text
-                fontFamily="heading"
-                fontSize="3xl"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.03em"
-                lineHeight={1}
-                mt={1}
-              >
+              <Text textStyle="labelMuted">{t('topDonorTotal')}</Text>
+              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {topDonorAmount.whole}
-                <Text as="span" color="fg.subtle" fontFamily="heading" fontSize="sm">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
                   {topDonorAmount.cents}
                 </Text>
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+              <Text color="fg.subtle" mt={1} textStyle="caption">
                 {stats.topDonor.donor_name} ·{' '}
                 {stats.topDonor.count === 1
                   ? t('donation', { count: stats.topDonor.count.toLocaleString() })
@@ -141,82 +111,37 @@ export function TopDonors() {
             </Box>
 
             <Box borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('biggestSingleGift')}
-              </Text>
-              <Text
-                fontFamily="heading"
-                fontSize="3xl"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.03em"
-                lineHeight={1}
-                mt={1}
-              >
+              <Text textStyle="labelMuted">{t('biggestSingleGift')}</Text>
+              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {topTxAmount.whole}
-                <Text as="span" color="fg.subtle" fontFamily="heading" fontSize="sm">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
                   {topTxAmount.cents}
                 </Text>
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+              <Text color="fg.subtle" mt={1} textStyle="caption">
                 {stats.topTransaction.donor_name} · {topTxDayLabel}
               </Text>
             </Box>
 
             <Box borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('medianGift')}
-              </Text>
-              <Text
-                fontFamily="heading"
-                fontSize="3xl"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.03em"
-                lineHeight={1}
-                mt={1}
-              >
+              <Text textStyle="labelMuted">{t('medianGift')}</Text>
+              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {medianAmount.whole}
-                <Text as="span" color="fg.subtle" fontFamily="heading" fontSize="sm">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
                   {medianAmount.cents}
                 </Text>
               </Text>
             </Box>
 
             <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="widest"
-                textTransform="uppercase"
-              >
-                {t('under25Gifts')}
-              </Text>
-              <Text
-                fontFamily="heading"
-                fontSize="3xl"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.03em"
-                lineHeight={1}
-                mt={1}
-              >
+              <Text textStyle="labelMuted">{t('under25Gifts')}</Text>
+              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {stats.under25Pct}
-                <Text as="span" color="fg.subtle" fontFamily="heading" fontSize="lg">
+                <Text as="span" color="fg.subtle" fontSize="lg" textStyle="body">
                   %
                 </Text>
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+              <Text color="fg.subtle" mt={1} textStyle="caption">
                 {t('donationPlural', { count: stats.under25Count.toLocaleString() })}
               </Text>
             </Box>
@@ -233,15 +158,7 @@ export function TopDonors() {
         <Box>
           <Flex align="center" gap={3} mb={5}>
             <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text
-              color="accent"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              textTransform="uppercase"
-            >
-              {t('leaderboardByDonor')}
-            </Text>
+            <Text textStyle="sectionLabel">{t('leaderboardByDonor')}</Text>
           </Flex>
           <DonorLeaderboard donations={donations} />
         </Box>
@@ -249,15 +166,7 @@ export function TopDonors() {
         <Box>
           <Flex align="center" gap={3} mb={5}>
             <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text
-              color="accent"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              textTransform="uppercase"
-            >
-              {t('leaderboardSingleBiggest')}
-            </Text>
+            <Text textStyle="sectionLabel">{t('leaderboardSingleBiggest')}</Text>
           </Flex>
           <TransactionLeaderboard donations={donations} />
         </Box>

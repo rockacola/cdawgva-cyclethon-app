@@ -79,36 +79,22 @@ export function DayPageContent({ content, day }: Props) {
         >
           {/* Left: info */}
           <Box>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              mb={3}
-              textTransform="uppercase"
-            >
+            <Text mb={3} textStyle="labelMuted">
               {dateLabel}
             </Text>
 
-            <Text
-              color="fg.subtle"
-              fontFamily="heading"
-              fontSize="xl"
-              fontStyle="italic"
-              letterSpacing="-0.01em"
-              mb={1}
-            >
+            <Text color="fg.subtle" fontSize="xl" fontStyle="italic" mb={1} textStyle="headingSoft">
               {dayLabel}
             </Text>
 
             {hasRoute ? (
               <Text
                 as="h1"
-                fontFamily="heading"
                 fontSize={{ base: '3xl', md: '5xl' }}
                 fontWeight={400}
                 letterSpacing="-0.03em"
                 lineHeight="0.9"
+                textStyle="body"
               >
                 {startPoint}{' '}
                 <Box as="em" color="accent" fontStyle="italic">
@@ -120,11 +106,11 @@ export function DayPageContent({ content, day }: Props) {
             ) : (
               <Text
                 as="h1"
-                fontFamily="heading"
                 fontSize={{ base: '3xl', md: '5xl' }}
                 fontWeight={400}
                 letterSpacing="-0.03em"
                 lineHeight="0.9"
+                textStyle="body"
               >
                 {dayLabel}
               </Text>
@@ -134,22 +120,12 @@ export function DayPageContent({ content, day }: Props) {
             {content?.amountRaised !== undefined && (
               <Grid borderColor="border" borderWidth="1px" gridTemplateColumns="1fr 1fr" mt={7}>
                 <Box p={4}>
+                  <Text textStyle="labelMuted">{t('dayRaised')}</Text>
                   <Text
-                    color="fg.subtle"
-                    fontFamily="mono"
-                    fontSize="xs"
-                    letterSpacing="widest"
-                    textTransform="uppercase"
-                  >
-                    {t('dayRaised')}
-                  </Text>
-                  <Text
-                    fontFamily="heading"
                     fontSize="2xl"
                     fontVariantNumeric="tabular-nums"
-                    letterSpacing="-0.02em"
-                    lineHeight={1}
                     mt={1}
+                    textStyle="headingTight"
                   >
                     {currencyPrefix}
                     {content.amountRaised.toLocaleString()}
@@ -157,22 +133,12 @@ export function DayPageContent({ content, day }: Props) {
                 </Box>
                 {content.totalAmountRaised !== undefined && (
                   <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={4}>
+                    <Text textStyle="labelMuted">{t('totalRaised')}</Text>
                     <Text
-                      color="fg.subtle"
-                      fontFamily="mono"
-                      fontSize="xs"
-                      letterSpacing="widest"
-                      textTransform="uppercase"
-                    >
-                      {t('totalRaised')}
-                    </Text>
-                    <Text
-                      fontFamily="heading"
                       fontSize="2xl"
                       fontVariantNumeric="tabular-nums"
-                      letterSpacing="-0.02em"
-                      lineHeight={1}
                       mt={1}
+                      textStyle="headingTight"
                     >
                       {currencyPrefix}
                       {content.totalAmountRaised.toLocaleString()}
@@ -185,14 +151,7 @@ export function DayPageContent({ content, day }: Props) {
             {/* Guest cyclists */}
             {content?.guests?.length ? (
               <Box mt={5}>
-                <Text
-                  color="fg.subtle"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  letterSpacing="widest"
-                  mb={3}
-                  textTransform="uppercase"
-                >
+                <Text mb={3} textStyle="labelMuted">
                   {t('guestCyclists')}
                 </Text>
                 <DayGuests guests={content.guests} />

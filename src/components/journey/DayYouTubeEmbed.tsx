@@ -28,7 +28,7 @@ export function DayYouTubeEmbed({ twitchUrl, youtubeUrl }: Props) {
     <Stack data-testid="DayYouTubeEmbed" gap={2}>
       {thumbnailUrl ? (
         <Box
-          borderRadius="sm"
+          borderRadius="embed"
           overflow="hidden"
           position="relative"
           style={{ aspectRatio: '16/9' }}

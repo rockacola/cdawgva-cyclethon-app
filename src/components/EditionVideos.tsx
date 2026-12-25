@@ -10,14 +10,7 @@ import { getYouTubeVideoId } from '@/lib/youtube';
 
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <Heading
-      color="fg.subtle"
-      fontFamily="mono"
-      fontSize="sm"
-      letterSpacing="widest"
-      mb={3}
-      textTransform="uppercase"
-    >
+    <Heading color="fg.subtle" mb={3} textStyle="labelLarge">
       {children}
     </Heading>
   );

@@ -21,14 +21,7 @@ export function FundraiseCard({ amount, currency, label }: Props) {
       data-testid="FundraiseCard"
       p={4}
     >
-      <Text
-        color="fg.muted"
-        fontSize="xs"
-        fontWeight="semibold"
-        letterSpacing="wide"
-        mb={1}
-        textTransform="uppercase"
-      >
+      <Text color="fg.muted" mb={1} textStyle="labelStrong">
         {label}
       </Text>
       <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight="bold" lineHeight="1.2">

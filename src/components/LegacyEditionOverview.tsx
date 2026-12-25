@@ -66,12 +66,9 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
         {/* Masthead */}
         <HStack
           color="fg.subtle"
-          fontFamily="mono"
-          fontSize="sm"
           justify="space-between"
-          letterSpacing="widest"
           mb={{ base: 6, md: 8 }}
-          textTransform="uppercase"
+          textStyle="labelLarge"
         >
           <Text as="h1">CDawgVA Cyclethon {edition.editionNumber}</Text>
           {datesText ? <Text display={{ base: 'none', sm: 'block' }}>{datesText}</Text> : null}

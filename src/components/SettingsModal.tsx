@@ -40,16 +40,10 @@ function SettingRow({ label, last, options }: SettingRowProps) {
       justify="space-between"
       py={4}
     >
-      <Text
-        color="fg.subtle"
-        fontFamily="mono"
-        fontSize="xs"
-        letterSpacing="wide"
-        textTransform="uppercase"
-      >
+      <Text color="fg.subtle" textStyle="labelWide">
         {label}
       </Text>
-      <HStack color="fg.muted" fontFamily="mono" fontSize="xs" gap={1.5}>
+      <HStack color="fg.muted" gap={1.5} textStyle="caption">
         {options.map((opt, i) => (
           <HStack gap={1.5} key={opt.label}>
             {i > 0 && (
@@ -92,14 +86,7 @@ export function SettingsModal({ onClose, open }: Props) {
             <Dialog.Header borderBottomWidth="1px" borderColor="border">
               <Flex align="center" gap={3}>
                 <Box bg="accent" flexShrink={0} h="1px" w={4} />
-                <Dialog.Title
-                  color="accent"
-                  fontFamily="mono"
-                  fontSize="xs"
-                  fontWeight="normal"
-                  letterSpacing="widest"
-                  textTransform="uppercase"
-                >
+                <Dialog.Title fontWeight="normal" textStyle="sectionLabel">
                   {t('title')}
                 </Dialog.Title>
               </Flex>

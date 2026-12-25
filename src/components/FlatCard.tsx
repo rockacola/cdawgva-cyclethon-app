@@ -13,12 +13,10 @@ export interface FlatCardProps {
 
 export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
   return (
-    <Box borderColor="border" borderWidth="1px" data-testid="FlatCard" p={5}>
+    <Box data-testid="FlatCard" layerStyle="card">
       <Flex align="center" color="accent" gap={2} mb={3}>
         {icon}
-        <Text fontFamily="mono" fontSize="xs" letterSpacing="widest" textTransform="uppercase">
-          {title}
-        </Text>
+        <Text textStyle="labelCaps">{title}</Text>
       </Flex>
       <Text color="fg.muted" fontSize="sm" lineHeight={1.6}>
         {body}
@@ -27,11 +25,9 @@ export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
         <ExternalLink
           _hover={{ color: 'fg' }}
           color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
           href={href}
-          letterSpacing="wide"
           mt={3}
+          textStyle="captionWide"
         >
           {label}
         </ExternalLink>

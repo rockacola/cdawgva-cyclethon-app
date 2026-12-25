@@ -70,23 +70,10 @@ export function Header() {
         <HStack asChild gap={2.5} textDecoration="none">
           <NextLink href={homeHref}>
             <Box display={{ base: 'none', sm: 'block' }}>
-              <Span
-                color="fg"
-                fontSize="sm"
-                fontWeight="semibold"
-                lineHeight={1.2}
-                textTransform="uppercase"
-              >
+              <Span color="fg" lineHeight={1.2} textStyle="wordmark">
                 Cyclethon
               </Span>{' '}
-              <Span
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="sm"
-                letterSpacing="widest"
-                lineHeight={1.2}
-                textTransform="uppercase"
-              >
+              <Span color="fg.subtle" lineHeight={1.2} textStyle="labelLarge">
                 Tracker
               </Span>
             </Box>
@@ -141,16 +128,7 @@ export function Header() {
                         {t(labelKey)}
                       </DrawerLink>
                     ))}
-                    <Span
-                      color="fg.subtle"
-                      fontFamily="mono"
-                      fontSize="xs"
-                      letterSpacing="widest"
-                      pb={1}
-                      pt={4}
-                      px={3}
-                      textTransform="uppercase"
-                    >
+                    <Span pb={1} pt={4} px={3} textStyle="labelMuted">
                       {t('editions')}
                     </Span>
                     {[...EDITIONS].reverse().map((edition) => {
@@ -190,7 +168,7 @@ function DrawerLink({
       _hover={{ bg: 'bg.subtle', textDecoration: 'none' }}
       asChild
       bgColor={active ? 'bg.subtle' : undefined}
-      borderRadius="sm"
+      borderRadius="control"
       display="block"
       fontWeight={active ? 'semibold' : 'normal'}
       px={3}

@@ -19,17 +19,14 @@ export function HeaderControls({ children }: { children?: React.ReactNode }) {
       <Box
         _hover={{ color: 'fg' }}
         as="button"
-        borderRadius="sm"
+        borderRadius="control"
         color="fg.subtle"
         cursor="pointer"
-        fontFamily="mono"
-        fontSize="sm"
         fontWeight="semibold"
-        letterSpacing="widest"
         onClick={() => setLocaleMode(resolvedLocale === 'EN' ? 'JA' : 'EN')}
         px={1.5}
         py={1}
-        textTransform="uppercase"
+        textStyle="labelLarge"
       >
         {resolvedLocale === 'EN' ? '日本語' : 'EN'}
       </Box>

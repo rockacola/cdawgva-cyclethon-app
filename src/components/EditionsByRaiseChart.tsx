@@ -49,13 +49,7 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
           const pct = e.raised / max;
           return (
             <Flex direction="column" h="100%" justify="flex-end" key={e.edition}>
-              <Text
-                fontFamily="heading"
-                fontSize="md"
-                fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.02em"
-                mb={2}
-              >
+              <Text fontSize="md" fontVariantNumeric="tabular-nums" mb={2} textStyle="heading">
                 {fmtShort(e.raised, currencyPrefix)}
               </Text>
               <Box
@@ -79,26 +73,19 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
             <Box key={e.edition}>
               <Text
                 color={isLatest ? 'accent' : 'fg'}
-                fontFamily="heading"
                 fontSize="lg"
                 fontStyle="italic"
+                textStyle="body"
               >
                 Cyclethon {e.edition}
               </Text>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="wide"
-                mt={0.5}
-                textTransform="uppercase"
-              >
+              <Text color="fg.subtle" mt={0.5} textStyle="labelWide">
                 {e.year}
               </Text>
               <Text color="fg.muted" fontSize="xs" lineHeight={1.4} mt={1.5}>
                 {resolvedLocale === 'JA' ? e.routeJa : e.route}
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+              <Text color="fg.subtle" mt={1} textStyle="caption">
                 {t('editionDays', { count: e.days })}
               </Text>
             </Box>
@@ -125,19 +112,13 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
             <Flex align="baseline" gap={2} mb={1.5}>
               <Text
                 color={isLatest ? 'accent' : 'fg'}
-                fontFamily="heading"
                 fontSize="sm"
                 fontStyle="italic"
+                textStyle="body"
               >
                 Cyclethon {e.edition}
               </Text>
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="wide"
-                textTransform="uppercase"
-              >
+              <Text color="fg.subtle" textStyle="labelWide">
                 {e.year}
               </Text>
             </Flex>
@@ -156,12 +137,11 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
                 />
               </Box>
               <Text
-                fontFamily="heading"
                 fontSize="sm"
                 fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.02em"
                 minW="48px"
                 textAlign="right"
+                textStyle="heading"
               >
                 {fmtShort(e.raised, currencyPrefix)}
               </Text>

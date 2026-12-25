@@ -47,14 +47,7 @@ export function FinishLineContent() {
       {/* Page header */}
       <PageHeader>
         <SectionLabel>{t('eventLabel')}</SectionLabel>
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '4xl', md: '6xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '4xl', md: '6xl' }} textStyle="display">
           {t('title')}
         </Text>
         <Text
@@ -92,11 +85,9 @@ export function FinishLineContent() {
         <ExternalLink
           _hover={{ color: 'fg' }}
           color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
           href={MAP_LINK_URL}
-          letterSpacing="wide"
           mt={4}
+          textStyle="captionWide"
         >
           {t('viewOnGoogleMaps')}
         </ExternalLink>
@@ -104,7 +95,7 @@ export function FinishLineContent() {
 
       {/* Reservations */}
       <LedgerSection index="03" title={t('reservationsSectionLabel')}>
-        <Box borderColor="border" borderWidth="1px" p={5}>
+        <Box layerStyle="card">
           {RESERVATION_ROWS.map(({ labelKey, timeKey }) => (
             <Flex justify="space-between" key={labelKey} mb={3}>
               <Text fontSize="sm" fontWeight="semibold">

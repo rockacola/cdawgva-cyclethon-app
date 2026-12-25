@@ -22,7 +22,7 @@ export function DonationFeedMobile({ donations }: Props) {
 
   return (
     <Stack
-      borderRadius="sm"
+      borderRadius="card"
       borderWidth="1px"
       data-testid="DonationFeedMobile"
       gap={0}

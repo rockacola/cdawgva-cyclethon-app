@@ -94,27 +94,12 @@ export function DayStatsGrid({
     >
       {items.map((item) => (
         <Box bg="bg" key={item.label} p={5}>
-          <Text
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {item.label}
-          </Text>
-          <Text
-            fontFamily="heading"
-            fontSize="2xl"
-            fontVariantNumeric="tabular-nums"
-            letterSpacing="-0.02em"
-            lineHeight={1}
-            mt={1}
-          >
+          <Text textStyle="labelMuted">{item.label}</Text>
+          <Text fontSize="2xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="headingTight">
             {item.value}
           </Text>
           {item.sub ? (
-            <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+            <Text color="fg.subtle" mt={1} textStyle="caption">
               {item.sub}
             </Text>
           ) : null}

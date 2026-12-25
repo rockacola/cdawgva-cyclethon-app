@@ -42,10 +42,10 @@ export function JourneyGuestsGrid({ guests }: Props) {
               <AvatarImage alt={displayName} src={guest.imageUrl ?? PLACEHOLDER_IMAGE} />
             </Box>
 
-            <Text fontFamily="heading" fontSize="lg" letterSpacing="-0.02em" lineHeight={1.1}>
+            <Text fontSize="lg" lineHeight={1.1} textStyle="heading">
               {displayName}
             </Text>
-            <Text color="fg.subtle" fontFamily="mono" fontSize="xs" letterSpacing="wide" mt={0.5}>
+            <Text color="fg.subtle" mt={0.5} textStyle="captionWide">
               @{guest.handler}
             </Text>
 
@@ -54,11 +54,9 @@ export function JourneyGuestsGrid({ guests }: Props) {
                 borderColor="border"
                 borderWidth="1px"
                 display="inline-block"
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="wide"
                 px={2}
                 py={0.5}
+                textStyle="captionWide"
               >
                 {days === 1
                   ? t('guestDayLabel', { count: days })

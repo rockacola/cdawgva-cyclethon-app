@@ -39,7 +39,7 @@ export function DonationProgressBar({ fact }: Props) {
       <Box
         bgColor="bg.subtle"
         borderColor="border"
-        borderRadius="2px"
+        borderRadius="badge"
         borderWidth="1px"
         h={2}
         overflow="hidden"

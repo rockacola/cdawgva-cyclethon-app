@@ -256,15 +256,7 @@ export function WhoComing() {
         <Box background="bg" key={p.handle} padding={6}>
           {/* Card header: number + days */}
           <Box alignItems="baseline" display="flex" justifyContent="space-between" mb={4}>
-            <Text
-              color="accent"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              textTransform="uppercase"
-            >
-              № {(i + 1).toString().padStart(2, '0')}
-            </Text>
+            <Text textStyle="sectionLabel">№ {(i + 1).toString().padStart(2, '0')}</Text>
           </Box>
 
           {/* Portrait */}
@@ -273,7 +265,7 @@ export function WhoComing() {
           {/* Info */}
           <Box mt={4}>
             <Box alignItems="center" display="flex" justifyContent="space-between">
-              <Text fontFamily="heading" fontSize="xl" fontWeight={400} letterSpacing="-0.02em">
+              <Text fontSize="xl" fontWeight={400} textStyle="heading">
                 {resolvedLocale === 'JA' ? p.nameJa : p.name}
               </Text>
               {p.socials ? (
@@ -294,7 +286,7 @@ export function WhoComing() {
                 </Box>
               ) : null}
             </Box>
-            <Text color="fg.subtle" fontFamily="mono" fontSize="xs" letterSpacing="wide" mt={1}>
+            <Text color="fg.subtle" mt={1} textStyle="captionWide">
               {p.handle} · {t(p.role)}
             </Text>
           </Box>

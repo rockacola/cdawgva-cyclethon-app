@@ -33,23 +33,10 @@ export function StatsStrip({ items }: Props) {
           pr={{ base: i % 2 === 0 ? 3 : 0, sm: 0 }}
           py={{ base: 3, sm: 1 }}
         >
-          <Text
-            fontFamily="heading"
-            fontSize={{ base: 'xl', md: '2xl' }}
-            fontWeight={400}
-            letterSpacing="-0.02em"
-            lineHeight={1}
-          >
+          <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight={400} textStyle="headingTight">
             {value}
           </Text>
-          <Text
-            color="fg.subtle"
-            fontFamily="mono"
-            fontSize="sm"
-            letterSpacing="widest"
-            mt={0.5}
-            textTransform="uppercase"
-          >
+          <Text color="fg.subtle" mt={0.5} textStyle="labelLarge">
             {label}
           </Text>
         </Box>

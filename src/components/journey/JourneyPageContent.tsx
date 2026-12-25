@@ -44,27 +44,12 @@ function StatCell({ borderLeftWidth, borderRightWidth, label, sub, value }: Stat
       borderRightWidth={borderRightWidth}
       p={5}
     >
-      <Text
-        color="fg.subtle"
-        fontFamily="mono"
-        fontSize="xs"
-        letterSpacing="widest"
-        textTransform="uppercase"
-      >
-        {label}
-      </Text>
-      <Text
-        fontFamily="heading"
-        fontSize="3xl"
-        fontVariantNumeric="tabular-nums"
-        letterSpacing="-0.03em"
-        lineHeight={1}
-        mt={1}
-      >
+      <Text textStyle="labelMuted">{label}</Text>
+      <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
         {value}
       </Text>
       {sub ? (
-        <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={1}>
+        <Text color="fg.subtle" mt={1} textStyle="caption">
           {sub}
         </Text>
       ) : null}
@@ -91,25 +76,10 @@ export function JourneyPageContent({
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
 
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '4xl', md: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '4xl', md: '7xl' }} textStyle="display">
           {t('headline')}
           <br />
           <Box as="em" color="accent" fontStyle="italic">
@@ -133,17 +103,14 @@ export function JourneyPageContent({
           alignItems="center"
           asChild
           bg="fg"
-          borderRadius="2px"
+          borderRadius="badge"
           color="bg"
           display="inline-flex"
-          fontSize="xs"
-          fontWeight="semibold"
           gap={1.5}
-          letterSpacing="wide"
           mt={6}
           px={3}
           py={1.5}
-          textTransform="uppercase"
+          textStyle="labelStrong"
           transition="background 0.15s"
         >
           <NextLink href={`/${year}/finish-line`}>

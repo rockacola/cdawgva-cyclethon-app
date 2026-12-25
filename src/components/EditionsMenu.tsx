@@ -127,9 +127,7 @@ export function EditionsMenu() {
 
       {open ? (
         <Box
-          bg="bg"
-          borderRadius="2px"
-          borderWidth="1px"
+          layerStyle="panel"
           left={0}
           minW="52"
           position="absolute"

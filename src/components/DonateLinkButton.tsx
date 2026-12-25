@@ -16,16 +16,13 @@ export function DonateLinkButton({ href = MAIN_DONATION_URL, ...props }: DonateL
   return (
     <ExternalLink
       _hover={{ opacity: 0.85, textDecoration: 'none' }}
-      bg="accent"
-      color="white"
       data-testid="DonateLinkButton"
       display="inline-block"
-      fontFamily="heading"
-      fontSize="sm"
-      fontWeight={500}
       href={href}
+      layerStyle="accentSolid"
       px={5}
       py={3}
+      textStyle="ui"
       {...props}
     >
       {t('charityDonateLink')}

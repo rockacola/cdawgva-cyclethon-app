@@ -34,14 +34,13 @@ export function SearchResultRow({ donation }: Props) {
     >
       <Text
         color={isLarge ? 'accent' : 'fg'}
-        fontFamily="heading"
         fontSize={isLarge ? '2xl' : 'lg'}
         fontVariantNumeric="tabular-nums"
-        letterSpacing="-0.01em"
         textAlign="right"
+        textStyle="headingSoft"
       >
         {whole}
-        <Span color="fg.subtle" fontFamily="heading" fontSize="sm">
+        <Span color="fg.subtle" fontSize="sm" textStyle="body">
           {cents}
         </Span>
       </Text>
@@ -51,10 +50,10 @@ export function SearchResultRow({ donation }: Props) {
       </Text>
 
       <Box>
-        <Text fontFamily="mono" fontSize="xs" letterSpacing="wide">
+        <Text textStyle="captionWide">
           <RelativeTime timestamp={donation.completed_at} />
         </Text>
-        <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={0.5}>
+        <Text color="fg.subtle" mt={0.5} textStyle="caption">
           <DonationTime timestamp={donation.completed_at} />
         </Text>
       </Box>

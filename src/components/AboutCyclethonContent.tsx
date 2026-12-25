@@ -54,25 +54,10 @@ export function AboutCyclethonContent() {
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
 
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '5xl', md: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
           <Box as="em" color="accent" fontStyle="italic">
             {t('headlineAccent')}
@@ -95,7 +80,7 @@ export function AboutCyclethonContent() {
             t('metaPartner'),
             t('metaLifetime', { amount: fmtShort(LIFETIME, currencyPrefix) }),
           ].map((item) => (
-            <Text color="fg.subtle" fontFamily="mono" fontSize="xs" key={item} letterSpacing="wide">
+            <Text color="fg.subtle" key={item} textStyle="captionWide">
               {item}
             </Text>
           ))}
@@ -109,11 +94,10 @@ export function AboutCyclethonContent() {
           <Box>
             <Text
               color="fg"
-              fontFamily="heading"
               fontSize={{ base: 'xl', md: '2xl' }}
               fontStyle="italic"
-              letterSpacing="-0.02em"
               lineHeight={1.3}
+              textStyle="heading"
             >
               {t('quote')}
             </Text>
@@ -154,22 +138,13 @@ export function AboutCyclethonContent() {
             <SectionLabel>{t('sectionCharity')}</SectionLabel>
             <Text
               as="h2"
-              fontFamily="heading"
               fontSize={{ base: '3xl', md: '4xl' }}
               fontWeight={400}
-              letterSpacing="-0.02em"
-              lineHeight={1}
+              textStyle="headingTight"
             >
               {t('charityName')}
             </Text>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="wide"
-              mt={3}
-              textTransform="uppercase"
-            >
+            <Text color="fg.subtle" mt={3} textStyle="labelWide">
               {t('charityUrl')}
             </Text>
           </Box>

@@ -119,25 +119,10 @@ export function DonationSearcher() {
       <PageHeader borderBottomWidth="0">
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text
-            color="accent"
-            fontFamily="mono"
-            fontSize="xs"
-            letterSpacing="widest"
-            textTransform="uppercase"
-          >
-            {t('sectionLabel')}
-          </Text>
+          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
         </Flex>
 
-        <Text
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '5xl', md: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight="0.95"
-        >
+        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
           <Box as="em" color="accent" fontStyle="italic">
             {t('headlineAccent')}
@@ -167,14 +152,7 @@ export function DonationSearcher() {
       >
         <Grid gap={3} gridTemplateColumns={{ base: '1fr', md: '2fr 1fr 1fr' }}>
           <Box>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              mb={1.5}
-              textTransform="uppercase"
-            >
+            <Text mb={1.5} textStyle="labelMuted">
               {t('keywordLabel')}
             </Text>
             <Input
@@ -188,14 +166,7 @@ export function DonationSearcher() {
             />
           </Box>
           <Box>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              mb={1.5}
-              textTransform="uppercase"
-            >
+            <Text mb={1.5} textStyle="labelMuted">
               {t('minLabel')}
             </Text>
             <Input
@@ -211,14 +182,7 @@ export function DonationSearcher() {
             />
           </Box>
           <Box>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              mb={1.5}
-              textTransform="uppercase"
-            >
+            <Text mb={1.5} textStyle="labelMuted">
               {t('maxLabel')}
             </Text>
             <Input
@@ -237,15 +201,7 @@ export function DonationSearcher() {
 
         {activeChips.length > 0 && (
           <Flex align="center" flexWrap="wrap" gap={2} mt={4}>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              textTransform="uppercase"
-            >
-              {t('activeFiltersLabel')}
-            </Text>
+            <Text textStyle="labelMuted">{t('activeFiltersLabel')}</Text>
             {activeChips.map(({ label, onRemove }) => (
               <Box
                 _hover={{ bg: 'bg.muted' }}
@@ -254,13 +210,11 @@ export function DonationSearcher() {
                 borderRadius={999}
                 borderWidth="1px"
                 cursor="pointer"
-                fontFamily="mono"
-                fontSize="xs"
                 key={label}
-                letterSpacing="wide"
                 onClick={onRemove}
                 px={3}
                 py={1}
+                textStyle="captionWide"
               >
                 {label} ✕
               </Box>
@@ -268,13 +222,9 @@ export function DonationSearcher() {
             <Box flex={1} />
             <Text
               _hover={{ color: 'fg' }}
-              color="accent"
               cursor="pointer"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
               onClick={clearFilters}
-              textTransform="uppercase"
+              textStyle="sectionLabel"
             >
               {t('clearAll')}
             </Text>
@@ -286,7 +236,7 @@ export function DonationSearcher() {
       <Box borderBottomWidth="1px" borderColor="border" py={5}>
         <Flex align="baseline" flexWrap="wrap" gap={4} justify="space-between">
           <Box>
-            <Text as="span" fontFamily="heading" fontSize="2xl" letterSpacing="-0.02em">
+            <Text as="span" fontSize="2xl" textStyle="heading">
               {isFiltered
                 ? t('resultMatches', { count: sorted.length.toLocaleString() })
                 : t('resultDonations', { count: sorted.length.toLocaleString() })}
@@ -294,14 +244,7 @@ export function DonationSearcher() {
           </Box>
 
           <Flex align="center" gap={1}>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="xs"
-              letterSpacing="widest"
-              mr={2}
-              textTransform="uppercase"
-            >
+            <Text mr={2} textStyle="labelMuted">
               {t('sortLabel')}
             </Text>
             {SORT_OPTIONS.map((opt) => (
@@ -312,13 +255,13 @@ export function DonationSearcher() {
                 borderWidth="1px"
                 color={sort === opt.value ? 'bg' : 'fg.muted'}
                 cursor="pointer"
-                fontFamily="mono"
                 fontSize={{ base: '2xs', md: 'xs' }}
                 key={opt.value}
                 letterSpacing="wide"
                 onClick={() => handleSortChange(opt.value)}
                 px={3}
                 py={1.5}
+                textStyle="numeric"
               >
                 {t(opt.labelKey)}
               </Box>
@@ -340,15 +283,7 @@ export function DonationSearcher() {
             pb={3}
           >
             {[t('colAmount'), t('colDonor'), t('colWhen'), t('colComment')].map((col, i) => (
-              <Text
-                color="fg.subtle"
-                fontFamily="mono"
-                fontSize="xs"
-                key={col}
-                letterSpacing="widest"
-                textAlign={i === 0 ? 'right' : 'left'}
-                textTransform="uppercase"
-              >
+              <Text key={col} textAlign={i === 0 ? 'right' : 'left'} textStyle="labelMuted">
                 {col}
               </Text>
             ))}
@@ -359,7 +294,7 @@ export function DonationSearcher() {
           ))}
 
           {paginated.length === 0 && (
-            <Text color="fg.subtle" fontFamily="mono" fontSize="sm" mt={6}>
+            <Text color="fg.subtle" mt={6} textStyle="captionLarge">
               {t('noResults')}
             </Text>
           )}
@@ -375,7 +310,7 @@ export function DonationSearcher() {
       {totalPages > 1 && (
         <Box pb={6}>
           <Flex align="center" flexWrap="wrap" gap={4} justify="space-between">
-            <Text color="fg.subtle" fontFamily="mono" fontSize="xs" letterSpacing="wide">
+            <Text color="fg.subtle" textStyle="captionWide">
               {t('pageOf', { page, total: totalPages })} ·{' '}
               {t('showing', {
                 from: (page - 1) * pageSize + 1,
@@ -390,9 +325,6 @@ export function DonationSearcher() {
                 borderWidth="1px"
                 color={page <= 1 ? 'fg.subtle' : 'fg.muted'}
                 cursor={page > 1 ? 'pointer' : 'not-allowed'}
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="wide"
                 onClick={() => {
                   if (page > 1) {
                     setPage((p) => p - 1);
@@ -400,6 +332,7 @@ export function DonationSearcher() {
                 }}
                 px={3}
                 py={1.5}
+                textStyle="captionWide"
               >
                 {t('prev')}
               </Box>
@@ -409,9 +342,6 @@ export function DonationSearcher() {
                 borderWidth="1px"
                 color={page >= totalPages ? 'fg.subtle' : 'fg.muted'}
                 cursor={page < totalPages ? 'pointer' : 'not-allowed'}
-                fontFamily="mono"
-                fontSize="xs"
-                letterSpacing="wide"
                 onClick={() => {
                   if (page < totalPages) {
                     setPage((p) => p + 1);
@@ -419,12 +349,13 @@ export function DonationSearcher() {
                 }}
                 px={3}
                 py={1.5}
+                textStyle="captionWide"
               >
                 {t('next')}
               </Box>
             </Flex>
 
-            <Flex align="center" color="fg.subtle" fontFamily="mono" fontSize="xs" gap={1.5}>
+            <Flex align="center" color="fg.subtle" gap={1.5} textStyle="caption">
               {SEARCH_PAGE_SIZES.map((n, i) => (
                 <Flex align="center" gap={1.5} key={n}>
                   {i > 0 && <Text>|</Text>}

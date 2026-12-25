@@ -28,12 +28,9 @@ export function HomeHero({ stats }: HomeHeroProps) {
       {/* Masthead metadata row */}
       <HStack
         color="fg.subtle"
-        fontFamily="mono"
-        fontSize="sm"
         justify="space-between"
-        letterSpacing="widest"
         mb={{ base: 6, md: 8 }}
-        textTransform="uppercase"
+        textStyle="labelLarge"
       >
         <Text as="h1">CDawgVA Cyclethon 5</Text>
         <Text display={{ base: 'none', sm: 'block' }}>{t('eventDates')}</Text>
@@ -44,7 +41,7 @@ export function HomeHero({ stats }: HomeHeroProps) {
       <Box
         _hover={{ filter: 'opacity(0.9)' }}
         aspectRatio={21 / 9}
-        borderRadius="2px"
+        borderRadius="media"
         filter="opacity(0.85)"
         mb={{ base: 8, md: 10 }}
         overflow="hidden"

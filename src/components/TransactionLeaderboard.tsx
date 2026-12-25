@@ -42,32 +42,11 @@ export function TransactionLeaderboard({ donations }: Props) {
         gridTemplateColumns="36px 1fr auto"
         pb={2.5}
       >
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textTransform="uppercase"
-        >
-          #
-        </Text>
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textTransform="uppercase"
-        >
+        <Text textStyle="labelMuted">#</Text>
+        <Text textStyle="labelMuted">
           {t('donor')} · {t('comment')}
         </Text>
-        <Text
-          color="fg.subtle"
-          fontFamily="mono"
-          fontSize="xs"
-          letterSpacing="widest"
-          textAlign="right"
-          textTransform="uppercase"
-        >
+        <Text textAlign="right" textStyle="labelMuted">
           {t('amount')} · {t('when')}
         </Text>
       </Grid>
@@ -90,10 +69,9 @@ export function TransactionLeaderboard({ donations }: Props) {
           >
             <Text
               color={isTop ? 'accent' : 'fg.subtle'}
-              fontFamily="heading"
               fontSize="xl"
               fontVariantNumeric="tabular-nums"
-              letterSpacing="-0.02em"
+              textStyle="heading"
             >
               {rank.toString().padStart(2, '0')}
             </Text>
@@ -107,7 +85,7 @@ export function TransactionLeaderboard({ donations }: Props) {
                   &ldquo;{d.donor_comment}&rdquo;
                 </Text>
               ) : (
-                <Text color="fg.subtle" fontFamily="mono" fontSize="xs" fontStyle="italic" mt={0.5}>
+                <Text color="fg.subtle" fontStyle="italic" mt={0.5} textStyle="caption">
                   {t('noComment')}
                 </Text>
               )}
@@ -116,17 +94,16 @@ export function TransactionLeaderboard({ donations }: Props) {
             <Box textAlign="right">
               <Text
                 color="accent"
-                fontFamily="heading"
                 fontSize="lg"
                 fontVariantNumeric="tabular-nums"
-                letterSpacing="-0.02em"
+                textStyle="heading"
               >
                 {whole}
                 <Text as="span" color="fg.subtle" fontSize="xs">
                   {cents}
                 </Text>
               </Text>
-              <Text color="fg.subtle" fontFamily="mono" fontSize="xs" mt={0.5}>
+              <Text color="fg.subtle" mt={0.5} textStyle="caption">
                 {dayLabel}
               </Text>
             </Box>
