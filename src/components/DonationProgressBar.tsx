@@ -23,7 +23,7 @@ export function DonationProgressBar({ fact }: Props) {
   const percentage = goalCent > 0 ? Math.min((raisedCent / goalCent) * 100, 100) : 0;
 
   return (
-    <Box mt={2}>
+    <Box data-testid="DonationProgressBar" mt={2}>
       <HStack fontSize="xs" justify="space-between" mb={1}>
         {fact ? (
           <>

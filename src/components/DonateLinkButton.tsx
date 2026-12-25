@@ -18,6 +18,7 @@ export function DonateLinkButton({ href = MAIN_DONATION_URL, ...props }: DonateL
       _hover={{ opacity: 0.85, textDecoration: 'none' }}
       bg="accent"
       color="white"
+      data-testid="DonateLinkButton"
       display="inline-block"
       fontFamily="heading"
       fontSize="sm"

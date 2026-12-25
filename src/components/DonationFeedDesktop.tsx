@@ -26,7 +26,7 @@ export function DonationFeedDesktop({ donations }: Props) {
   const renderNow = useNow();
 
   return (
-    <Box borderColor="border" borderTopWidth="1px">
+    <Box borderColor="border" borderTopWidth="1px" data-testid="DonationFeedDesktop">
       {donations.map((d) => {
         const { whole, cents } = formatAmountParts(d.amount_cent, currencyPrefix);
         const isLarge = d.amount_cent >= LARGE_AMOUNT_CENT;

@@ -60,7 +60,7 @@ export function DonationWarsSummary() {
   const totalCent = rows.reduce((sum, r) => sum + r.amountCent, 0);
 
   return (
-    <Box borderColor="border" borderWidth="1px">
+    <Box borderColor="border" borderWidth="1px" data-testid="DonationWarsSummary">
       {/* Column headers */}
       <Grid
         bg="bg.subtle"

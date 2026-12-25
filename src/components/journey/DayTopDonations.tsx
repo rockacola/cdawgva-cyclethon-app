@@ -1,5 +1,6 @@
 'use client';
 
+import { Box } from '@chakra-ui/react';
 import { useMemo } from 'react';
 
 import { DonationFeed } from '@/components/DonationFeed';
@@ -25,5 +26,9 @@ export function DayTopDonations({ dateStr, donations }: Props) {
     return null;
   }
 
-  return <DonationFeed donations={topDonations} />;
+  return (
+    <Box data-testid="DayTopDonations" display="contents">
+      <DonationFeed donations={topDonations} />
+    </Box>
+  );
 }

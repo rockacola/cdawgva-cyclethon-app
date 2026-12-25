@@ -110,7 +110,7 @@ export function DonationsPerDayChart({
 
   if (isLoading) {
     return (
-      <Center height={240} width="100%">
+      <Center data-testid="DonationsPerDayChart" height={240} width="100%">
         <Spinner color="fg.subtle" />
       </Center>
     );
@@ -123,7 +123,7 @@ export function DonationsPerDayChart({
   const barAxisMax = maxDollars > 0 ? maxDollars / 0.75 : 1;
 
   return (
-    <Box bg={chartBg} borderRadius="sm" px={2} py={3}>
+    <Box bg={chartBg} borderRadius="sm" data-testid="DonationsPerDayChart" px={2} py={3}>
       <ResponsiveContainer height={240} width="100%">
         <ComposedChart data={data} margin={{ bottom: 0, left: 0, right: 0, top: 8 }}>
           <CartesianGrid stroke={gridColor} strokeDasharray="2 4" vertical={false} />

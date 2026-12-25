@@ -49,7 +49,7 @@ export function AboutCyclethonContent() {
   const currencyPrefix = useCurrencyPrefix();
 
   return (
-    <>
+    <Box data-testid="AboutCyclethonContent" display="contents">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
@@ -181,6 +181,6 @@ export function AboutCyclethonContent() {
           </Box>
         </Grid>
       </Box>
-    </>
+    </Box>
   );
 }

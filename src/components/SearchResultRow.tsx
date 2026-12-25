@@ -27,6 +27,7 @@ export function SearchResultRow({ donation }: Props) {
       alignItems="baseline"
       borderBottomWidth="1px"
       borderColor="border"
+      data-testid="SearchResultRow"
       gap={6}
       gridTemplateColumns="100px 180px 160px 1fr"
       py={4}

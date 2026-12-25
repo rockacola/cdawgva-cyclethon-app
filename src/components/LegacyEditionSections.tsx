@@ -31,7 +31,7 @@ export function LegacyEditionSections({ content }: Props) {
   const t = useTranslations('legacyEdition');
 
   return (
-    <Stack gap={{ base: 8, md: 10 }} mt={{ base: 8, md: 10 }}>
+    <Stack data-testid="LegacyEditionSections" gap={{ base: 8, md: 10 }} mt={{ base: 8, md: 10 }}>
       {content.mapEmbedUrl ? (
         <Box>
           <SectionHeading>{t('routeMapHeading')}</SectionHeading>

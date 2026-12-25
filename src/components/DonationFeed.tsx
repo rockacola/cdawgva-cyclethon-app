@@ -16,20 +16,20 @@ export function DonationFeed({ donations }: Props) {
 
   if (donations.length === 0) {
     return (
-      <Text color="gray.500" mt={4}>
+      <Text color="gray.500" data-testid="DonationFeed" mt={4}>
         {t('noDonationsYet')}
       </Text>
     );
   }
 
   return (
-    <>
+    <Box data-testid="DonationFeed" display="contents">
       <Box display={{ base: 'block', md: 'none' }}>
         <DonationFeedMobile donations={donations} />
       </Box>
       <Box display={{ base: 'none', md: 'block' }}>
         <DonationFeedDesktop donations={donations} />
       </Box>
-    </>
+    </Box>
   );
 }

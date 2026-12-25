@@ -182,13 +182,13 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
 
 export function EditionsByRaiseChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
   return (
-    <>
+    <Box data-testid="EditionsByRaiseChart" display="contents">
       <Box display={{ base: 'none', md: 'block' }}>
         <DesktopChart currencyPrefix={currencyPrefix} editions={editions} />
       </Box>
       <Box display={{ base: 'block', md: 'none' }}>
         <MobileChart currencyPrefix={currencyPrefix} editions={editions} />
       </Box>
-    </>
+    </Box>
   );
 }

@@ -75,7 +75,7 @@ export function AboutContent() {
   const t = useTranslations('about');
 
   return (
-    <Box>
+    <Box data-testid="AboutContent">
       {/* Page header */}
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>

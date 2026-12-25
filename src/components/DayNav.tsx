@@ -24,6 +24,7 @@ export function DayNav({ availableDaySlugs, days }: Props) {
   return (
     <Box
       as="nav"
+      data-testid="DayNav"
       overflowX={{ base: 'auto', md: 'visible' }}
       position={{ md: 'sticky' }}
       top={{ md: 4 }}

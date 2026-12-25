@@ -25,7 +25,7 @@ export function DayMapLocations({ locations }: Props) {
   const t = useTranslations('dayPage');
 
   return (
-    <Box borderTopColor="fg" borderTopWidth="1px">
+    <Box borderTopColor="fg" borderTopWidth="1px" data-testid="DayMapLocations">
       {locations.map((loc) => {
         const displayTitle = resolvedLocale === 'JA' ? (loc.titleJa ?? loc.title) : loc.title;
         const categoryLabel = t(CATEGORY_TRANSLATION_KEYS[loc.category]);

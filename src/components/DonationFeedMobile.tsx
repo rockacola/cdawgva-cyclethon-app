@@ -21,7 +21,13 @@ export function DonationFeedMobile({ donations }: Props) {
   const renderNow = useNow();
 
   return (
-    <Stack borderRadius="sm" borderWidth="1px" gap={0} overflow="hidden">
+    <Stack
+      borderRadius="sm"
+      borderWidth="1px"
+      data-testid="DonationFeedMobile"
+      gap={0}
+      overflow="hidden"
+    >
       {donations.map((d) => {
         const ageMs = renderNow - d.completed_at * 1000;
         const glowStyle =

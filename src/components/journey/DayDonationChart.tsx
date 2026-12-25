@@ -1,5 +1,7 @@
 'use client';
 
+import { Box } from '@chakra-ui/react';
+
 import { DonationBarChart } from '@/components/DonationBarChart';
 import { useDayActivityBuckets } from '@/hooks/useDayActivityBuckets';
 import type { Donation } from '@/lib/types';
@@ -12,5 +14,9 @@ interface Props {
 export function DayDonationChart({ dateStr, donations }: Props) {
   const buckets = useDayActivityBuckets(dateStr, donations);
 
-  return <DonationBarChart buckets={buckets} />;
+  return (
+    <Box data-testid="DayDonationChart" display="contents">
+      <DonationBarChart buckets={buckets} />
+    </Box>
+  );
 }

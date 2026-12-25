@@ -88,7 +88,7 @@ export function SettingsModal({ onClose, open }: Props) {
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content>
+          <Dialog.Content data-testid="SettingsModal">
             <Dialog.Header borderBottomWidth="1px" borderColor="border">
               <Flex align="center" gap={3}>
                 <Box bg="accent" flexShrink={0} h="1px" w={4} />

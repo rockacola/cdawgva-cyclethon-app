@@ -69,7 +69,7 @@ export function DayPageContent({ content, day }: Props) {
   sectionIndex.donations = counter;
 
   return (
-    <Box>
+    <Box data-testid="DayPageContent">
       {/* ── Day header ────────────────────────────── */}
       <PageHeader>
         <Grid

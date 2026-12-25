@@ -60,7 +60,7 @@ export function TopDonors() {
   const topTxDayLabel = stats ? formatDayLabel(stats.topTransaction.completed_at) : null;
 
   return (
-    <Box>
+    <Box data-testid="TopDonors">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>

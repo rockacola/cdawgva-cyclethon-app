@@ -36,7 +36,7 @@ export function Footer() {
   ];
 
   return (
-    <Box as="footer" bg="fg" color="bg">
+    <Box as="footer" bg="fg" color="bg" data-testid="Footer">
       <PageContainer>
         <Box py={{ base: 10, md: 12 }}>
           <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>

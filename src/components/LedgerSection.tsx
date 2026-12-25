@@ -13,7 +13,11 @@ interface LedgerSectionProps {
 
 export function LedgerSection({ borderBottom = true, children, index, title }: LedgerSectionProps) {
   return (
-    <Box borderBottomWidth={borderBottom ? '1px' : 0} py={{ base: 10, md: 16 }}>
+    <Box
+      borderBottomWidth={borderBottom ? '1px' : 0}
+      data-testid="LedgerSection"
+      py={{ base: 10, md: 16 }}
+    >
       <Grid columnGap={{ base: 0, md: 10 }} templateColumns={{ base: '1fr', md: '200px 1fr' }}>
         {/* Side label column */}
         <Box display={{ base: 'none', md: 'block' }} position="relative">

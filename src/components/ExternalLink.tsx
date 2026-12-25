@@ -20,7 +20,13 @@ type Props = Omit<LinkProps, 'href' | 'rel' | 'target'> & {
 // it never wraps onto a line of its own.
 export function ExternalLink({ children, href, iconSize = 10, showIcon = true, ...props }: Props) {
   return (
-    <Link href={href} rel="noopener noreferrer" target="_blank" {...props}>
+    <Link
+      data-testid="ExternalLink"
+      href={href}
+      rel="noopener noreferrer"
+      target="_blank"
+      {...props}
+    >
       {children}
       {showIcon ? (
         <ExternalLinkIcon

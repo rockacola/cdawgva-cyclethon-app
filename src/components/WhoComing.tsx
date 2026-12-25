@@ -248,6 +248,7 @@ export function WhoComing() {
       background="border"
       border="1px solid"
       borderColor="border"
+      data-testid="WhoComing"
       gap="1px"
       templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }}
     >

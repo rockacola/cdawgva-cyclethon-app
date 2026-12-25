@@ -15,7 +15,12 @@ export function DonationTime({ timestamp }: Props) {
   const { resolvedLocale } = useLocaleContext();
 
   return (
-    <Text color="fg.subtle" display={{ base: 'inline-block', md: 'block' }} fontSize="xs">
+    <Text
+      color="fg.subtle"
+      data-testid="DonationTime"
+      display={{ base: 'inline-block', md: 'block' }}
+      fontSize="xs"
+    >
       {formatDonationTime(timestamp, timezoneMode, resolvedLocale)}
     </Text>
   );

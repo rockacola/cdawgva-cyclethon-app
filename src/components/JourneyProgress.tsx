@@ -58,7 +58,12 @@ export function JourneyProgress({ utcOffset }: JourneyProgressProps) {
   );
 
   return (
-    <Box mt={4} position="relative" px={{ base: '5px', md: '14px', lg: '20px' }}>
+    <Box
+      data-testid="JourneyProgress"
+      mt={4}
+      position="relative"
+      px={{ base: '5px', md: '14px', lg: '20px' }}
+    >
       {/* Connecting line */}
       <Box
         bgColor="border"

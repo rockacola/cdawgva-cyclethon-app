@@ -114,7 +114,7 @@ export function DonationSearcher() {
   ].filter(Boolean) as { label: string; onRemove: () => void }[];
 
   return (
-    <Box>
+    <Box data-testid="DonationSearcher">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader borderBottomWidth="0">
         <Flex align="center" gap={3} mb={4}>

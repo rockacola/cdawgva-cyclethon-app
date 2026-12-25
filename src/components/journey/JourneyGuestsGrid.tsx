@@ -31,7 +31,7 @@ export function JourneyGuestsGrid({ guests }: Props) {
   const guestDays = useMemo(() => computeGuestDays(), []);
 
   return (
-    <SimpleGrid columns={{ base: 2, md: 3 }} gap={1}>
+    <SimpleGrid columns={{ base: 2, md: 3 }} data-testid="JourneyGuestsGrid" gap={1}>
       {guests.map((guest) => {
         const displayName = resolvedLocale === 'JA' ? (guest.nameJa ?? guest.name) : guest.name;
         const days = guestDays.get(guest.handler) ?? 1;

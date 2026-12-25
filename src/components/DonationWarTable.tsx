@@ -49,14 +49,14 @@ export function DonationWarTable({ type, donations, maxCount }: Props) {
 
   if (stats.length === 0) {
     return (
-      <Text color="fg.muted" fontSize="sm">
+      <Text color="fg.muted" data-testid="DonationWarTable" fontSize="sm">
         No donations found.
       </Text>
     );
   }
 
   return (
-    <Table.Root borderRadius="0" size="sm" variant="outline">
+    <Table.Root borderRadius="0" data-testid="DonationWarTable" size="sm" variant="outline">
       <Table.Header bg="bg.subtle">
         <Table.Row>
           <Table.ColumnHeader

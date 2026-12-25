@@ -53,7 +53,7 @@ export function Header() {
   const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
   return (
-    <Box as="header" borderBottomWidth="1px" px={{ base: 4, md: 8 }} py={3}>
+    <Box as="header" borderBottomWidth="1px" data-testid="Header" px={{ base: 4, md: 8 }} py={3}>
       <HStack maxW="7xl" mx="auto">
         {/* Mobile burger */}
         <IconButton

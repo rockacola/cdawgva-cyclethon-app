@@ -20,7 +20,7 @@ export function DaySource({ redditAuthor, redditLabel, redditUrl }: Props) {
   }
 
   return (
-    <Box bg="bg.subtle" borderRadius="sm" mb={6} p={8}>
+    <Box bg="bg.subtle" borderRadius="sm" data-testid="DaySource" mb={6} p={8}>
       <HStack gap={2} mb={2}>
         <MessageSquare size={15} />
         <Text fontSize="sm" fontWeight="semibold">

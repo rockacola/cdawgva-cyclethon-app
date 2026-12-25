@@ -46,7 +46,7 @@ export function LatestDonations({ donations }: Props) {
   const filtered = applyFilter(donations, activeFilter);
 
   return (
-    <Box>
+    <Box data-testid="LatestDonations">
       {/* Filter chips */}
       <HStack flexWrap="wrap" gap={2} mb={6}>
         {filters.map(({ key, label }) => {

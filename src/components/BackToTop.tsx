@@ -28,6 +28,7 @@ export function BackToTop() {
       aria-label="Back to top"
       bottom={6}
       boxShadow="md"
+      data-testid="BackToTop"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       opacity={0.3}
       position="fixed"

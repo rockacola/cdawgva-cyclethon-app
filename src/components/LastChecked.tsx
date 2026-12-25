@@ -14,7 +14,7 @@ export function LastChecked({ isRefreshing = false, timestamp }: Props) {
   const t = useTranslations('common');
 
   return (
-    <HStack color="fg.muted" fontSize={{ base: 'xs', md: 'sm' }} gap={1}>
+    <HStack color="fg.muted" data-testid="LastChecked" fontSize={{ base: 'xs', md: 'sm' }} gap={1}>
       <Text fontWeight="medium">{t('lastChecked')}</Text>
       <HStack gap={1}>
         <RelativeTime showAbsoluteTime timestamp={timestamp} />

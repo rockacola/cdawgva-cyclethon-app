@@ -67,6 +67,7 @@ export function EditionsMenu() {
 
   return (
     <Box
+      data-testid="EditionsMenu"
       onBlur={(event) => {
         if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) {
           setOpen(false);

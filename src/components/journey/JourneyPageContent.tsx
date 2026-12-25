@@ -86,7 +86,7 @@ export function JourneyPageContent({
   const kJ = Math.round(totalCaloriesBurnt * KCAL_TO_KJ).toLocaleString();
 
   return (
-    <Box>
+    <Box data-testid="JourneyPageContent">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>

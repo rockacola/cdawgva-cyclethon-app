@@ -44,6 +44,7 @@ export function UnavailableTwitchButton() {
       <Tooltip.Trigger asChild>
         <Box
           cursor="not-allowed"
+          data-testid="UnavailableTwitchButton"
           display="block"
           onClick={() => {
             holdUntil.current = Date.now() + TAP_OPEN_MS;

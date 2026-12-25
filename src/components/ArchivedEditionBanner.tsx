@@ -15,7 +15,7 @@ export function ArchivedEditionBanner({ edition }: Props) {
   const t = useTranslations('archive');
 
   return (
-    <Box bg="bg.subtle" borderBottomWidth="1px">
+    <Box bg="bg.subtle" borderBottomWidth="1px" data-testid="ArchivedEditionBanner">
       <PageContainer>
         <Box py={3}>
           <Text fontWeight="semibold">

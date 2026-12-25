@@ -25,7 +25,7 @@ export function DayYouTubeEmbed({ twitchUrl, youtubeUrl }: Props) {
   const thumbnailUrl = id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : null;
 
   return (
-    <Stack gap={2}>
+    <Stack data-testid="DayYouTubeEmbed" gap={2}>
       {thumbnailUrl ? (
         <Box
           borderRadius="sm"

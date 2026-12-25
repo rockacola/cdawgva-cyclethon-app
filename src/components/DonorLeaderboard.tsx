@@ -24,11 +24,15 @@ export function DonorLeaderboard({ donations }: Props) {
   );
 
   if (ranked.length === 0) {
-    return <Text color="fg.muted">{tc('noDataYet')}</Text>;
+    return (
+      <Text color="fg.muted" data-testid="DonorLeaderboard">
+        {tc('noDataYet')}
+      </Text>
+    );
   }
 
   return (
-    <Box>
+    <Box data-testid="DonorLeaderboard">
       <Grid
         borderBottomWidth="1px"
         borderColor="fg"

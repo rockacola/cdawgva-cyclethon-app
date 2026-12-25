@@ -15,7 +15,7 @@ export function HeaderControls({ children }: { children?: React.ReactNode }) {
   const { resolvedLocale, setLocaleMode } = useLocaleContext();
 
   return (
-    <HStack gap={2}>
+    <HStack data-testid="HeaderControls" gap={2}>
       <Box
         _hover={{ color: 'fg' }}
         as="button"

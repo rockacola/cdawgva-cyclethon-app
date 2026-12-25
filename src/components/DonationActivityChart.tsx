@@ -13,7 +13,7 @@ export function DonationActivityChart() {
     ACTIVITY_CHART_BARS_DESKTOP;
 
   return (
-    <Box bg="bg.subtle" borderRadius="sm">
+    <Box bg="bg.subtle" borderRadius="sm" data-testid="DonationActivityChart">
       <DonationBarChart buckets={buckets.slice(-barCount)} />
     </Box>
   );

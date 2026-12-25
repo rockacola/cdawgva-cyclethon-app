@@ -127,7 +127,7 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
   const t = useTranslations('donationLive');
 
   return (
-    <Box>
+    <Box data-testid="DonationLiveFeed">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>

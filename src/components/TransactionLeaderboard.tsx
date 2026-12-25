@@ -26,11 +26,15 @@ export function TransactionLeaderboard({ donations }: Props) {
   );
 
   if (ranked.length === 0) {
-    return <Text color="fg.muted">{tc('noDataYet')}</Text>;
+    return (
+      <Text color="fg.muted" data-testid="TransactionLeaderboard">
+        {tc('noDataYet')}
+      </Text>
+    );
   }
 
   return (
-    <Box>
+    <Box data-testid="TransactionLeaderboard">
       <Grid
         borderBottomWidth="1px"
         borderColor="fg"

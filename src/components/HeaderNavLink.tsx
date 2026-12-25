@@ -18,6 +18,7 @@ export function HeaderNavLink({ active, children, href, sub = false }: Props) {
       borderBottomColor={active ? 'accent' : 'transparent'}
       borderBottomWidth="1.5px"
       color={active ? 'fg' : 'fg.muted'}
+      data-testid="HeaderNavLink"
       fontSize={sub ? '11px' : 'sm'}
       fontWeight={active ? 600 : 400}
       letterSpacing={sub ? 'wide' : 'normal'}

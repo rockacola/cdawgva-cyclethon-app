@@ -61,7 +61,7 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
     : null;
 
   return (
-    <>
+    <Box data-testid="LegacyEditionOverview" display="contents">
       <Box borderBottomWidth="1px" py={{ base: 10, md: 16 }}>
         {/* Masthead */}
         <HStack
@@ -101,6 +101,6 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
       <LedgerSection borderBottom={false} index={th('sectionDonationsIndex')}>
         <LatestDonations donations={donations} />
       </LedgerSection>
-    </>
+    </Box>
   );
 }

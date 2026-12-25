@@ -24,6 +24,7 @@ export function VideoCard({ badge, caption, size = 'large', title, videoId }: Pr
     <ExternalLink
       _hover={{ textDecoration: 'none', '& .thumb': { filter: 'brightness(1.08)' } }}
       color="fg"
+      data-testid="VideoCard"
       display="block"
       href={`https://www.youtube.com/watch?v=${videoId}`}
       showIcon={false}

@@ -13,6 +13,7 @@ export function HomeCause() {
     <Grid
       alignItems="start"
       columnGap={{ base: 0, md: 14 }}
+      data-testid="HomeCause"
       rowGap={8}
       templateColumns={{ base: '1fr', md: '1.2fr 1fr' }}
     >

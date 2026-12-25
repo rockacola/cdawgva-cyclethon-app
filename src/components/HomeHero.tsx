@@ -24,7 +24,7 @@ export function HomeHero({ stats }: HomeHeroProps) {
   const totalDonations = getTotalRaisedUSD(stats);
 
   return (
-    <Box borderBottomWidth="1px" py={{ base: 10, md: 16 }}>
+    <Box borderBottomWidth="1px" data-testid="HomeHero" py={{ base: 10, md: 16 }}>
       {/* Masthead metadata row */}
       <HStack
         color="fg.subtle"

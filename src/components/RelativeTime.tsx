@@ -23,7 +23,11 @@ export function RelativeTime({ timestamp, showAbsoluteTime = false }: Props) {
   if (showAbsoluteTime) {
     const absolute = formatAbsoluteTime(timestamp, timezoneMode);
     return (
-      <Text display={{ base: 'inline-block', md: 'block' }} suppressHydrationWarning>
+      <Text
+        data-testid="RelativeTime"
+        display={{ base: 'inline-block', md: 'block' }}
+        suppressHydrationWarning
+      >
         {relative} ({absolute})
       </Text>
     );
@@ -31,6 +35,7 @@ export function RelativeTime({ timestamp, showAbsoluteTime = false }: Props) {
 
   return (
     <Text
+      data-testid="RelativeTime"
       display={{ base: 'inline-block', md: 'block' }}
       suppressHydrationWarning
       title={formatAbsoluteTime(timestamp, timezoneMode)}

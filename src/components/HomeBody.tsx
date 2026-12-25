@@ -1,5 +1,7 @@
 'use client';
 
+import { Box } from '@chakra-ui/react';
+
 import { DailyDonationsChart } from '@/components/DailyDonationsChart';
 import { EditionVideos } from '@/components/EditionVideos';
 import { HomeCause } from '@/components/HomeCause';
@@ -18,7 +20,7 @@ export function HomeBody({ donations }: HomeBodyProps) {
   const t = useTranslations('home');
 
   return (
-    <>
+    <Box data-testid="HomeBody" display="contents">
       <LedgerSection index={t('sectionVideosIndex')}>
         <EditionVideos content={EDITION_CONTENT[2026]} vods={[]} />
       </LedgerSection>
@@ -38,6 +40,6 @@ export function HomeBody({ donations }: HomeBodyProps) {
       <LedgerSection borderBottom={false} index={t('sectionDonationsIndex')}>
         <LatestDonations donations={donations} />
       </LedgerSection>
-    </>
+    </Box>
   );
 }

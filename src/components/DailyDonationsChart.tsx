@@ -1,5 +1,7 @@
 'use client';
 
+import { Box } from '@chakra-ui/react';
+
 import { DonationsPerDayChart } from '@/components/DonationsPerDayChart';
 import { useDailyTotals } from '@/hooks/useDailyTotals';
 import { RANGE_2026 } from '@/lib/dailyDonationsChartData';
@@ -10,6 +12,8 @@ import { RANGE_2026 } from '@/lib/dailyDonationsChartData';
 export function DailyDonationsChart() {
   const { dailyTotals, isLoading } = useDailyTotals();
   return (
-    <DonationsPerDayChart dailyTotals={dailyTotals} isLoading={isLoading} range={RANGE_2026} />
+    <Box data-testid="DailyDonationsChart" display="contents">
+      <DonationsPerDayChart dailyTotals={dailyTotals} isLoading={isLoading} range={RANGE_2026} />
+    </Box>
   );
 }

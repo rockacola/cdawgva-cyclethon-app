@@ -20,6 +20,7 @@ export function PlaceCard({ cents, name, place, subLabel, whole }: Props) {
       _hover={{ boxShadow: '0 10px 15px -3px rgba(0,0,0,0.12)' }}
       borderColor="transparent"
       boxShadow="0 4px 6px -1px rgba(0,0,0,0.08)"
+      data-testid="PlaceCard"
       transition="box-shadow 0.3s ease"
     >
       <Card.Body gap={2} p={4}>

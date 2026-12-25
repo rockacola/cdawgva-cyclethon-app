@@ -5,5 +5,9 @@ interface Props {
 }
 
 export function PageContainer({ children }: Props) {
-  return <Container maxW="5xl">{children}</Container>;
+  return (
+    <Container data-testid="PageContainer" maxW="5xl">
+      {children}
+    </Container>
+  );
 }

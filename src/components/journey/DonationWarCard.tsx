@@ -18,7 +18,7 @@ export function DonationWarCard({ children, timezoneMode, war }: Props) {
   const displayTitle = resolvedLocale === 'JA' ? (war.titleJa ?? war.title) : war.title;
 
   return (
-    <Box my={4}>
+    <Box data-testid="DonationWarCard" my={4}>
       <Text color="fg.muted" fontSize="sm" fontWeight="semibold" mb={1}>
         {displayTitle}
       </Text>

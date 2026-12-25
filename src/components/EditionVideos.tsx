@@ -49,7 +49,7 @@ export function EditionVideos({ content, vods }: Props) {
   }
 
   return (
-    <Box>
+    <Box data-testid="EditionVideos">
       {recaps.length > 0 ? (
         <Box>
           <SubHeading>{t('recapsHeading')}</SubHeading>

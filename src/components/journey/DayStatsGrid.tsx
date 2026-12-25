@@ -88,6 +88,7 @@ export function DayStatsGrid({
       bg="border"
       borderColor="border"
       borderWidth="1px"
+      data-testid="DayStatsGrid"
       gap="1px"
       gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(3, 1fr)' }}
     >

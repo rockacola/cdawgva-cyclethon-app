@@ -18,6 +18,7 @@ export function FundraiseCard({ amount, currency, label }: Props) {
       borderColor="yellow.500/30"
       borderRadius="xl"
       borderWidth="2px"
+      data-testid="FundraiseCard"
       p={4}
     >
       <Text

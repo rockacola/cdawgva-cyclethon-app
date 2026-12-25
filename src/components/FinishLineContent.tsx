@@ -43,7 +43,7 @@ export function FinishLineContent() {
   const t = useTranslations('finishLine');
 
   return (
-    <Box>
+    <Box data-testid="FinishLineContent">
       {/* Page header */}
       <PageHeader>
         <SectionLabel>{t('eventLabel')}</SectionLabel>

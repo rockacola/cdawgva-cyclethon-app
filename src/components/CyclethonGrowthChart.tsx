@@ -1,6 +1,6 @@
 'use client';
 
-import { HStack, Text, useBreakpointValue } from '@chakra-ui/react';
+import { Box, HStack, Text, useBreakpointValue } from '@chakra-ui/react';
 import { useState } from 'react';
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { NameType, Payload, ValueType } from 'recharts/types/component/DefaultTooltipContent';
@@ -159,7 +159,7 @@ export function CyclethonGrowthChart() {
   }
 
   return (
-    <>
+    <Box data-testid="CyclethonGrowthChart" display="contents">
       <ResponsiveContainer height={300} width="100%">
         <LineChart data={data} margin={{ bottom: 0, left: 0, right: 24, top: 4 }}>
           <XAxis
@@ -238,6 +238,6 @@ export function CyclethonGrowthChart() {
         </LineChart>
       </ResponsiveContainer>
       <CustomLegend hidden={hidden} onToggle={toggleSeries} />
-    </>
+    </Box>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 
 import { useTranslations } from '@/hooks/useTranslations';
 import { isAnonymous } from '@/lib/donationUtils';
@@ -14,10 +14,20 @@ export function DonorName({ name }: Props) {
 
   if (isAnonymous(name)) {
     return (
-      <Text as="span" color="fg.muted" fontStyle="italic" fontWeight="normal">
+      <Text
+        as="span"
+        color="fg.muted"
+        data-testid="DonorName"
+        fontStyle="italic"
+        fontWeight="normal"
+      >
         {t('anonymous')}
       </Text>
     );
   }
-  return <>{name}</>;
+  return (
+    <Box data-testid="DonorName" display="contents">
+      {name}
+    </Box>
+  );
 }

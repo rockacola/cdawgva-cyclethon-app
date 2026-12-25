@@ -16,6 +16,7 @@ export function StatsStrip({ items }: Props) {
   return (
     <Grid
       borderTopWidth="1px"
+      data-testid="StatsStrip"
       gridTemplateColumns={{
         base: 'repeat(2, 1fr)',
         sm: `repeat(${Math.max(items.length, 1)}, 1fr)`,

@@ -17,7 +17,7 @@ export function DayGuests({ guests }: Props) {
   const { resolvedLocale } = useLocaleContext();
 
   return (
-    <Stack direction={{ base: 'column', md: 'row' }} gap={4}>
+    <Stack data-testid="DayGuests" direction={{ base: 'column', md: 'row' }} gap={4}>
       {guests.map((guest) => {
         const displayName = resolvedLocale === 'JA' ? (guest.nameJa ?? guest.name) : guest.name;
 

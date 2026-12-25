@@ -11,6 +11,7 @@ export function AvatarImage({ alt, src }: Props) {
     <Box
       _hover={{ filter: 'opacity(1)' }}
       aspectRatio={4 / 3}
+      data-testid="AvatarImage"
       filter="opacity(0.85)"
       overflow="hidden"
       position="relative"

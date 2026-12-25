@@ -1,6 +1,6 @@
 'use client';
 
-import { Text } from '@chakra-ui/react';
+import { Box, Text } from '@chakra-ui/react';
 
 import { useTranslations } from '@/hooks/useTranslations';
 import type { DonationWarEntry } from '@/lib/journey';
@@ -23,7 +23,7 @@ export function DayDonationWar({ donations, wars }: Props) {
   const { timezoneMode } = useTimezoneContext();
 
   return (
-    <>
+    <Box data-testid="DayDonationWar" display="contents">
       {wars.map((war) => (
         <DonationWarCard
           key={`${war.startTimestamp}-${war.type}`}
@@ -42,6 +42,6 @@ export function DayDonationWar({ donations, wars }: Props) {
       <Text color="fg.muted" fontSize="xs" mt={2}>
         {t('disclaimer')}
       </Text>
-    </>
+    </Box>
   );
 }

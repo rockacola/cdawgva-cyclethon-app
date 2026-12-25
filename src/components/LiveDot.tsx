@@ -8,7 +8,7 @@ interface Props {
 
 export function LiveDot({ active }: Props) {
   return (
-    <>
+    <Box data-testid="LiveDot" display="contents">
       <style>{`
         @keyframes radarRing {
           0% { transform: scale(1); opacity: 0.8; }
@@ -38,6 +38,6 @@ export function LiveDot({ active }: Props) {
           w={3}
         />
       </Box>
-    </>
+    </Box>
   );
 }

@@ -13,7 +13,7 @@ export interface FlatCardProps {
 
 export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
   return (
-    <Box borderColor="border" borderWidth="1px" p={5}>
+    <Box borderColor="border" borderWidth="1px" data-testid="FlatCard" p={5}>
       <Flex align="center" color="accent" gap={2} mb={3}>
         {icon}
         <Text fontFamily="mono" fontSize="xs" letterSpacing="widest" textTransform="uppercase">

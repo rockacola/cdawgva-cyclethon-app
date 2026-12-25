@@ -38,6 +38,7 @@ export function DonationBarChartTooltip({
 
   return (
     <div
+      data-testid="DonationBarChartTooltip"
       style={{
         background: bg,
         border: `1px solid ${borderColor}`,

@@ -30,6 +30,7 @@ export function YouTubeThumbnail({ alt, quality = 'standard', sizes, videoId }: 
       aspectRatio={16 / 9}
       bg="bg.muted"
       borderRadius="2px"
+      data-testid="YouTubeThumbnail"
       overflow="hidden"
       position="relative"
     >

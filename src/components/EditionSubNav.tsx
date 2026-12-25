@@ -30,6 +30,7 @@ export function EditionSubNav() {
       as="nav"
       bg="bg.subtle"
       borderBottomWidth="1px"
+      data-testid="EditionSubNav"
       px={{ base: 4, md: 8 }}
     >
       <HStack
