@@ -7,26 +7,24 @@ interface Props {
   active: boolean;
   children: React.ReactNode;
   href: string;
-  sub?: boolean;
+  // Inside a segmented group (EditionSubNav): the active item is a raised white pill.
+  segmented?: boolean;
 }
 
-export function HeaderNavLink({ active, children, href, sub = false }: Props) {
+export function HeaderNavLink({ active, children, href, segmented = false }: Props) {
   return (
     <Link
-      _hover={{ color: 'fg', textDecoration: 'none', borderBottomColor: 'accent' }}
+      _hover={{ color: 'fg', textDecoration: 'none' }}
       asChild
-      borderBottomColor={active ? 'accent' : 'transparent'}
-      borderBottomWidth="1.5px"
+      bg={active ? (segmented ? 'bg' : 'bg.muted') : 'transparent'}
+      borderRadius="pill"
+      boxShadow={active && segmented ? 'floating' : undefined}
       color={active ? 'fg' : 'fg.muted'}
       data-testid="HeaderNavLink"
-      fontSize={sub ? '11px' : 'sm'}
-      fontWeight={active ? 600 : 400}
-      letterSpacing={sub ? 'wide' : 'normal'}
-      pb={0.5}
-      px={sub ? 2 : 3}
-      py={1}
-      textTransform={sub ? 'uppercase' : 'none'}
-      transition="all 0.12s"
+      px="14px"
+      py="6px"
+      textStyle="ui"
+      transition="background-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out"
     >
       <NextLink href={href}>
         <Span>{children}</Span>

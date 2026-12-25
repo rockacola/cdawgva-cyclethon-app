@@ -20,6 +20,7 @@ import { DonateLinkButton } from '@/components/DonateLinkButton';
 import { EditionsMenu } from '@/components/EditionsMenu';
 import { HeaderControls } from '@/components/HeaderControls';
 import { HeaderNavLink as NavLink } from '@/components/HeaderNavLink';
+import { PageContainer } from '@/components/PageContainer';
 import { useTranslations } from '@/hooks/useTranslations';
 import { CURRENT_EDITION, EDITIONS } from '@/lib/editions';
 
@@ -53,103 +54,105 @@ export function Header() {
   const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
   return (
-    <Box as="header" borderBottomWidth="1px" data-testid="Header" px={{ base: 4, md: 8 }} py={3}>
-      <HStack maxW="7xl" mx="auto">
-        {/* Mobile burger */}
-        <IconButton
-          aria-label="Open menu"
-          display={{ base: 'flex', md: 'none' }}
-          onClick={() => setDrawerOpen(true)}
-          size="sm"
-          variant="ghost"
-        >
-          <Menu size={18} />
-        </IconButton>
+    <Box as="header" data-testid="Header">
+      <PageContainer>
+        <HStack h="72px">
+          {/* Mobile burger */}
+          <IconButton
+            aria-label="Open menu"
+            display={{ base: 'flex', md: 'none' }}
+            onClick={() => setDrawerOpen(true)}
+            size="sm"
+            variant="ghost"
+          >
+            <Menu size={18} />
+          </IconButton>
 
-        {/* Wordmark */}
-        <HStack asChild gap={2.5} textDecoration="none">
-          <NextLink href={homeHref}>
-            <Box display={{ base: 'none', sm: 'block' }}>
-              <Span color="fg" lineHeight={1.2} textStyle="wordmark">
-                Cyclethon
-              </Span>{' '}
-              <Span color="fg.subtle" lineHeight={1.2} textStyle="labelPlain">
-                Tracker
-              </Span>
-            </Box>
-          </NextLink>
-        </HStack>
+          {/* Wordmark */}
+          <HStack asChild gap={2.5} textDecoration="none">
+            <NextLink href={homeHref}>
+              <Box display={{ base: 'none', sm: 'block' }}>
+                <Span color="fg" lineHeight={1.2} textStyle="wordmark">
+                  Cyclethon
+                </Span>{' '}
+                <Span color="fg.subtle" lineHeight={1.2} textStyle="labelPlain">
+                  Tracker
+                </Span>
+              </Box>
+            </NextLink>
+          </HStack>
 
-        {/* Desktop nav */}
-        <HStack display={{ base: 'none', md: 'flex' }} flex={1} gap={0} justify="center">
-          {pageLinks.map(({ href, labelKey }) => (
-            <NavLink active={isActive(href)} href={href} key={href}>
-              {t(labelKey)}
-            </NavLink>
-          ))}
-          <EditionsMenu />
-        </HStack>
+          {/* Desktop nav */}
+          <HStack display={{ base: 'none', md: 'flex' }} flex={1} gap={0} justify="center">
+            {pageLinks.map(({ href, labelKey }) => (
+              <NavLink active={isActive(href)} href={href} key={href}>
+                {t(labelKey)}
+              </NavLink>
+            ))}
+            <EditionsMenu />
+          </HStack>
 
-        <Spacer display={{ base: 'flex', md: 'none' }} />
+          <Spacer display={{ base: 'flex', md: 'none' }} />
 
-        {/* Right controls */}
-        <HeaderControls>
-          {hasLiveEdition ? (
-            <DonateLinkButton display={{ base: 'none', md: 'inline-block' }} />
-          ) : null}
-        </HeaderControls>
+          {/* Right controls */}
+          <HeaderControls>
+            {hasLiveEdition ? (
+              <DonateLinkButton display={{ base: 'none', md: 'inline-block' }} />
+            ) : null}
+          </HeaderControls>
 
-        {/* Mobile drawer: the Editions menu is a plain list here, no dropdown. */}
-        <Drawer.Root
-          onOpenChange={(e) => setDrawerOpen(e.open)}
-          open={drawerOpen}
-          placement="start"
-        >
-          <Portal>
-            <Drawer.Backdrop />
-            <Drawer.Positioner>
-              <Drawer.Content>
-                <Drawer.CloseTrigger asChild>
-                  <IconButton
-                    aria-label="Close menu"
-                    position="absolute"
-                    right={3}
-                    size="sm"
-                    top={3}
-                    variant="ghost"
-                  >
-                    <X size={18} />
-                  </IconButton>
-                </Drawer.CloseTrigger>
-                <Drawer.Body pt={12}>
-                  <Stack gap={1}>
-                    {pageLinks.map(({ href, labelKey }) => (
-                      <DrawerLink active={isActive(href)} href={href} key={href}>
-                        {t(labelKey)}
-                      </DrawerLink>
-                    ))}
-                    <Span pb={1} pt={4} px={3} textStyle="labelMuted">
-                      {t('editions')}
-                    </Span>
-                    {[...EDITIONS].reverse().map((edition) => {
-                      const href = `/${edition.year}`;
-                      return (
+          {/* Mobile drawer: the Editions menu is a plain list here, no dropdown. */}
+          <Drawer.Root
+            onOpenChange={(e) => setDrawerOpen(e.open)}
+            open={drawerOpen}
+            placement="start"
+          >
+            <Portal>
+              <Drawer.Backdrop />
+              <Drawer.Positioner>
+                <Drawer.Content>
+                  <Drawer.CloseTrigger asChild>
+                    <IconButton
+                      aria-label="Close menu"
+                      position="absolute"
+                      right={3}
+                      size="sm"
+                      top={3}
+                      variant="ghost"
+                    >
+                      <X size={18} />
+                    </IconButton>
+                  </Drawer.CloseTrigger>
+                  <Drawer.Body pt={12}>
+                    <Stack gap={1}>
+                      {pageLinks.map(({ href, labelKey }) => (
                         <DrawerLink active={isActive(href)} href={href} key={href}>
-                          {edition.year}
-                          <Span color="fg.subtle" fontSize="xs" ml={2}>
-                            {tl('title', { editionNumber: edition.editionNumber })}
-                          </Span>
+                          {t(labelKey)}
                         </DrawerLink>
-                      );
-                    })}
-                    {hasLiveEdition ? <DonateLinkButton display="block" mt={2} /> : null}
-                  </Stack>
-                </Drawer.Body>
-              </Drawer.Content>
-            </Drawer.Positioner>
-          </Portal>
-        </Drawer.Root>
-      </HStack>
+                      ))}
+                      <Span pb={1} pt={4} px={3} textStyle="labelMuted">
+                        {t('editions')}
+                      </Span>
+                      {[...EDITIONS].reverse().map((edition) => {
+                        const href = `/${edition.year}`;
+                        return (
+                          <DrawerLink active={isActive(href)} href={href} key={href}>
+                            {edition.year}
+                            <Span color="fg.subtle" fontSize="xs" ml={2}>
+                              {tl('title', { editionNumber: edition.editionNumber })}
+                            </Span>
+                          </DrawerLink>
+                        );
+                      })}
+                      {hasLiveEdition ? <DonateLinkButton display="block" mt={2} /> : null}
+                    </Stack>
+                  </Drawer.Body>
+                </Drawer.Content>
+              </Drawer.Positioner>
+            </Portal>
+          </Drawer.Root>
+        </HStack>
+      </PageContainer>
     </Box>
   );
 }

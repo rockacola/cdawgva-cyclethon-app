@@ -35,39 +35,34 @@ export function Footer() {
     { href: '/about-site', label: t('siteLinkAbout') },
   ];
 
+  const linkProps = {
+    _hover: { color: 'fg', textDecoration: 'underline', textUnderlineOffset: '3px' },
+    color: 'fg.muted',
+    textStyle: 'plain',
+    transition: 'color .2s ease-out',
+  } as const;
+
   return (
-    <Box as="footer" bg="fg" color="bg" data-testid="Footer">
+    <Box as="footer" bg="bg.subtle" data-testid="Footer">
       <PageContainer>
-        <Box py={{ base: 10, md: 12 }}>
+        <Box py={{ base: 12, md: 16 }}>
           <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>
             {/* Brand */}
             <Stack gap={3}>
-              <Text fontSize="2xl" fontWeight={400} textStyle="heading">
-                CDawgVA Cyclethon
-              </Text>
-              <Text color="fg.subtle" textStyle="labelPlain">
-                {t('brandTagline')}
-              </Text>
-              <Text color="bg" fontSize="xs" lineHeight={1.6} opacity={0.6}>
+              <Text textStyle="heading">CDawgVA Cyclethon</Text>
+              <Text textStyle="caption">{t('brandTagline')}</Text>
+              <Text lineHeight={1.6} textStyle="caption">
                 {t('brandDescription')}
               </Text>
             </Stack>
 
             {/* The Cause */}
             <Stack gap={3}>
-              <Text color="fg.subtle" textStyle="labelPlain">
+              <Text color="fg" textStyle="labelPlain">
                 {t('causeHeading')}
               </Text>
               {causeLinks.map(({ href, label }) => (
-                <ExternalLink
-                  _hover={{ opacity: 1, textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                  color="bg"
-                  fontSize="sm"
-                  href={href}
-                  key={label}
-                  opacity={0.65}
-                  transition="opacity 0.2s ease-out"
-                >
+                <ExternalLink fontSize="sm" href={href} key={label} {...linkProps}>
                   {label}
                 </ExternalLink>
               ))}
@@ -75,39 +70,21 @@ export function Footer() {
 
             {/* Site */}
             <Stack gap={3}>
-              <Text color="fg.subtle" textStyle="labelPlain">
+              <Text color="fg" textStyle="labelPlain">
                 {t('siteHeading')}
               </Text>
               {siteLinks.map(({ href, label }) => (
-                <Link
-                  _hover={{ opacity: 1, textDecoration: 'underline', textUnderlineOffset: '3px' }}
-                  asChild
-                  color="bg"
-                  fontSize="sm"
-                  key={label}
-                  opacity={0.65}
-                  transition="opacity 0.2s ease-out"
-                >
+                <Link asChild fontSize="sm" key={label} {...linkProps}>
                   <NextLink href={href}>{label}</NextLink>
                 </Link>
               ))}
             </Stack>
           </SimpleGrid>
 
-          {/* Bottom rule */}
-          <HStack
-            borderTopColor="fg.subtle"
-            borderTopWidth="1px"
-            justify="space-between"
-            mt={{ base: 8, md: 10 }}
-            pt={4}
-          >
-            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="caption">
-              {t('disclaimer')}
-            </Text>
-            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="caption">
-              v{process.env.APP_VERSION}
-            </Text>
+          {/* Bottom row */}
+          <HStack borderTopWidth="1px" justify="space-between" mt={{ base: 8, md: 10 }} pt={4}>
+            <Text textStyle="caption">{t('disclaimer')}</Text>
+            <Text textStyle="caption">v{process.env.APP_VERSION}</Text>
           </HStack>
         </Box>
       </PageContainer>

@@ -1,15 +1,16 @@
 'use client';
 
-import { Box, HStack } from '@chakra-ui/react';
+import { HStack } from '@chakra-ui/react';
 import { usePathname } from 'next/navigation';
 
 import { HeaderNavLink as NavLink } from '@/components/HeaderNavLink';
+import { PageContainer } from '@/components/PageContainer';
 import { useTranslations } from '@/hooks/useTranslations';
 import { useEditionContext } from '@/providers/EditionProvider';
 
-// Second-tier nav for an edition that has its own sections, centred like the
-// first tier. Overview is the first item. Scrolls sideways (left aligned) on
-// narrow screens instead of wrapping. Only 2026 uses it today.
+// Second-tier nav for an edition that has its own sections: a segmented pill
+// group, centred on desktop. Overview is the first item. Scrolls sideways (left
+// aligned) on narrow screens instead of wrapping. Only 2026 uses it today.
 export function EditionSubNav() {
   const year = useEditionContext();
   const pathname = usePathname();
@@ -25,33 +26,32 @@ export function EditionSubNav() {
   ];
 
   return (
-    <Box
-      aria-label={String(year)}
-      as="nav"
-      bg="bg.subtle"
-      borderBottomWidth="1px"
-      data-testid="EditionSubNav"
-      px={{ base: 4, md: 8 }}
-    >
-      <HStack
-        gap={0}
-        justify={{ base: 'flex-start', md: 'center' }}
-        maxW="7xl"
-        mx="auto"
-        overflowX="auto"
-        py={2}
-        whiteSpace="nowrap"
-      >
-        {items.map(({ exact, href, label }) => (
-          <NavLink
-            active={exact ? pathname === href : pathname.startsWith(href)}
-            href={href}
-            key={href}
-          >
-            {label}
-          </NavLink>
-        ))}
-      </HStack>
-    </Box>
+    <nav aria-label={String(year)} data-testid="EditionSubNav">
+      <PageContainer>
+        <HStack
+          bg="bg.muted"
+          borderRadius="pill"
+          css={{ scrollbarWidth: 'none' }}
+          gap={0.5}
+          maxW="100%"
+          mx={{ base: 0, md: 'auto' }}
+          overflowX="auto"
+          p={1}
+          w="fit-content"
+          whiteSpace="nowrap"
+        >
+          {items.map(({ exact, href, label }) => (
+            <NavLink
+              active={exact ? pathname === href : pathname.startsWith(href)}
+              href={href}
+              key={href}
+              segmented
+            >
+              {label}
+            </NavLink>
+          ))}
+        </HStack>
+      </PageContainer>
+    </nav>
   );
 }

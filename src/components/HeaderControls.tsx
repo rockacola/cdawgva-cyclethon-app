@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, HStack, IconButton } from '@chakra-ui/react';
+import { Button, HStack, IconButton } from '@chakra-ui/react';
 import { Settings } from 'lucide-react';
 import { useState } from 'react';
 
@@ -16,20 +16,13 @@ export function HeaderControls({ children }: { children?: React.ReactNode }) {
 
   return (
     <HStack data-testid="HeaderControls" gap={2}>
-      <Box
-        _hover={{ color: 'fg' }}
-        as="button"
-        borderRadius="control"
-        color="fg.subtle"
-        cursor="pointer"
-        fontWeight="semibold"
+      <Button
         onClick={() => setLocaleMode(resolvedLocale === 'EN' ? 'JA' : 'EN')}
-        px={1.5}
-        py={1}
-        textStyle="labelPlain"
+        size="sm"
+        variant="subtle"
       >
         {resolvedLocale === 'EN' ? '日本語' : 'EN'}
-      </Box>
+      </Button>
 
       <IconButton
         aria-label="Open settings"

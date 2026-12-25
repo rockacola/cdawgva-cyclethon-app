@@ -89,16 +89,14 @@ export function EditionsMenu() {
       ref={wrapperRef}
     >
       <Box
-        _hover={{ borderBottomColor: 'accent', color: 'fg' }}
+        _hover={{ color: 'fg' }}
         aria-expanded={open}
         aria-haspopup="true"
         as="button"
-        borderBottomColor={active || open ? 'accent' : 'transparent'}
-        borderBottomWidth="1.5px"
+        bg={active || open ? 'bg.muted' : 'transparent'}
+        borderRadius="pill"
         color={active || open ? 'fg' : 'fg.muted'}
         cursor="pointer"
-        fontSize="sm"
-        fontWeight={active ? 600 : 400}
         onClick={() => {
           if (open && pinned) {
             setOpen(false);
@@ -108,10 +106,10 @@ export function EditionsMenu() {
             setPinned(true);
           }
         }}
-        pb={0.5}
-        px={3}
-        py={1}
-        transition="all 0.12s"
+        px="14px"
+        py="6px"
+        textStyle="ui"
+        transition="background-color .2s ease-out, color .2s ease-out"
       >
         <HStack gap={1}>
           <Span>{t('editions')}</Span>
@@ -140,8 +138,9 @@ export function EditionsMenu() {
             const current = pathname.startsWith(href);
             return (
               <Link
-                _hover={{ bg: 'bg.subtle', textDecoration: 'none' }}
+                _hover={{ bg: 'bg.muted', textDecoration: 'none' }}
                 asChild
+                borderRadius="10px"
                 display="block"
                 fontWeight={current ? 600 : 400}
                 key={edition.year}
