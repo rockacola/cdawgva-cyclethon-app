@@ -26,6 +26,13 @@ export function getArchivedDonationsDayUrl(eventKey: string, dateStr: string): s
   return `${R2_BASE_URL}/${eventKey}/donations-${dateStr}.json`;
 }
 
+// Twitch deletes past broadcasts after a while, and every Cyclethon 5 VOD link
+// has expired (checked 2026-12-25). While this is false the day pages show a
+// disabled "Watch on Twitch" button with a tooltip instead of a dead link. The
+// YouTube VODs on the CDawgVODs channel are the permanent copies. Revisit per
+// edition when a live edition's VODs are still available.
+export const TWITCH_VODS_AVAILABLE = false;
+
 // Client-side polling interval in milliseconds
 export const DONATION_REFETCH_INTERVAL = 300_000;
 

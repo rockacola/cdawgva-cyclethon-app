@@ -6,7 +6,10 @@ import { SiTwitch, SiYoutube } from 'react-icons/si';
 
 import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
+import { TWITCH_VODS_AVAILABLE } from '@/lib/constants';
 import { getYouTubeVideoId } from '@/lib/youtube';
+
+import { UnavailableTwitchButton } from './UnavailableTwitchButton';
 
 const TWITCH_COLOR = '#9146FF';
 const YOUTUBE_COLOR = '#FF0000';
@@ -56,18 +59,22 @@ export function DayYouTubeEmbed({ twitchUrl, youtubeUrl }: Props) {
       ) : null}
 
       {twitchUrl ? (
-        <Button
-          asChild
-          size="sm"
-          style={{ borderColor: TWITCH_COLOR, color: TWITCH_COLOR }}
-          variant="ghost"
-          width="full"
-        >
-          <ExternalLink _hover={{ textDecoration: 'none' }} href={twitchUrl}>
-            <SiTwitch size={15} />
-            {t('watchOnTwitch')}
-          </ExternalLink>
-        </Button>
+        TWITCH_VODS_AVAILABLE ? (
+          <Button
+            asChild
+            size="sm"
+            style={{ borderColor: TWITCH_COLOR, color: TWITCH_COLOR }}
+            variant="ghost"
+            width="full"
+          >
+            <ExternalLink _hover={{ textDecoration: 'none' }} href={twitchUrl}>
+              <SiTwitch size={15} />
+              {t('watchOnTwitch')}
+            </ExternalLink>
+          </Button>
+        ) : (
+          <UnavailableTwitchButton />
+        )
       ) : null}
     </Stack>
   );
