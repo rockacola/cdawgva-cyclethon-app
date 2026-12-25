@@ -21,12 +21,27 @@ export function chartRowKind(day: string | undefined): ChartRowKind {
   return 'day';
 }
 
-export const DAY_COUNT = 15;
-// Date strings match the timezone in the stats payload (Asia/Tokyo)
-export const EVENT_START_DATE = '2026-04-05'; // Day 1
-export const EVENT_END_DATE = '2026-04-19'; // Day 15
+// The event days of one edition. Dates are YYYY-MM-DD and match the timezone in
+// the stats payload (Asia/Tokyo).
+export interface ChartRange {
+  dayCount: number;
+  // Day 1.
+  startDate: string;
+}
 
-export function buildChartData(dailyTotals: DailyTotal[]): ChartRow[] {
+export const RANGE_2026: ChartRange = { dayCount: 15, startDate: '2026-04-05' };
+
+const DAY_MS = 86_400_000;
+
+function addDays(isoDate: string, days: number): string {
+  return new Date(Date.parse(`${isoDate}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+export function buildChartData(
+  dailyTotals: DailyTotal[],
+  range: ChartRange = RANGE_2026
+): ChartRow[] {
+  const endDate = addDays(range.startDate, range.dayCount - 1);
   const byDate = new Map<string, number>();
   for (const entry of dailyTotals) {
     const usd = entry.by_currency['USD'];
@@ -43,9 +58,9 @@ export function buildChartData(dailyTotals: DailyTotal[]): ChartRow[] {
       continue;
     }
     const dollars = usd.amount_cent / 100;
-    if (entry.date < EVENT_START_DATE) {
+    if (entry.date < range.startDate) {
       preDollars += dollars;
-    } else if (entry.date > EVENT_END_DATE) {
+    } else if (entry.date > endDate) {
       postDollars += dollars;
     }
   }
@@ -53,12 +68,8 @@ export function buildChartData(dailyTotals: DailyTotal[]): ChartRow[] {
   let running = preDollars;
   const preEntry = { cumulative: running, day: 'Pre', dollars: preDollars };
 
-  // Generate day date strings for map lookups — UTC-based generation is fine
-  // since ISO date strings (YYYY-MM-DD) are timezone-agnostic keys
-  const dayOneMs = Date.UTC(2026, 3, 5);
-  const dayEntries = Array.from({ length: DAY_COUNT }, (_, i) => {
-    const dateStr = new Date(dayOneMs + i * 86_400_000).toISOString().slice(0, 10);
-    const dollars = byDate.get(dateStr) ?? 0;
+  const dayEntries = Array.from({ length: range.dayCount }, (_, i) => {
+    const dollars = byDate.get(addDays(range.startDate, i)) ?? 0;
     running += dollars;
     return { cumulative: running, day: `Day ${i + 1}`, dollars };
   });
