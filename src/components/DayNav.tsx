@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Link, Stack, Text } from '@chakra-ui/react';
+import { Box, HStack, Link, Stack, Text } from '@chakra-ui/react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -46,44 +46,50 @@ export function DayNav({ availableDaySlugs, days }: Props) {
 
           if (!hasData) {
             return (
-              <Box
-                borderRadius="control"
+              <HStack
+                borderRadius="pill"
                 cursor="not-allowed"
+                gap={3}
+                justify="space-between"
                 key={slug}
                 opacity={0.35}
-                px={3}
-                py={1.5}
+                px="14px"
+                py="6px"
                 whiteSpace="nowrap"
               >
-                <Text color="fg.muted" fontSize="sm">
+                <Text color="fg.muted" textStyle="ui">
                   {dayLabel}
                 </Text>
-                <Text color="fg.subtle" fontSize="xs">
-                  {dateLabel}
-                </Text>
-              </Box>
+                <Text textStyle="caption">{dateLabel}</Text>
+              </HStack>
             );
           }
 
           return (
             <Link
-              _hover={{ bg: 'bg.subtle', color: 'fg', textDecoration: 'none' }}
+              _hover={{
+                bg: isActive ? 'bg.muted' : 'bg.subtle',
+                color: 'fg',
+                textDecoration: 'none',
+              }}
               asChild
-              bgColor={isActive ? 'bg.subtle' : undefined}
-              borderRadius="control"
+              bg={isActive ? 'bg.muted' : undefined}
+              borderRadius="pill"
               color={isActive ? 'fg' : 'fg.muted'}
               display="block"
-              fontWeight={isActive ? 'semibold' : 'normal'}
               key={slug}
-              px={3}
-              py={1.5}
+              px="14px"
+              py="6px"
+              transition="background-color .2s ease-out, color .2s ease-out"
               whiteSpace="nowrap"
             >
               <NextLink href={href}>
-                <Text fontSize="sm">{dayLabel}</Text>
-                <Text color="fg.subtle" fontSize="xs">
-                  {dateLabel}
-                </Text>
+                <HStack gap={3} justify="space-between">
+                  <Text fontWeight={isActive ? 600 : 500} textStyle="ui">
+                    {dayLabel}
+                  </Text>
+                  <Text textStyle="caption">{dateLabel}</Text>
+                </HStack>
               </NextLink>
             </Link>
           );

@@ -1,6 +1,7 @@
-import { Box, Container, Flex } from '@chakra-ui/react';
+import { Box, Flex } from '@chakra-ui/react';
 
 import { DayNav } from '@/components/DayNav';
+import { PageContainer } from '@/components/PageContainer';
 import { DonationsProvider } from '@/contexts/DonationsContext';
 import { getArchivedDonationsFullUrl } from '@/lib/constants';
 import { getEdition } from '@/lib/editions';
@@ -22,14 +23,14 @@ export default async function JourneyLayout2026({ children }: { children: React.
 
   return (
     <DonationsProvider initialDonations={donations} sourceUrl={archivedFullUrl}>
-      <Container maxW="6xl" px={{ base: 2, md: 0 }}>
-        <Flex align="start" direction={{ base: 'column', md: 'row' }} gap={8}>
+      <PageContainer>
+        <Flex align="start" direction={{ base: 'column', md: 'row' }} gap={{ base: 6, md: 10 }}>
           <DayNav availableDaySlugs={availableDaySlugs} days={days} />
           <Box flex={1} minW={0}>
             {children}
           </Box>
         </Flex>
-      </Container>
+      </PageContainer>
     </DonationsProvider>
   );
 }

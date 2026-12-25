@@ -31,18 +31,18 @@ export function JourneyGuestsGrid({ guests }: Props) {
   const guestDays = useMemo(() => computeGuestDays(), []);
 
   return (
-    <SimpleGrid columns={{ base: 2, md: 3 }} data-testid="JourneyGuestsGrid" gap={1}>
+    <SimpleGrid columns={{ base: 2, md: 3 }} data-testid="JourneyGuestsGrid" gap={4}>
       {guests.map((guest) => {
         const displayName = resolvedLocale === 'JA' ? (guest.nameJa ?? guest.name) : guest.name;
         const days = guestDays.get(guest.handler) ?? 1;
 
         return (
-          <Box bg="bg.subtle" key={guest.handler} p={5}>
+          <Box key={guest.handler} layerStyle="card">
             <Box mb={3}>
               <AvatarImage alt={displayName} src={guest.imageUrl ?? PLACEHOLDER_IMAGE} />
             </Box>
 
-            <Text fontSize="lg" lineHeight={1.1} textStyle="heading">
+            <Text fontSize={{ base: '18px', md: '22px' }} textStyle="heading">
               {displayName}
             </Text>
             <Text color="fg.subtle" mt={0.5} textStyle="caption">
@@ -51,11 +51,11 @@ export function JourneyGuestsGrid({ guests }: Props) {
 
             <Box mt={2}>
               <Box
-                borderColor="border"
-                borderWidth="1px"
+                bg="bg.muted"
+                borderRadius="pill"
                 display="inline-block"
-                px={2}
-                py={0.5}
+                px={3}
+                py={1}
                 textStyle="caption"
               >
                 {days === 1

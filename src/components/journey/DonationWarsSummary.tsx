@@ -60,12 +60,11 @@ export function DonationWarsSummary() {
   const totalCent = rows.reduce((sum, r) => sum + r.amountCent, 0);
 
   return (
-    <Box borderColor="border" borderWidth="1px" data-testid="DonationWarsSummary">
+    <Box data-testid="DonationWarsSummary">
       {/* Column headers */}
       <Grid
         bg="bg.subtle"
-        borderBottomWidth="1px"
-        borderColor="border"
+        borderRadius="control"
         gap={6}
         gridTemplateColumns={{ base: COL_MOBILE, sm: COL_DESKTOP }}
         px={5}
@@ -110,8 +109,10 @@ export function DonationWarsSummary() {
             <Text color="accent.fg" textStyle="caption">
               {row.dayLabel}
             </Text>
-            <Text fontSize="sm">{row.title}</Text>
-            <Text textAlign="right" textStyle="caption">
+            <Text color="fg" textStyle="ui">
+              {row.title}
+            </Text>
+            <Text color="fg" textAlign="right" textStyle="numeric">
               {formatted}
             </Text>
             <Box

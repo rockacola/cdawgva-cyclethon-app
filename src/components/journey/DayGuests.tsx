@@ -40,12 +40,10 @@ export function DayGuests({ guests }: Props) {
               />
             </Box>
             <Stack gap={0}>
-              <Text fontSize="sm" fontWeight="semibold">
+              <Text color="fg" textStyle="ui">
                 {displayName}
               </Text>
-              <Text color="fg.muted" fontSize="xs">
-                @{guest.handler}
-              </Text>
+              <Text textStyle="caption">@{guest.handler}</Text>
               <HStack gap={2} mt={1}>
                 {guest.youtubeUrl ? (
                   <ExternalLink

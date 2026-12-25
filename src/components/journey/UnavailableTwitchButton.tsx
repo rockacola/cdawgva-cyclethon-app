@@ -72,7 +72,16 @@ export function UnavailableTwitchButton() {
       </Tooltip.Trigger>
       <Portal>
         <Tooltip.Positioner>
-          <Tooltip.Content maxW="64">{t('twitchVodUnavailable')}</Tooltip.Content>
+          <Tooltip.Content
+            color="fg"
+            layerStyle="panel"
+            maxW="64"
+            px={3}
+            py={2}
+            textStyle="caption"
+          >
+            {t('twitchVodUnavailable')}
+          </Tooltip.Content>
         </Tooltip.Positioner>
       </Portal>
     </Tooltip.Root>

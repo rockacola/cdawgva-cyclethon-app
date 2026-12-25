@@ -56,7 +56,7 @@ export function DonationWarTable({ type, donations, maxCount }: Props) {
   }
 
   return (
-    <Table.Root borderRadius="0" data-testid="DonationWarTable" size="sm" variant="outline">
+    <Table.Root borderRadius="control" data-testid="DonationWarTable" size="sm" variant="outline">
       <Table.Header bg="bg.subtle">
         <Table.Row>
           <Table.ColumnHeader textAlign="center" textStyle="labelMuted" w={10} />

@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Grid, Text } from '@chakra-ui/react';
+import { Box, SimpleGrid, Text } from '@chakra-ui/react';
 
 import { useTranslations } from '@/hooks/useTranslations';
 import type { DayEntry } from '@/lib/journey';
@@ -84,27 +84,22 @@ export function DayStatsGrid({
   ];
 
   return (
-    <Grid
-      bg="border"
-      borderColor="border"
-      borderWidth="1px"
-      data-testid="DayStatsGrid"
-      gap="1px"
-      gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(3, 1fr)' }}
-    >
+    <SimpleGrid columns={{ base: 2, md: 3 }} data-testid="DayStatsGrid" gap={4}>
       {items.map((item) => (
-        <Box bg="bg" key={item.label} p={5}>
-          <Text textStyle="labelMuted">{item.label}</Text>
-          <Text fontSize="2xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="headingTight">
-            {item.value}
+        <Box key={item.label} layerStyle="card">
+          <Text textStyle="caption">{item.label}</Text>
+          <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+            <Text as="span" textStyle="numeric">
+              {item.value}
+            </Text>
           </Text>
           {item.sub ? (
-            <Text color="fg.subtle" mt={1} textStyle="caption">
+            <Text mt={1} textStyle="caption">
               {item.sub}
             </Text>
           ) : null}
         </Box>
       ))}
-    </Grid>
+    </SimpleGrid>
   );
 }

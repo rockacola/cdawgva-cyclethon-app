@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Grid, Text } from '@chakra-ui/react';
+import { Box, Grid, SimpleGrid, Text } from '@chakra-ui/react';
 
 import { PageHeader } from '@/components/PageHeader';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
@@ -83,69 +83,49 @@ export function DayPageContent({ content, day }: Props) {
               {dateLabel}
             </Text>
 
-            <Text color="fg.subtle" fontSize="xl" fontStyle="italic" mb={1} textStyle="headingSoft">
+            <Text color="fg.subtle" mb={1} textStyle="heading">
               {dayLabel}
             </Text>
 
             {hasRoute ? (
-              <Text
-                as="h1"
-                fontSize={{ base: '3xl', md: '5xl' }}
-                fontWeight={400}
-                letterSpacing="-0.03em"
-                lineHeight="0.9"
-                textStyle="plain"
-              >
+              <Text as="h1" textStyle="display">
                 {startPoint}{' '}
-                <Box as="em" color="accent.fg" fontStyle="italic">
+                <Box as="em" color="accent.fg" fontStyle="normal">
                   →
                 </Box>
                 <br />
                 {destination}
               </Text>
             ) : (
-              <Text
-                as="h1"
-                fontSize={{ base: '3xl', md: '5xl' }}
-                fontWeight={400}
-                letterSpacing="-0.03em"
-                lineHeight="0.9"
-                textStyle="plain"
-              >
+              <Text as="h1" textStyle="display">
                 {dayLabel}
               </Text>
             )}
 
             {/* Fundraise stats */}
             {content?.amountRaised !== undefined && (
-              <Grid borderColor="border" borderWidth="1px" gridTemplateColumns="1fr 1fr" mt={7}>
-                <Box p={4}>
-                  <Text textStyle="labelMuted">{t('dayRaised')}</Text>
-                  <Text
-                    fontSize="2xl"
-                    fontVariantNumeric="tabular-nums"
-                    mt={1}
-                    textStyle="headingTight"
-                  >
-                    {currencyPrefix}
-                    {content.amountRaised.toLocaleString()}
+              <SimpleGrid columns={2} gap={4} mt={7}>
+                <Box layerStyle="card">
+                  <Text textStyle="caption">{t('dayRaised')}</Text>
+                  <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                    <Text as="span" textStyle="numeric">
+                      {currencyPrefix}
+                      {content.amountRaised.toLocaleString()}
+                    </Text>
                   </Text>
                 </Box>
                 {content.totalAmountRaised !== undefined && (
-                  <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={4}>
-                    <Text textStyle="labelMuted">{t('totalRaised')}</Text>
-                    <Text
-                      fontSize="2xl"
-                      fontVariantNumeric="tabular-nums"
-                      mt={1}
-                      textStyle="headingTight"
-                    >
-                      {currencyPrefix}
-                      {content.totalAmountRaised.toLocaleString()}
+                  <Box layerStyle="card">
+                    <Text textStyle="caption">{t('totalRaised')}</Text>
+                    <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                      <Text as="span" textStyle="numeric">
+                        {currencyPrefix}
+                        {content.totalAmountRaised.toLocaleString()}
+                      </Text>
                     </Text>
                   </Box>
                 )}
-              </Grid>
+              </SimpleGrid>
             )}
 
             {/* Guest cyclists */}
@@ -170,7 +150,7 @@ export function DayPageContent({ content, day }: Props) {
 
       {/* ── 01 / Ride telemetry ───────────────────── */}
       {hasTelemetry ? (
-        <Box borderBottomWidth="1px" borderColor="border" py={8}>
+        <Box py={{ base: 8, md: 10 }}>
           <SectionLabel>01 / {t('rideTelemetry')}</SectionLabel>
           <DayStatsGrid
             avgTempCelsius={content!.avgTempCelsius}
@@ -184,7 +164,7 @@ export function DayPageContent({ content, day }: Props) {
 
       {/* ── 02 / Route map ────────────────────────── */}
       {content?.mapEmbedUrl ? (
-        <Box borderBottomWidth="1px" borderColor="border" py={8}>
+        <Box py={{ base: 8, md: 10 }}>
           <SectionLabel>{`0${sectionIndex.map} / ${t('routeMap')}`}</SectionLabel>
           <DayMapEmbed embedUrl={content.mapEmbedUrl} title={t('routeMap')} />
         </Box>
@@ -192,7 +172,7 @@ export function DayPageContent({ content, day }: Props) {
 
       {/* ── 03 / Locations log ────────────────────── */}
       {content?.mapLocations?.length ? (
-        <Box borderBottomWidth="1px" borderColor="border" py={8}>
+        <Box py={{ base: 8, md: 10 }}>
           <SectionLabel>{`0${sectionIndex.locations} / ${t('locationsLog')}`}</SectionLabel>
           <DayMapLocations locations={content.mapLocations} />
         </Box>
@@ -200,9 +180,9 @@ export function DayPageContent({ content, day }: Props) {
 
       {/* ── 04 / Donations that day ───────────────── */}
       {hasTelemetry ? (
-        <Box py={8}>
+        <Box py={{ base: 8, md: 10 }}>
           <SectionLabel>{`0${sectionIndex.donations} / ${t('donationsThatDay')}`}</SectionLabel>
-          <Box borderColor="border" borderWidth="1px" mb={5}>
+          <Box mb={5}>
             <DayDonationChart dateStr={dateStr} donations={dayDonations} />
           </Box>
           <DayTopDonations dateStr={dateStr} donations={dayDonations} />

@@ -18,11 +18,11 @@ export function DonationWarCard({ children, timezoneMode, war }: Props) {
   const displayTitle = resolvedLocale === 'JA' ? (war.titleJa ?? war.title) : war.title;
 
   return (
-    <Box data-testid="DonationWarCard" my={4}>
-      <Text color="fg.muted" fontSize="sm" fontWeight="semibold" mb={1}>
+    <Box data-testid="DonationWarCard" layerStyle="card" my={4}>
+      <Text color="fg" mb={1} textStyle="ui">
         {displayTitle}
       </Text>
-      <Text color="fg.muted" fontSize="xs" mb={3}>
+      <Text mb={3} textStyle="caption">
         {formatDonationTime(war.startTimestamp, timezoneMode, resolvedLocale)} –{' '}
         {formatDonationTime(war.endTimestamp, timezoneMode, resolvedLocale)} {timezoneMode}
       </Text>

@@ -1,7 +1,6 @@
 'use client';
 
-import type { BoxProps } from '@chakra-ui/react';
-import { Box, Flex, Grid, Link, Text } from '@chakra-ui/react';
+import { Box, Link, SimpleGrid, Text } from '@chakra-ui/react';
 import { Flag } from 'lucide-react';
 import NextLink from 'next/link';
 
@@ -29,27 +28,24 @@ interface Props {
 }
 
 interface StatCellProps {
-  borderLeftWidth?: BoxProps['borderLeftWidth'];
-  borderRightWidth?: BoxProps['borderRightWidth'];
   label: string;
   sub?: string;
   value: string;
+  // Spans both columns on mobile, for a lone last card.
+  wide?: boolean;
 }
 
-function StatCell({ borderLeftWidth, borderRightWidth, label, sub, value }: StatCellProps) {
+function StatCell({ label, sub, value, wide = false }: StatCellProps) {
   return (
-    <Box
-      borderColor="border"
-      borderLeftWidth={borderLeftWidth}
-      borderRightWidth={borderRightWidth}
-      p={5}
-    >
-      <Text textStyle="labelMuted">{label}</Text>
-      <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
-        {value}
+    <Box gridColumn={wide ? { base: 'span 2', md: 'auto' } : undefined} layerStyle="card">
+      <Text textStyle="caption">{label}</Text>
+      <Text fontSize={{ base: '22px', md: '32px' }} mt={1} textStyle="title">
+        <Text as="span" textStyle="numeric">
+          {value}
+        </Text>
       </Text>
       {sub ? (
-        <Text color="fg.subtle" mt={1} textStyle="caption">
+        <Text mt={1} textStyle="caption">
           {sub}
         </Text>
       ) : null}
@@ -74,44 +70,37 @@ export function JourneyPageContent({
     <Box data-testid="JourneyPageContent">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader bare>
-        <Flex align="center" gap={3} mb={4}>
-          <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="label">{t('sectionLabel')}</Text>
-        </Flex>
+        <Text mb={4} textStyle="label">
+          {t('sectionLabel')}
+        </Text>
 
         <Text as="h1" fontSize={{ base: '4xl', md: '7xl' }} textStyle="display">
           {t('headline')}
           <br />
-          <Box as="em" color="accent.fg" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="normal">
             {totalDistanceKm.toFixed(0)} km
           </Box>
           {t('headlineKmSuffix')}
         </Text>
 
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.55}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('description')}
         </Text>
 
         <Link
-          _hover={{ bg: 'accent', textDecoration: 'none' }}
+          _hover={{ opacity: 0.88, textDecoration: 'none' }}
           alignItems="center"
           asChild
-          bg="fg"
-          borderRadius="badge"
+          bg="ink"
+          borderRadius="pill"
           color="bg"
           display="inline-flex"
-          gap={1.5}
+          gap={2}
           mt={6}
-          px={3}
-          py={1.5}
-          textStyle="labelPlain"
-          transition="background 0.15s"
+          px={5}
+          py="10px"
+          textStyle="ui"
+          transition="opacity .2s ease-out"
         >
           <NextLink href={`/${year}/finish-line`}>
             <Flag size={12} />
@@ -121,57 +110,51 @@ export function JourneyPageContent({
       </PageHeader>
 
       {/* ── 01 / Ride totals ──────────────────────── */}
-      <Box borderBottomWidth="1px" borderColor="border" py={8}>
+      <Box py={{ base: 8, md: 10 }}>
         <SectionLabel>{t('sectionRideTotals')}</SectionLabel>
-        <Grid
-          borderColor="border"
-          borderWidth="1px"
-          gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(3, 1fr)' }}
-        >
+        <SimpleGrid columns={{ base: 2, md: 3 }} gap={4}>
           <StatCell
             label={t('totalDistance')}
             sub={`≈ ${distanceMi} mi`}
             value={`${totalDistanceKm.toFixed(0)} km`}
           />
           <StatCell
-            borderLeftWidth="1px"
             label={t('totalCyclingTime')}
             value={formatMinutesToCyclingTime(totalTimeCycling)}
           />
           <StatCell
-            borderLeftWidth={{ base: 0, md: '1px' }}
-            borderRightWidth={{ base: '1px', md: 0 }}
             label={t('totalCaloriesBurnt')}
             sub={`≈ ${kJ} kJ`}
             value={`${totalCaloriesBurnt.toLocaleString()} kcal`}
+            wide
           />
-        </Grid>
+        </SimpleGrid>
       </Box>
 
       {/* ── 02 / Guest cyclists ───────────────────── */}
       {guests.length > 0 && (
-        <Box borderBottomWidth="1px" borderColor="border" py={8}>
+        <Box py={{ base: 8, md: 10 }}>
           <SectionLabel>{t('sectionGuestCyclists')}</SectionLabel>
           <JourneyGuestsGrid guests={guests} />
         </Box>
       )}
 
       {/* ── 03 / Overview map ─────────────────────── */}
-      <Box borderBottomWidth="1px" borderColor="border" py={8}>
+      <Box py={{ base: 8, md: 10 }}>
         <SectionLabel>{t('sectionOverviewMap')}</SectionLabel>
         <DayMapEmbed embedUrl={OVERVIEW_MAP_EMBED_URL} title={t('overviewMapTitle')} />
       </Box>
 
       {/* ── 04 / Donation curve ───────────────────── */}
-      <Box borderBottomWidth="1px" borderColor="border" py={8}>
+      <Box py={{ base: 8, md: 10 }}>
         <SectionLabel>{t('sectionDonationCurve')}</SectionLabel>
         <DailyDonationsChart />
       </Box>
 
       {/* ── 05 / Donation wars ────────────────────── */}
-      <Box py={8}>
+      <Box py={{ base: 8, md: 10 }}>
         <SectionLabel>{t('sectionDonationWars')}</SectionLabel>
-        <Text color="fg.muted" fontSize="sm" lineHeight={1.6} maxW="lg" mb={5}>
+        <Text maxW="lg" mb={5} textStyle="body">
           {t('donationWarsDescription')}
         </Text>
         <DonationWarsSummary />

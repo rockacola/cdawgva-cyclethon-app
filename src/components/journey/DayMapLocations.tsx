@@ -25,7 +25,7 @@ export function DayMapLocations({ locations }: Props) {
   const t = useTranslations('dayPage');
 
   return (
-    <Box borderTopColor="fg" borderTopWidth="1px" data-testid="DayMapLocations">
+    <Box borderTopColor="border" borderTopWidth="1px" data-testid="DayMapLocations">
       {locations.map((loc) => {
         const displayTitle = resolvedLocale === 'JA' ? (loc.titleJa ?? loc.title) : loc.title;
         const categoryLabel = t(CATEGORY_TRANSLATION_KEYS[loc.category]);
@@ -43,21 +43,21 @@ export function DayMapLocations({ locations }: Props) {
           >
             {/* Category chip */}
             <Box
-              borderColor={isTerminal ? 'accent' : 'border'}
-              borderWidth="1px"
-              color={isTerminal ? 'accent.fg' : 'fg.subtle'}
+              bg={isTerminal ? 'accent.solid' : 'bg.muted'}
+              borderRadius="pill"
+              color={isTerminal ? 'accent.contrast' : 'fg.muted'}
               display="inline-block"
-              px={2}
-              py={0.5}
+              px={3}
+              py={1}
               textAlign="center"
-              textStyle="labelPlain"
+              textStyle="caption"
             >
               {categoryLabel}
             </Box>
 
             {/* Name + links */}
             <Box>
-              <Text fontSize="sm" fontWeight={500}>
+              <Text color="fg" textStyle="ui">
                 {displayTitle}
               </Text>
               {loc.googleMapsUrl || loc.websiteUrl || loc.socials?.length ? (
