@@ -4,6 +4,7 @@ import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 import { useMemo } from 'react';
 
 import { DonorLeaderboard } from '@/components/DonorLeaderboard';
+import { PageContainer } from '@/components/PageContainer';
 import { PageHeader } from '@/components/PageHeader';
 import { TransactionLeaderboard } from '@/components/TransactionLeaderboard';
 import { useDonations } from '@/contexts/DonationsContext';
@@ -62,7 +63,7 @@ export function TopDonors() {
   return (
     <Box data-testid="TopDonors">
       {/* ── Page header ───────────────────────────── */}
-      <PageHeader borderBottomWidth={0}>
+      <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
           <Text textStyle="label">{t('sectionLabel')}</Text>
@@ -85,92 +86,93 @@ export function TopDonors() {
           {t('description')}
         </Text>
       </PageHeader>
-
-      {/* ── Top-line stats ────────────────────────── */}
-      {stats && topDonorAmount && topTxAmount && medianAmount ? (
-        <Box py={8}>
-          <Grid
-            borderColor="border"
-            borderWidth="1px"
-            gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(4, 1fr)' }}
-          >
-            <Box p={5}>
-              <Text textStyle="labelMuted">{t('topDonorTotal')}</Text>
-              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
-                {topDonorAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
-                  {topDonorAmount.cents}
+      <PageContainer>
+        {/* ── Top-line stats ────────────────────────── */}
+        {stats && topDonorAmount && topTxAmount && medianAmount ? (
+          <Box py={8}>
+            <Grid
+              borderColor="border"
+              borderWidth="1px"
+              gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(4, 1fr)' }}
+            >
+              <Box p={5}>
+                <Text textStyle="labelMuted">{t('topDonorTotal')}</Text>
+                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+                  {topDonorAmount.whole}
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                    {topDonorAmount.cents}
+                  </Text>
                 </Text>
-              </Text>
-              <Text color="fg.subtle" mt={1} textStyle="caption">
-                {stats.topDonor.donor_name} ·{' '}
-                {stats.topDonor.count === 1
-                  ? t('donation', { count: stats.topDonor.count.toLocaleString() })
-                  : t('donationPlural', { count: stats.topDonor.count.toLocaleString() })}
-              </Text>
-            </Box>
-
-            <Box borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text textStyle="labelMuted">{t('biggestSingleGift')}</Text>
-              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
-                {topTxAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
-                  {topTxAmount.cents}
+                <Text color="fg.subtle" mt={1} textStyle="caption">
+                  {stats.topDonor.donor_name} ·{' '}
+                  {stats.topDonor.count === 1
+                    ? t('donation', { count: stats.topDonor.count.toLocaleString() })
+                    : t('donationPlural', { count: stats.topDonor.count.toLocaleString() })}
                 </Text>
-              </Text>
-              <Text color="fg.subtle" mt={1} textStyle="caption">
-                {stats.topTransaction.donor_name} · {topTxDayLabel}
-              </Text>
-            </Box>
+              </Box>
 
-            <Box borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text textStyle="labelMuted">{t('medianGift')}</Text>
-              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
-                {medianAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
-                  {medianAmount.cents}
+              <Box borderColor="border" borderLeftWidth="1px" p={5}>
+                <Text textStyle="labelMuted">{t('biggestSingleGift')}</Text>
+                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+                  {topTxAmount.whole}
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                    {topTxAmount.cents}
+                  </Text>
                 </Text>
-              </Text>
-            </Box>
-
-            <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={5}>
-              <Text textStyle="labelMuted">{t('under25Gifts')}</Text>
-              <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
-                {stats.under25Pct}
-                <Text as="span" color="fg.subtle" fontSize="lg" textStyle="plain">
-                  %
+                <Text color="fg.subtle" mt={1} textStyle="caption">
+                  {stats.topTransaction.donor_name} · {topTxDayLabel}
                 </Text>
-              </Text>
-              <Text color="fg.subtle" mt={1} textStyle="caption">
-                {t('donationPlural', { count: stats.under25Count.toLocaleString() })}
-              </Text>
-            </Box>
-          </Grid>
-        </Box>
-      ) : null}
+              </Box>
 
-      {/* ── Two-column leaderboards ────────────────── */}
-      <Grid
-        gap={{ base: 10, md: 16 }}
-        py={{ base: 8, md: 10 }}
-        templateColumns={{ base: '1fr', md: '1fr 1fr' }}
-      >
-        <Box>
-          <Flex align="center" gap={3} mb={5}>
-            <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text textStyle="label">{t('leaderboardByDonor')}</Text>
-          </Flex>
-          <DonorLeaderboard donations={donations} />
-        </Box>
+              <Box borderColor="border" borderLeftWidth="1px" p={5}>
+                <Text textStyle="labelMuted">{t('medianGift')}</Text>
+                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+                  {medianAmount.whole}
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                    {medianAmount.cents}
+                  </Text>
+                </Text>
+              </Box>
 
-        <Box>
-          <Flex align="center" gap={3} mb={5}>
-            <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text textStyle="label">{t('leaderboardSingleBiggest')}</Text>
-          </Flex>
-          <TransactionLeaderboard donations={donations} />
-        </Box>
-      </Grid>
+              <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={5}>
+                <Text textStyle="labelMuted">{t('under25Gifts')}</Text>
+                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+                  {stats.under25Pct}
+                  <Text as="span" color="fg.subtle" fontSize="lg" textStyle="plain">
+                    %
+                  </Text>
+                </Text>
+                <Text color="fg.subtle" mt={1} textStyle="caption">
+                  {t('donationPlural', { count: stats.under25Count.toLocaleString() })}
+                </Text>
+              </Box>
+            </Grid>
+          </Box>
+        ) : null}
+
+        {/* ── Two-column leaderboards ────────────────── */}
+        <Grid
+          gap={{ base: 10, md: 16 }}
+          py={{ base: 8, md: 10 }}
+          templateColumns={{ base: '1fr', md: '1fr 1fr' }}
+        >
+          <Box>
+            <Flex align="center" gap={3} mb={5}>
+              <Box bg="accent" flexShrink={0} h="1px" w={5} />
+              <Text textStyle="label">{t('leaderboardByDonor')}</Text>
+            </Flex>
+            <DonorLeaderboard donations={donations} />
+          </Box>
+
+          <Box>
+            <Flex align="center" gap={3} mb={5}>
+              <Box bg="accent" flexShrink={0} h="1px" w={5} />
+              <Text textStyle="label">{t('leaderboardSingleBiggest')}</Text>
+            </Flex>
+            <TransactionLeaderboard donations={donations} />
+          </Box>
+        </Grid>
+      </PageContainer>
     </Box>
   );
 }

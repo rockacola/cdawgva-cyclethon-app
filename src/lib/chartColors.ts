@@ -7,7 +7,7 @@ export const CHART_COLORS = {
   cursor: 'var(--chakra-colors-bg-muted)',
   grid: 'var(--chakra-colors-border)',
   line: 'var(--chakra-colors-chart-line)',
-  panel: 'var(--chakra-colors-bg-subtle)',
+  panel: 'var(--chakra-colors-bg)',
   tooltipBg: 'var(--chakra-colors-bg-panel)',
   tooltipBorder: 'var(--chakra-colors-border)',
   tooltipText: 'var(--chakra-colors-fg)',

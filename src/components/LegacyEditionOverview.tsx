@@ -5,8 +5,9 @@ import { Box, HStack, Text } from '@chakra-ui/react';
 import { DonationsPerDayChart } from '@/components/DonationsPerDayChart';
 import { EditionVideos } from '@/components/EditionVideos';
 import { LatestDonations } from '@/components/LatestDonations';
-import { LedgerSection } from '@/components/LedgerSection';
 import { LegacyEditionSections } from '@/components/LegacyEditionSections';
+import { PageContainer } from '@/components/PageContainer';
+import { Section } from '@/components/Section';
 import { StatsStrip } from '@/components/StatsStrip';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
@@ -62,29 +63,31 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
 
   return (
     <Box data-testid="LegacyEditionOverview" display="contents">
-      <Box borderBottomWidth="1px" py={{ base: 10, md: 16 }}>
-        {/* Masthead */}
-        <HStack
-          color="fg.subtle"
-          justify="space-between"
-          mb={{ base: 6, md: 8 }}
-          textStyle="labelPlain"
-        >
-          <Text as="h1">CDawgVA Cyclethon {edition.editionNumber}</Text>
-          {datesText ? <Text display={{ base: 'none', sm: 'block' }}>{datesText}</Text> : null}
-          {routeText ? <Text display={{ base: 'none', md: 'block' }}>{routeText}</Text> : null}
-        </HStack>
+      <Box py={{ base: 10, md: 16 }}>
+        <PageContainer>
+          {/* Masthead */}
+          <HStack
+            color="fg.subtle"
+            justify="space-between"
+            mb={{ base: 6, md: 8 }}
+            textStyle="labelPlain"
+          >
+            <Text as="h1">CDawgVA Cyclethon {edition.editionNumber}</Text>
+            {datesText ? <Text display={{ base: 'none', sm: 'block' }}>{datesText}</Text> : null}
+            {routeText ? <Text display={{ base: 'none', md: 'block' }}>{routeText}</Text> : null}
+          </HStack>
 
-        <StatsStrip items={statItems} />
+          <StatsStrip items={statItems} />
+        </PageContainer>
       </Box>
 
       {hasVideos ? (
-        <LedgerSection index={th('sectionVideosIndex')}>
+        <Section label={th('sectionVideosIndex')}>
           <EditionVideos content={content} vods={vods} />
-        </LedgerSection>
+        </Section>
       ) : null}
 
-      <LedgerSection index={th('sectionJourneyIndex')}>
+      <Section label={th('sectionJourneyIndex')} tone="subtle">
         {range ? (
           <DonationsPerDayChart
             dailyTotals={stats.stats.daily_totals}
@@ -93,11 +96,11 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
           />
         ) : null}
         <LegacyEditionSections content={content} />
-      </LedgerSection>
+      </Section>
 
-      <LedgerSection borderBottom={false} index={th('sectionDonationsIndex')}>
+      <Section label={th('sectionDonationsIndex')}>
         <LatestDonations donations={donations} />
-      </LedgerSection>
+      </Section>
     </Box>
   );
 }

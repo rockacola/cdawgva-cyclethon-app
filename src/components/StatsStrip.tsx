@@ -10,33 +10,27 @@ interface Props {
 }
 
 // The row of headline numbers under the hero (days, distance, donors,
-// donations). Shows whatever items it is given, so an edition without a known
-// distance simply has one cell fewer.
+// donations), one card each. Shows whatever items it is given, so an edition
+// without a known distance simply has one card fewer.
 export function StatsStrip({ items }: Props) {
   return (
     <Grid
-      borderTopWidth="1px"
       data-testid="StatsStrip"
+      gap={4}
       gridTemplateColumns={{
         base: 'repeat(2, 1fr)',
-        sm: `repeat(${Math.max(items.length, 1)}, 1fr)`,
+        md: `repeat(${Math.min(Math.max(items.length, 1), 4)}, 1fr)`,
       }}
       mt={{ base: 8, md: 10 }}
-      pt={{ base: 4, md: 6 }}
     >
-      {items.map(({ label, value }, i) => (
-        <Box
-          borderLeftWidth={{ base: i % 2 !== 0 ? '1px' : 0, sm: i > 0 ? '1px' : 0 }}
-          borderTopWidth={{ base: i >= 2 ? '1px' : 0, sm: 0 }}
-          key={label}
-          pl={{ base: i % 2 !== 0 ? 3 : 0, sm: i > 0 ? 6 : 0 }}
-          pr={{ base: i % 2 === 0 ? 3 : 0, sm: 0 }}
-          py={{ base: 3, sm: 1 }}
-        >
-          <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight={400} textStyle="headingTight">
-            {value}
+      {items.map(({ label, value }) => (
+        <Box key={label} layerStyle="card">
+          <Text fontSize={{ base: '22px', md: '32px' }} textStyle="title">
+            <Text as="span" textStyle="numeric">
+              {value}
+            </Text>
           </Text>
-          <Text color="fg.subtle" mt={0.5} textStyle="labelPlain">
+          <Text mt={1} textStyle="caption">
             {label}
           </Text>
         </Box>

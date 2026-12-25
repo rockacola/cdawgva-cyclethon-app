@@ -71,7 +71,7 @@ export function DayPageContent({ content, day }: Props) {
   return (
     <Box data-testid="DayPageContent">
       {/* ── Day header ────────────────────────────── */}
-      <PageHeader>
+      <PageHeader bare>
         <Grid
           alignItems="start"
           gap={{ base: 8, md: 12 }}

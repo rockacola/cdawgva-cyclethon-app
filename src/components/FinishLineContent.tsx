@@ -6,8 +6,8 @@ import { Calendar, Clock, MapPin, Pizza } from 'lucide-react';
 import { ExternalLink } from '@/components/ExternalLink';
 import { FlatCard } from '@/components/FlatCard';
 import { DayMapEmbed } from '@/components/journey/DayMapEmbed';
-import { LedgerSection } from '@/components/LedgerSection';
 import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { SectionLabel } from '@/components/SectionLabel';
 import { useTranslations } from '@/hooks/useTranslations';
 
@@ -71,16 +71,16 @@ export function FinishLineContent() {
       </PageHeader>
 
       {/* Event info */}
-      <LedgerSection index="01" title={t('eventSectionLabel')}>
+      <Section label={t('eventSectionLabel')}>
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={2}>
           {EVENT_INFO.map(({ detailKey, icon, labelKey }) => (
             <FlatCard body={t(detailKey)} icon={icon} key={labelKey} title={t(labelKey)} />
           ))}
         </SimpleGrid>
-      </LedgerSection>
+      </Section>
 
       {/* Location */}
-      <LedgerSection index="02" title={t('locationSectionLabel')}>
+      <Section label={t('locationSectionLabel')}>
         <DayMapEmbed embedUrl={MAP_EMBED_URL} title={t('venue')} />
         <ExternalLink
           _hover={{ color: 'fg' }}
@@ -91,10 +91,10 @@ export function FinishLineContent() {
         >
           {t('viewOnGoogleMaps')}
         </ExternalLink>
-      </LedgerSection>
+      </Section>
 
       {/* Reservations */}
-      <LedgerSection index="03" title={t('reservationsSectionLabel')}>
+      <Section label={t('reservationsSectionLabel')}>
         <Box layerStyle="card">
           {RESERVATION_ROWS.map(({ labelKey, timeKey }) => (
             <Flex justify="space-between" key={labelKey} mb={3}>
@@ -114,10 +114,10 @@ export function FinishLineContent() {
             ))}
           </Box>
         </Box>
-      </LedgerSection>
+      </Section>
 
       {/* Special pizzas */}
-      <LedgerSection borderBottom={false} index="04" title={t('pizzasSectionLabel')}>
+      <Section label={t('pizzasSectionLabel')}>
         <SimpleGrid columns={{ base: 1, md: 2 }} gap={2}>
           {SPECIAL_PIZZAS.map(({ nameKey, toppingsKey }) => (
             <FlatCard
@@ -128,7 +128,7 @@ export function FinishLineContent() {
             />
           ))}
         </SimpleGrid>
-      </LedgerSection>
+      </Section>
     </Box>
   );
 }

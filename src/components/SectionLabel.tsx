@@ -1,4 +1,4 @@
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Text } from '@chakra-ui/react';
 
 interface Props {
   children: React.ReactNode;
@@ -6,9 +6,8 @@ interface Props {
 
 export function SectionLabel({ children }: Props) {
   return (
-    <Flex align="center" data-testid="SectionLabel" gap={3} mb={5}>
-      <Box bg="accent" flexShrink={0} h="1px" w={5} />
-      <Text textStyle="label">{children}</Text>
-    </Flex>
+    <Text data-testid="SectionLabel" mb={5} textStyle="label">
+      {children}
+    </Text>
   );
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
 import { LegacyEditionOverview } from '@/components/LegacyEditionOverview';
-import { PageContainer } from '@/components/PageContainer';
 import { getArchivedDonationsStatsUrl, getArchivedDonationsUrl } from '@/lib/constants';
 import { EDITION_CONTENT } from '@/lib/editionContent';
 import { getEdition } from '@/lib/editions';
@@ -23,13 +22,13 @@ export default async function HomePage2023() {
   ]);
 
   return (
-    <PageContainer>
+    <>
       <LegacyEditionOverview
         content={EDITION_CONTENT[2023]}
         donations={donations.slice(0, 50)}
         edition={edition}
         stats={stats}
       />
-    </PageContainer>
+    </>
   );
 }

@@ -7,6 +7,7 @@ import { DonateLinkButton } from '@/components/DonateLinkButton';
 import type { Edition } from '@/components/EditionsByRaiseChart';
 import { EditionsByRaiseChart } from '@/components/EditionsByRaiseChart';
 import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { SectionLabel } from '@/components/SectionLabel';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
@@ -83,7 +84,7 @@ export function AboutCyclethonContent() {
       </PageHeader>
 
       {/* ── Story block ───────────────────────────── */}
-      <Box borderBottomWidth="1px" borderColor="border" py={{ base: 8, md: 12 }}>
+      <Section>
         <Grid gap={{ base: 8, md: 16 }} templateColumns={{ base: '1fr', md: '1fr 1fr' }}>
           {/* Quote */}
           <Box>
@@ -105,29 +106,20 @@ export function AboutCyclethonContent() {
             <Text mt={4}>{t('recognition')}</Text>
           </Box>
         </Grid>
-      </Box>
+      </Section>
 
       {/* ── Editions · by raise ───────────────────── */}
-      <Box borderBottomWidth="1px" borderColor="border" py={{ base: 8, md: 10 }}>
-        <SectionLabel>{t('sectionEditions')}</SectionLabel>
+      <Section label={t('sectionEditions')} tone="subtle">
         <EditionsByRaiseChart currencyPrefix={currencyPrefix} editions={EDITIONS} />
-      </Box>
+      </Section>
 
       {/* ── Growth chart ─────────────────────────── */}
-      <Box py={{ base: 8, md: 10 }}>
-        <SectionLabel>{t('sectionCumulative')}</SectionLabel>
+      <Section label={t('sectionCumulative')}>
         <CyclethonGrowthChart />
-      </Box>
+      </Section>
 
       {/* ── The charity ───────────────────────────── */}
-      <Box
-        bg="bg.subtle"
-        borderColor="border"
-        borderTopWidth="1px"
-        mx={{ base: -4, md: -8 }}
-        px={{ base: 4, md: 8 }}
-        py={{ base: 8, md: 12 }}
-      >
+      <Section tone="subtle">
         <Grid gap={{ base: 8, md: 16 }} templateColumns={{ base: '1fr', md: '1fr 1.3fr' }}>
           <Box>
             <SectionLabel>{t('sectionCharity')}</SectionLabel>
@@ -150,7 +142,7 @@ export function AboutCyclethonContent() {
             <DonateLinkButton mt={5} />
           </Box>
         </Grid>
-      </Box>
+      </Section>
     </Box>
   );
 }

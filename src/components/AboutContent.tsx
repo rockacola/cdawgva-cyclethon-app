@@ -5,8 +5,8 @@ import { Activity, Droplets, Hash, Heart, MessageSquare, Tv } from 'lucide-react
 import type { ReactNode } from 'react';
 
 import { FlatCard } from '@/components/FlatCard';
-import { LedgerSection } from '@/components/LedgerSection';
 import { PageHeader } from '@/components/PageHeader';
+import { Section } from '@/components/Section';
 import { useTranslations } from '@/hooks/useTranslations';
 
 interface Source {
@@ -105,7 +105,7 @@ export function AboutContent() {
       </PageHeader>
 
       {/* Data sources */}
-      <LedgerSection index="01" title={t('dataSourcesLabel')}>
+      <Section label={t('dataSourcesLabel')}>
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={2}>
           {SOURCES.map(({ nameKey, detailKey, href, linkKey, icon }) => (
             <FlatCard
@@ -118,10 +118,10 @@ export function AboutContent() {
             />
           ))}
         </SimpleGrid>
-      </LedgerSection>
+      </Section>
 
       {/* How to support */}
-      <LedgerSection borderBottom={false} index="02" title={t('supportLabel')}>
+      <Section label={t('supportLabel')}>
         <Text color="fg.muted" fontSize="sm" lineHeight={1.6} mb={5}>
           {t('supportIntro')}
         </Text>
@@ -137,7 +137,7 @@ export function AboutContent() {
             />
           ))}
         </SimpleGrid>
-      </LedgerSection>
+      </Section>
     </Box>
   );
 }

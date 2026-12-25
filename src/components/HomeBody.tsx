@@ -6,7 +6,7 @@ import { DailyDonationsChart } from '@/components/DailyDonationsChart';
 import { EditionVideos } from '@/components/EditionVideos';
 import { HomeCause } from '@/components/HomeCause';
 import { LatestDonations } from '@/components/LatestDonations';
-import { LedgerSection } from '@/components/LedgerSection';
+import { Section } from '@/components/Section';
 import { WhoComing } from '@/components/WhoComing';
 import { useTranslations } from '@/hooks/useTranslations';
 import { EDITION_CONTENT } from '@/lib/editionContent';
@@ -21,25 +21,25 @@ export function HomeBody({ donations }: HomeBodyProps) {
 
   return (
     <Box data-testid="HomeBody" display="contents">
-      <LedgerSection index={t('sectionVideosIndex')}>
+      <Section label={t('sectionVideosIndex')}>
         <EditionVideos content={EDITION_CONTENT[2026]} vods={[]} />
-      </LedgerSection>
+      </Section>
 
-      <LedgerSection index={t('sectionJourneyIndex')}>
+      <Section label={t('sectionJourneyIndex')} tone="subtle">
         <DailyDonationsChart />
-      </LedgerSection>
+      </Section>
 
-      <LedgerSection index={t('sectionCauseIndex')}>
+      <Section label={t('sectionCauseIndex')}>
         <HomeCause />
-      </LedgerSection>
+      </Section>
 
-      <LedgerSection index={t('sectionCastIndex')}>
+      <Section label={t('sectionCastIndex')} tone="subtle">
         <WhoComing />
-      </LedgerSection>
+      </Section>
 
-      <LedgerSection borderBottom={false} index={t('sectionDonationsIndex')}>
+      <Section label={t('sectionDonationsIndex')}>
         <LatestDonations donations={donations} />
-      </LedgerSection>
+      </Section>
     </Box>
   );
 }

@@ -73,7 +73,7 @@ export function JourneyPageContent({
   return (
     <Box data-testid="JourneyPageContent">
       {/* ── Page header ───────────────────────────── */}
-      <PageHeader>
+      <PageHeader bare>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
           <Text textStyle="label">{t('sectionLabel')}</Text>
