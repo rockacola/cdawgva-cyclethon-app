@@ -47,7 +47,7 @@ export function DayNav({ availableDaySlugs, days }: Props) {
             return (
               <Box
                 borderRadius="sm"
-                cursor="default"
+                cursor="not-allowed"
                 key={slug}
                 opacity={0.35}
                 px={3}

@@ -389,7 +389,7 @@ export function DonationSearcher() {
                 borderColor="border"
                 borderWidth="1px"
                 color={page <= 1 ? 'fg.subtle' : 'fg.muted'}
-                cursor={page > 1 ? 'pointer' : 'default'}
+                cursor={page > 1 ? 'pointer' : 'not-allowed'}
                 fontFamily="mono"
                 fontSize="xs"
                 letterSpacing="wide"
@@ -408,7 +408,7 @@ export function DonationSearcher() {
                 borderColor="border"
                 borderWidth="1px"
                 color={page >= totalPages ? 'fg.subtle' : 'fg.muted'}
-                cursor={page < totalPages ? 'pointer' : 'default'}
+                cursor={page < totalPages ? 'pointer' : 'not-allowed'}
                 fontFamily="mono"
                 fontSize="xs"
                 letterSpacing="wide"
