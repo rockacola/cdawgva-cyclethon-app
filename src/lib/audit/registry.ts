@@ -58,15 +58,20 @@ export function auditRegistry(input: RegistryInput): Finding[] {
       findings.push(
         finding('registry', 'warn', where, 'no cyclethonHistory series for this edition')
       );
-    } else if (series.dailyTotals.length !== edition.dayCount) {
-      findings.push(
-        finding(
-          'registry',
-          'error',
-          where,
-          `dayCount is ${edition.dayCount} but cyclethonHistory has ${series.dailyTotals.length} daily totals`
-        )
-      );
+    } else {
+      // Series are padded with null up to a shared length, so compare the
+      // last day that has a value, not the array length.
+      const filled = series.dailyTotals.reduce<number>((n, v, i) => (v === null ? n : i + 1), 0);
+      if (filled !== edition.dayCount) {
+        findings.push(
+          finding(
+            'registry',
+            'error',
+            where,
+            `dayCount is ${edition.dayCount} but cyclethonHistory has values for ${filled} days`
+          )
+        );
+      }
     }
   }
 
@@ -87,8 +92,11 @@ function dayNumber(date: string): number {
   return Math.floor(Date.parse(`${date}T00:00:00Z`) / DAY_MS);
 }
 
-// Check one edition's R2 stats against the registry: row count vs dayCount,
-// ordering, duplicate dates and gaps between consecutive dates.
+// Check one edition's R2 stats. `daily_totals` has one row per day that had
+// donations, which runs past the event itself (donations keep arriving for
+// months), so the row count is not compared with `dayCount` and gaps between
+// dates are normal. Only structural problems are reported, plus one info line
+// with the span so a human can sanity-check it.
 export function auditStats(edition: AuditEdition, stats: AuditStats): Finding[] {
   const findings: Finding[] = [];
   const where = `${edition.year} (${edition.eventKey})`;
@@ -100,16 +108,6 @@ export function auditStats(edition: AuditEdition, stats: AuditStats): Finding[] 
   if (dates.some((d) => Number.isNaN(dayNumber(d)))) {
     return [finding('stats', 'error', where, 'daily_totals has an unparseable date')];
   }
-  if (dates.length !== edition.dayCount) {
-    findings.push(
-      finding(
-        'stats',
-        'warn',
-        where,
-        `daily_totals has ${dates.length} rows but dayCount is ${edition.dayCount}`
-      )
-    );
-  }
 
   for (let i = 1; i < dates.length; i++) {
     const step = dayNumber(dates[i]) - dayNumber(dates[i - 1]);
@@ -117,17 +115,17 @@ export function auditStats(edition: AuditEdition, stats: AuditStats): Finding[] 
       findings.push(finding('stats', 'error', where, `duplicate date ${dates[i]}`));
     } else if (step < 0) {
       findings.push(finding('stats', 'error', where, `dates out of order at ${dates[i]}`));
-    } else if (step > 1) {
-      findings.push(
-        finding(
-          'stats',
-          'warn',
-          where,
-          `gap of ${step - 1} day(s) between ${dates[i - 1]} and ${dates[i]}`
-        )
-      );
     }
   }
+
+  findings.push(
+    finding(
+      'stats',
+      'info',
+      where,
+      `${dates.length} days with donations, ${dates[0]} to ${dates[dates.length - 1]} (event is ${edition.dayCount} days)`
+    )
+  );
 
   return findings;
 }

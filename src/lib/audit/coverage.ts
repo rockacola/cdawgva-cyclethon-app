@@ -48,7 +48,10 @@ export interface CoverageContent {
 export interface CoverageR2 {
   hasLedger: boolean;
   hasStats: boolean;
-  snapshotDays: number;
+  // Omit when per-day files were not checked.
+  snapshotDays?: number;
+  // Days that should have a file (days with donations). Defaults to dayCount.
+  snapshotExpected?: number;
 }
 
 export interface CoverageInput {
@@ -94,7 +97,10 @@ export function buildCoverage(input: CoverageInput): CoverageRow[] {
       photos: content ? listCell(content.photos) : na,
       recapVideo: content ? flag(Boolean(content.recapVideoUrl)) : na,
       routeMap: content ? flag(Boolean(content.routeMapImageSrc)) : na,
-      snapshots: r2 ? counted(r2.snapshotDays, edition.dayCount) : unknown,
+      snapshots:
+        r2 && r2.snapshotDays !== undefined
+          ? counted(r2.snapshotDays, r2.snapshotExpected ?? edition.dayCount)
+          : unknown,
       stats: r2 ? flag(r2.hasStats) : unknown,
     };
 

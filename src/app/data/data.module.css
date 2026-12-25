@@ -1,0 +1,201 @@
+/* Readable, plain styling for the /data pages only. No app theme, no Chakra.
+   Scoped through the .root class so nothing leaks into the rest of the app.
+   See docs/adr/0002-data-audit-and-data-pages.md. */
+
+.root {
+  --bg: #fff;
+  --fg: #1c1c1e;
+  --muted: #6b6b70;
+  --line: #d9d9de;
+  --head: #f1f1f4;
+  --zebra: #fafafb;
+  --link: #0b5cad;
+  --error: #b00020;
+  --error-bg: #fdecef;
+  --warn: #8a4b00;
+  --warn-bg: #fff3df;
+  --info: #555;
+  --info-bg: #eeeef1;
+
+  background: var(--bg);
+  color: var(--fg);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Hiragino Sans',
+    'Noto Sans JP',
+    'Segoe UI',
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 1200px;
+  min-height: 100vh;
+  padding: 0 20px 80px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .root {
+    --bg: #17171a;
+    --fg: #e8e8ec;
+    --muted: #9a9aa2;
+    --line: #34343a;
+    --head: #232328;
+    --zebra: #1c1c20;
+    --link: #7db7f5;
+    --error: #ff8a9b;
+    --error-bg: #3a1a20;
+    --warn: #ffc27a;
+    --warn-bg: #3a2c14;
+    --info: #b5b5bd;
+    --info-bg: #2a2a30;
+  }
+}
+
+.root a {
+  color: var(--link);
+}
+
+/* Top navigation, sticks while scrolling. */
+.root nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 16px;
+  margin: 0 -20px 16px;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.root nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.root h1 {
+  font-size: 26px;
+  margin: 8px 0 4px;
+}
+
+.root h2 {
+  border-bottom: 2px solid var(--line);
+  font-size: 20px;
+  margin: 40px 0 12px;
+  padding-bottom: 6px;
+  scroll-margin-top: 56px;
+}
+
+.root h3 {
+  font-size: 17px;
+  margin: 28px 0 8px;
+  scroll-margin-top: 56px;
+}
+
+.root h4 {
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin: 16px 0 6px;
+  text-transform: uppercase;
+}
+
+.root p {
+  margin: 8px 0;
+  max-width: 80ch;
+}
+
+/* In-page contents list, shown as chips. */
+.root > main > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+
+.root > main > ul li a {
+  background: var(--head);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  display: inline-block;
+  padding: 4px 12px;
+  text-decoration: none;
+}
+
+.root table {
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 8px 0 16px;
+  width: 100%;
+}
+
+.root th,
+.root td {
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.root th {
+  background: var(--head);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.root tbody tr:nth-child(even) {
+  background: var(--zebra);
+}
+
+/* Keys and ids read as code. */
+.root td:first-child {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* A row with an error or warning gets a tinted background. */
+.root tr:has(.error) td {
+  background: var(--error-bg);
+}
+
+.root tr:has(.warn):not(:has(.error)) td {
+  background: var(--warn-bg);
+}
+
+/* Flags shown beside an item. */
+.flag {
+  border-radius: 4px;
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin: 2px 0;
+  padding: 2px 6px;
+}
+
+.error {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.info {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+/* Section-level flags above a day's table. */
+.root section > .flag {
+  display: block;
+  max-width: 80ch;
+}

@@ -103,43 +103,41 @@ test('auditRegistry checks dayCount against journey and history', () => {
     ],
     journeyDayCountByYear: { 2026: 14 },
     series: [
-      { dailyTotals: new Array(15).fill(null), year: 2026 },
-      { dailyTotals: new Array(7).fill(null), year: 2022 },
+      { dailyTotals: [...new Array(15).fill(1)], year: 2026 },
+      { dailyTotals: [1, 2, 3, 4, 5, 6, 7, null, null], year: 2022 },
       { dailyTotals: [], year: 2030 },
     ],
   });
   const messages = findings.map((f) => f.message);
 
   assert.ok(messages.some((m) => m.includes('15 but there are 14 journey entries')));
-  assert.ok(messages.some((m) => m.includes('8 but cyclethonHistory has 7')));
+  assert.ok(messages.some((m) => m.includes('8 but cyclethonHistory has values for 7 days')));
   assert.ok(messages.some((m) => m === 'duplicate edition year'));
   assert.ok(messages.some((m) => m.startsWith('duplicate eventKey')));
   assert.ok(messages.some((m) => m === 'cyclethonHistory series has no edition'));
 });
 
-test('auditStats finds row count, duplicate, order and gap problems', () => {
+test('auditStats reports structure problems and the span, not row counts or gaps', () => {
   const edition = { dayCount: 4, eventKey: 'cyclethon-9', year: 2099 };
 
+  // Donations continue long after a 4-day event, with gaps: all normal.
+  const normal = auditStats(edition, {
+    dailyTotalDates: ['2099-01-01', '2099-01-02', '2099-03-15', '2099-06-01'],
+  });
   assert.deepEqual(
-    auditStats(edition, {
-      dailyTotalDates: ['2099-01-01', '2099-01-02', '2099-01-03', '2099-01-04'],
-    }),
-    []
+    normal.map((f) => f.severity),
+    ['info']
   );
+  assert.match(normal[0].message, /4 days with donations, 2099-01-01 to 2099-06-01/);
 
   const bad = auditStats(edition, {
     dailyTotalDates: ['2099-01-01', '2099-01-01', '2099-01-05', '2099-01-04'],
   }).map((f) => f.message);
   assert.ok(bad.includes('duplicate date 2099-01-01'));
-  assert.ok(bad.some((m) => m.startsWith('gap of 3 day(s)')));
   assert.ok(bad.some((m) => m.startsWith('dates out of order')));
 
   assert.equal(auditStats(edition, { dailyTotalDates: [] })[0].severity, 'error');
   assert.match(auditStats(edition, { dailyTotalDates: ['nope'] })[0].message, /unparseable/);
-  assert.match(
-    auditStats(edition, { dailyTotalDates: ['2099-01-01'] })[0].message,
-    /1 rows but dayCount is 4/
-  );
 });
 
 test('buildCoverage derives present, partial, missing, na and unknown', () => {
@@ -152,12 +150,14 @@ test('buildCoverage derives present, partial, missing, na and unknown', () => {
       { dayCount: 15, eventKey: 'cyclethon-5', year: 2026 },
     ],
     journeyDayCountByYear: { 2026: 15 },
-    r2ByEventKey: { 'cyclethon-1': { hasLedger: true, hasStats: true, snapshotDays: 3 } },
+    r2ByEventKey: {
+      'cyclethon-1': { hasLedger: true, hasStats: true, snapshotDays: 3, snapshotExpected: 5 },
+    },
   });
 
   const y2022 = rows[0].cells;
   assert.equal(y2022.stats.status, 'present');
-  assert.deepEqual(y2022.snapshots, { count: 3, expected: 8, status: 'partial' });
+  assert.deepEqual(y2022.snapshots, { count: 3, expected: 5, status: 'partial' });
   assert.equal(y2022.recapVideo.status, 'present');
   assert.equal(y2022.news.status, 'missing');
   assert.equal(y2022.highlights.status, 'partial');

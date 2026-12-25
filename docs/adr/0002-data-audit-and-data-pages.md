@@ -26,7 +26,7 @@ Constraints:
 **Two layers, kept apart.**
 
 - **Audit layer:** pure TypeScript under `src/lib/audit/`. Functions take data and return findings of the shape `{ severity, area, where, message }`. No React, no Chakra, no browser APIs, unit-tested. The same functions can later run in CI or a CLI as well as feeding the pages.
-- **Render layer:** `/data/*` pages in the app that display audit output and raw content as plain tables. Deliberately unstyled: system font, no theme, no edition chrome. These pages are not a design surface and must not be themed or polished.
+- **Render layer:** `/data/*` pages in the app that display audit output and raw content as plain tables. Plain and readable: a system font, tables, tinted flagged rows, light and dark by `prefers-color-scheme`, no app theme, no edition chrome. Styling is one CSS module scoped to `/data` (`src/app/data/data.module.css`). These pages are not a design surface and must not use Chakra or the app theme.
 
 **Routing.** `/data` lives at the app root, outside `/${year}/...`, so it carries no edition chrome and no `EditionProvider`. This is an exception to ADR 0001's rule that routes live under a year, because the pages describe all editions at once.
 
@@ -62,3 +62,10 @@ Constraints:
 - **Locally generated static HTML report.** Simpler and no hosting risk, but no live health, not usable by others, and risks a second copy of the data logic. Not rejected for later, enabled by the audit layer split.
 - **Fold the checks into the UI pages** (banners, dev overlays). Rejected: it keeps UI and data concerns mixed, which is the problem being solved.
 - **Automated "AI slop" detection.** Rejected as a feature. Only cheap surface heuristics are offered, as review aids.
+
+## Addendum: what the first build taught
+
+- **Content comes first.** The first `/data` page showed audit results only, and was not what was needed: the aim is to read the content and judge it. `/data` is now the content view with each item's gaps flagged inline, and the health summary (coverage matrix, R2 freshness, findings by area, sitemap) moved to `/data/health`.
+- **`daily_totals` is not one row per event day.** It has one row per day that had donations, and donations continue for months after an event (2022 has 23 rows spanning 2022-08-28 to 2022-11-05 for an 8-day event). The stats audit therefore does not compare the row count with `dayCount` or flag date gaps. It reports structural problems (empty, duplicate, out of order) and an info line with the span. Per-day snapshot files are expected for each row, not for each event day.
+- **`cyclethonHistory` series are padded with null** to a shared length, so the registry check compares the last day with a value, not the array length.
+- **Readable styling, still plain.** The first build was unstyled HTML and too hard to read. `/data` now has a scoped CSS module (width limit, zebra rows, sticky nav, flag badges, tinted rows for errors and warnings, dark mode). It is deliberately separate from Chakra and the app theme.
