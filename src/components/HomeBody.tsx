@@ -33,11 +33,11 @@ export function HomeBody({ donations }: HomeBodyProps) {
         <HomeCause />
       </Section>
 
-      <Section label={t('sectionCastIndex')} tone="subtle">
+      <Section label={t('sectionCastIndex')}>
         <WhoComing />
       </Section>
 
-      <Section label={t('sectionDonationsIndex')}>
+      <Section label={t('sectionDonationsIndex')} tone="subtle">
         <LatestDonations donations={donations} />
       </Section>
     </Box>

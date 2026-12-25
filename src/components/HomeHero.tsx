@@ -28,27 +28,21 @@ export function HomeHero({ stats }: HomeHeroProps) {
     <Box data-testid="HomeHero" py={{ base: 10, md: 16 }}>
       <PageContainer>
         {/* Masthead metadata row */}
-        <HStack
-          color="fg.subtle"
-          justify="space-between"
-          mb={{ base: 6, md: 8 }}
-          textStyle="labelPlain"
-        >
-          <Text as="h1">CDawgVA Cyclethon 5</Text>
+        <HStack color="fg.subtle" justify="space-between" mb={{ base: 6, md: 8 }} textStyle="ui">
+          <Text as="h1" color="fg" fontWeight={600}>
+            CDawgVA Cyclethon 5
+          </Text>
           <Text display={{ base: 'none', sm: 'block' }}>{t('eventDates')}</Text>
           <Text display={{ base: 'none', md: 'block' }}>{t('eventRoute')}</Text>
         </HStack>
 
         {/* Hero photo */}
         <Box
-          _hover={{ filter: 'opacity(0.9)' }}
           aspectRatio={21 / 9}
-          borderRadius="media"
-          filter="opacity(0.85)"
+          borderRadius="24px"
           mb={{ base: 8, md: 10 }}
           overflow="hidden"
           position="relative"
-          transition="filter 0.2s ease"
           w="100%"
         >
           <Image
@@ -57,7 +51,6 @@ export function HomeHero({ stats }: HomeHeroProps) {
             priority
             src="/images/2026/cyclethon-4-1.jpg"
             style={{
-              filter: 'sepia(0.2)',
               objectFit: 'cover',
               objectPosition: 'center 10%',
             }}
@@ -66,7 +59,7 @@ export function HomeHero({ stats }: HomeHeroProps) {
 
         <Stack gap={{ base: 5, md: 6 }} maxW="3xl">
           {/* Description */}
-          <Text color="fg.muted" fontSize={{ base: 'md', md: 'lg' }} lineHeight={1.6} maxW="xl">
+          <Text maxW="xl" textStyle="body">
             {t('heroDescription')}
           </Text>
         </Stack>

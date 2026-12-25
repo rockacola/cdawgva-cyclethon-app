@@ -21,13 +21,7 @@ export function DonationFeedMobile({ donations }: Props) {
   const renderNow = useNow();
 
   return (
-    <Stack
-      borderRadius="card"
-      borderWidth="1px"
-      data-testid="DonationFeedMobile"
-      gap={0}
-      overflow="hidden"
-    >
+    <Stack data-testid="DonationFeedMobile" gap={0}>
       {donations.map((d) => {
         const ageMs = renderNow - d.completed_at * 1000;
         const glowStyle =
@@ -42,25 +36,23 @@ export function DonationFeedMobile({ donations }: Props) {
             _hover={{ bg: 'bg.muted' }}
             _last={{ borderBottomWidth: 0 }}
             borderBottomWidth="1px"
+            borderColor="border"
+            borderRadius="control"
             key={d.id}
             px={2}
-            py={1.5}
+            py={3}
             style={glowStyle}
           >
             <Box alignItems="baseline" display="flex" justifyContent="space-between">
-              <Text fontSize="xs" fontWeight="semibold">
+              <Text color="fg" textStyle="ui">
                 <DonorName name={d.donor_name} />
               </Text>
-              <Text fontSize="xs" fontWeight="semibold">
+              <Text color="fg" fontWeight={600} textStyle="numeric">
                 {formatAmount(d.amount_cent, currencyPrefix)}
               </Text>
             </Box>
-            {d.donor_comment ? (
-              <Text color="fg.muted" fontSize="xs">
-                {d.donor_comment}{' '}
-              </Text>
-            ) : null}
-            <Text color="fg.subtle" fontSize="xs">
+            {d.donor_comment ? <Text textStyle="body">{d.donor_comment}</Text> : null}
+            <Text textStyle="caption">
               <RelativeTime timestamp={d.completed_at} />
               {' · '}
               <DonationTime timestamp={d.completed_at} />

@@ -123,7 +123,13 @@ export function DonationsPerDayChart({
   const barAxisMax = maxDollars > 0 ? maxDollars / 0.75 : 1;
 
   return (
-    <Box bg={chartBg} borderRadius="embed" data-testid="DonationsPerDayChart" px={2} py={3}>
+    <Box
+      bg={chartBg}
+      borderRadius="card"
+      data-testid="DonationsPerDayChart"
+      px={{ base: 2, md: 4 }}
+      py={4}
+    >
       <ResponsiveContainer height={240} width="100%">
         <ComposedChart data={data} margin={{ bottom: 0, left: 0, right: 0, top: 8 }}>
           <CartesianGrid stroke={gridColor} strokeDasharray="2 4" vertical={false} />

@@ -26,7 +26,7 @@ export function DonationFeedDesktop({ donations }: Props) {
   const renderNow = useNow();
 
   return (
-    <Box borderColor="border" borderTopWidth="1px" data-testid="DonationFeedDesktop">
+    <Box data-testid="DonationFeedDesktop">
       {donations.map((d) => {
         const { whole, cents } = formatAmountParts(d.amount_cent, currencyPrefix);
         const isLarge = d.amount_cent >= LARGE_AMOUNT_CENT;
@@ -40,10 +40,11 @@ export function DonationFeedDesktop({ donations }: Props) {
             : undefined;
         return (
           <Grid
-            _hover={{ bg: 'bg.subtle' }}
+            _hover={{ bg: 'bg.muted' }}
             alignItems="baseline"
             borderBottomWidth="1px"
             borderColor="border"
+            borderRadius="control"
             gap={5}
             gridTemplateColumns="140px 1fr 120px"
             key={d.id}
@@ -56,8 +57,8 @@ export function DonationFeedDesktop({ donations }: Props) {
             <Text
               color={isLarge ? 'accent.fg' : 'fg'}
               fontSize={isLarge ? '2xl' : 'lg'}
-              fontVariantNumeric="tabular-nums"
-              textStyle="headingSoft"
+              fontWeight={600}
+              textStyle="numeric"
             >
               {whole}
               <Span color="fg.subtle" fontSize="sm" textStyle="plain">
@@ -67,11 +68,11 @@ export function DonationFeedDesktop({ donations }: Props) {
 
             {/* Donor + comment */}
             <Box>
-              <Text fontSize="sm" fontWeight={500}>
+              <Text color="fg" textStyle="ui">
                 <DonorName name={d.donor_name} />
               </Text>
               {d.donor_comment ? (
-                <Text color="fg.muted" fontSize="sm" fontStyle="italic" lineHeight={1.45} mt={1}>
+                <Text mt={1} textStyle="body">
                   &ldquo;{d.donor_comment}&rdquo;
                 </Text>
               ) : null}

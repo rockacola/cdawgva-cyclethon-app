@@ -18,23 +18,11 @@ export function HomeCause() {
       templateColumns={{ base: '1fr', md: '1.2fr 1fr' }}
     >
       <Stack gap={5}>
-        <Text
-          as="h2"
-          color="fg"
-          fontSize={{ base: '3xl', md: '4xl', lg: '5xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight={1.05}
-          textStyle="plain"
-        >
+        <Text as="h2" color="fg" textStyle="title">
           {t('heading')}
         </Text>
-        <Text color="fg.muted" fontSize="md" lineHeight={1.7}>
-          {t('body1')}
-        </Text>
-        <Text color="fg.muted" fontSize="md" lineHeight={1.7}>
-          {t('body2')}
-        </Text>
+        <Text textStyle="body">{t('body1')}</Text>
+        <Text textStyle="body">{t('body2')}</Text>
         <HStack gap={6} mt={1}>
           <ExternalLink
             borderBottomWidth="1px"
@@ -56,20 +44,12 @@ export function HomeCause() {
           </ExternalLink>
         </HStack>
       </Stack>
-      <Box
-        _hover={{ filter: 'opacity(0.9)' }}
-        aspectRatio={1 / 1}
-        borderRadius="media"
-        filter="opacity(0.85)"
-        overflow="hidden"
-        position="relative"
-        transition="filter 0.2s ease"
-      >
+      <Box aspectRatio={1 / 1} borderRadius="media" overflow="hidden" position="relative">
         <Image
           alt="The Cause"
           fill
           src="/images/2026/cyclethon-4-4.jpg"
-          style={{ filter: 'sepia(0.2)', objectFit: 'cover' }}
+          style={{ objectFit: 'cover' }}
         />
       </Box>
     </Grid>

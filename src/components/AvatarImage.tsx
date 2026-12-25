@@ -9,25 +9,14 @@ interface Props {
 export function AvatarImage({ alt, src }: Props) {
   return (
     <Box
-      _hover={{ filter: 'opacity(1)' }}
       aspectRatio={4 / 3}
+      borderRadius="media"
       data-testid="AvatarImage"
-      filter="opacity(0.85)"
       overflow="hidden"
       position="relative"
-      transition="filter 0.2s ease"
       w="full"
     >
-      <Image
-        alt={alt}
-        fill
-        src={src}
-        style={{
-          borderBottomRightRadius: '999px',
-          borderTopLeftRadius: '999px',
-          objectFit: 'cover',
-        }}
-      />
+      <Image alt={alt} fill src={src} style={{ objectFit: 'cover' }} />
     </Box>
   );
 }

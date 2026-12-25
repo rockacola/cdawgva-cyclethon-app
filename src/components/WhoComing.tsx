@@ -245,15 +245,12 @@ export function WhoComing() {
 
   return (
     <Grid
-      background="border"
-      border="1px solid"
-      borderColor="border"
       data-testid="WhoComing"
-      gap="1px"
+      gap={4}
       templateColumns={{ base: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)' }}
     >
       {CAST.map((p, i) => (
-        <Box background="bg" key={p.handle} padding={6}>
+        <Box key={p.handle} layerStyle="card">
           {/* Card header: number + days */}
           <Box alignItems="baseline" display="flex" justifyContent="space-between" mb={4}>
             <Text textStyle="label">№ {(i + 1).toString().padStart(2, '0')}</Text>
@@ -265,9 +262,7 @@ export function WhoComing() {
           {/* Info */}
           <Box mt={4}>
             <Box alignItems="center" display="flex" justifyContent="space-between">
-              <Text fontSize="xl" fontWeight={400} textStyle="heading">
-                {resolvedLocale === 'JA' ? p.nameJa : p.name}
-              </Text>
+              <Text textStyle="heading">{resolvedLocale === 'JA' ? p.nameJa : p.name}</Text>
               {p.socials ? (
                 <Box display="flex" gap={2}>
                   {p.socials.map(({ icon, label, href, color }) => (
