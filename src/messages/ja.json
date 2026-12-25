@@ -145,6 +145,8 @@
     "disclaimer": "CDawgVA及び免疫不全財団とは一切関係ありません",
     "siteHeading": "サイト",
     "siteLinkAbout": "概要",
+    "siteLinkAboutCyclethon": "Cyclethonについて",
+    "siteLinkEditions": "開催回一覧",
     "siteLinkFinishLine": "フィニッシュライン",
     "siteLinkJourney": "記録",
     "siteLinkLiveDonations": "リアルタイム寄付",
@@ -152,7 +154,9 @@
   },
   "header": {
     "aboutCyclethon": "Cyclethonについて",
+    "aboutSite": "このサイトについて",
     "donations": "寄付",
+    "editions": "開催回",
     "finishLine": "フィニッシュライン",
     "home": "ホーム",
     "journey": "記録",
@@ -374,5 +378,14 @@
     "bannerBody": "{year}年のキャンペーンの記録です。更新は行われません。",
     "bannerTitle": "アーカイブ：Cyclethon {editionNumber}",
     "bannerViewCurrent": "現在のキャンペーンを見る"
+  },
+  "landing": {
+    "editionMeta": "{year}年、{dayCount}日間",
+    "editionsHeading": "開催回",
+    "editionTitle": "Cyclethon {editionNumber}",
+    "latestBadge": "最新",
+    "lead": "CDawgVAのCyclethon（免疫不全財団のためのチャリティライド）を追跡するファン制作のトラッカーです。",
+    "placeholderNote": "このトップページは仮のものです。下から開催回をお選びください。",
+    "title": "CDawgVA Cyclethon"
   }
 }

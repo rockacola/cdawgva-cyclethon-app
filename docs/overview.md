@@ -12,11 +12,11 @@ Every route's real implementation lives under `/${year}/...`. The unprefixed pat
 
 | Route                      | Component                                  | Notes                                                               |
 | -------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
-| `/`                        | `src/app/page.tsx`                         | Redirects to `/${year}`                                             |
+| `/`                        | `src/app/(site)/page.tsx`                  | Landing page (placeholder), lists every edition                     |
 | `/en`                      | `src/app/en/page.tsx`                      | Redirects to `/${year}/en`                                          |
 | `/ja`                      | `src/app/ja/page.tsx`                      | Redirects to `/${year}/ja`                                          |
-| `/about`                   | `src/app/about/page.tsx`                   | Redirects to `/${year}/about`                                       |
-| `/about-cyclethon`         | `src/app/about-cyclethon/page.tsx`         | Redirects to `/${year}/about-cyclethon`                             |
+| `/about`                   | `src/app/(site)/about/page.tsx`            | About this site (site-level, not part of any edition)               |
+| `/about-cyclethon`         | `src/app/(site)/about-cyclethon/page.tsx`  | About the Cyclethon series (site-level)                             |
 | `/donations`               | `src/app/donations/page.tsx`               | Redirects to `/${year}/donations/search`                            |
 | `/donations/live`          | `src/app/donations/live/page.tsx`          | Redirects to `/${year}/donations/live`                              |
 | `/donations/search`        | `src/app/donations/search/page.tsx`        | Redirects to `/${year}/donations/search`                            |
@@ -25,14 +25,16 @@ Every route's real implementation lives under `/${year}/...`. The unprefixed pat
 | `/journey/[day]`           | `src/app/journey/[day]/page.tsx`           | Redirects to `/${year}/journey/[day]`                               |
 | `/finish-line`             | `src/app/finish-line/page.tsx`             | Redirects to `/${year}/finish-line`                                 |
 | `/stats/donation-war`      | `src/app/stats/donation-war/page.tsx`      | Redirects to `/${year}/stats/donation-war`, preserving query params |
+| `/data`                    | `src/app/data/page.tsx`                    | Content view with inline gap flags, unstyled, `noindex` (ADR 0002)  |
+| `/data/health`             | `src/app/data/health/page.tsx`             | Coverage, R2 freshness, findings, sitemap, unstyled, `noindex`      |
 | `/2022`                    | `src/app/2022/page.tsx`                    | Cyclethon 1 (2022) legacy-stats 1-pager                             |
 | `/2023`                    | `src/app/2023/page.tsx`                    | Cyclethon 2 (2023) legacy-stats 1-pager                             |
 | `/2024`                    | `src/app/2024/page.tsx`                    | Cyclethon 3 (2024) legacy-stats 1-pager                             |
 | `/2025`                    | `src/app/2025/page.tsx`                    | Cyclethon 4 (2025) legacy-stats 1-pager                             |
 | `/2026`                    | `src/app/2026/page.tsx`                    | Homepage — hero, cause, body sections                               |
 | `/2026/ja`, `/2026/en`     | `src/app/2026/{ja,en}/page.tsx`            | Locale entry points                                                 |
-| `/2026/about`              | `src/app/2026/about/page.tsx`              | About the tracker                                                   |
-| `/2026/about-cyclethon`    | `src/app/2026/about-cyclethon/page.tsx`    | About the Cyclethon event                                           |
+| `/2026/about`              | `src/app/2026/about/page.tsx`              | Redirects to `/about`                                               |
+| `/2026/about-cyclethon`    | `src/app/2026/about-cyclethon/page.tsx`    | Redirects to `/about-cyclethon`                                     |
 | `/2026/finish-line`        | `src/app/2026/finish-line/page.tsx`        | Post-event finish line page                                         |
 | `/2026/donations`          | `src/app/2026/donations/page.tsx`          | Redirects to `/2026/donations/search`                               |
 | `/2026/donations/live`     | `src/app/2026/donations/live/page.tsx`     | Real-time live donation feed                                        |
@@ -63,13 +65,13 @@ Right now `/2026/...` fetches the same live R2/Tiltify data as any current year'
 
 `/2022`-`/2025` are `legacy-stats` years and share one parameterized component, `LegacyEditionOverview` (`src/components/LegacyEditionOverview.tsx`), rather than each forking its own tree, per the ADR, that sharing is specific to these four years, not a default every year inherits. It renders real donation data (amount raised vs. goal, a cumulative daily chart) from each edition's own R2 stats, plus a set of optional narrative sections (recap video, route map, news, highlights, photos) sourced from `src/lib/editionContent.ts`, one entry per year, every field optional. A section is simply omitted when its content hasn't been gathered yet rather than showing a placeholder. `/2026` stays its own fork (`full-2026` structure) and is not on this shared component.
 
-`Header` and `Footer` belong to a year, not to the whole app: each year's `layout.tsx` wraps its children in `<EditionProvider year={...}>` (`src/providers/EditionProvider.tsx`) and renders `<Header />` / `<Footer />` inside it. Any component under that provider, `Header`, `Footer`, `DayNav`, and content components like `LatestDonations` and `JourneyPageContent` that link to other routes, reads the year via `useEditionContext()` instead of hardcoding a path or threading a prop, so every internal link inside a year's tree points straight at that year's own routes rather than through the unprefixed redirects, and the Donate CTA reflects that year's own `isLive` state. Both components also branch on `structure`: `legacy-stats` years get a minimal nav (home link only) and no "Site" footer column, since their route tree doesn't have donations/journey/finish-line/about pages yet. The root layout (`src/app/layout.tsx`) no longer renders `Header`/`Footer` at all. There is currently no page that renders directly under it without either living under a year (which supplies its own chrome and edition context) or being a redirect (which renders no body).
+`Header` and `Footer` belong to a year, not to the whole app: each year's `layout.tsx` wraps its children in `<EditionProvider year={...}>` (`src/providers/EditionProvider.tsx`) and renders `<Header />` / `<Footer />` inside it. Any component under that provider, `Header`, `Footer`, `DayNav`, and content components like `LatestDonations` and `JourneyPageContent` that link to other routes, reads the year via `useEditionContext()` instead of hardcoding a path or threading a prop, so every internal link inside a year's tree points straight at that year's own routes rather than through the unprefixed redirects, and the Donate CTA reflects that year's own `isLive` state. Both components also branch on `structure`: `legacy-stats` years get the year's home plus the site-level pages in the nav, and only site-level links in the footer, since their route tree has no donations, journey or finish-line pages. The root layout (`src/app/layout.tsx`) renders no `Header`/`Footer`. Pages that belong to no edition (the landing page and the two about pages) live in the `(site)` route group, whose layout supplies `SiteHeader` and `<Footer siteLevel />`. See the addendum in `docs/adr/0001-year-scoped-editions.md`.
 
 ---
 
 ## Data audit
 
-`src/lib/audit/` holds pure TypeScript checks over the app's data: EN/JA message parity (`translation.ts`), journey translation and structure (`journey.ts`), registry and R2 stats consistency (`registry.ts`), and the coverage matrix of editions by content slot (`coverage.ts`). Each returns findings (`{ area, severity, where, message }`) and takes plain data, with no React and no value imports from the rest of the app, so `npm run test` runs them under `node:test` without a bundler. The `/data` pages that render them come later, see `docs/adr/0002-data-audit-and-data-pages.md`.
+`src/lib/audit/` holds pure TypeScript checks over the app's data: EN/JA message parity (`translation.ts`), journey translation and structure (`journey.ts`), registry and R2 stats consistency (`registry.ts`), and the coverage matrix of editions by content slot (`coverage.ts`). Each returns findings (`{ area, severity, where, message }`) and takes plain data, with no React and no value imports from the rest of the app, so `npm run test` runs them under `node:test` without a bundler. `/data` shows the compiled-in content itself (journey days, edition content, all EN/JA strings) with each item's gaps flagged beside it, and `/data/health` shows the coverage matrix, R2 freshness, all findings and the sitemap. Both are unstyled, `noindex`, and aggregates only. `collect.ts` is the server-side glue that feeds them. See `docs/adr/0002-data-audit-and-data-pages.md`.
 
 ---
 

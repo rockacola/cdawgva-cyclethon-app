@@ -99,6 +99,12 @@ Used only for `npm run snapshot`. Not wired into the test suite — just a Node 
 ```
 src/
   app/                          # Next.js App Router
+    (site)/                     # Route group (adds nothing to the URL): pages that belong to no edition
+      layout.tsx                # SiteHeader + Footer siteLevel
+      page.tsx                  # Landing page (placeholder), lists every edition
+      about/                    # About this site
+      about-cyclethon/          # About the Cyclethon series
+    data/                       # Plain data pages (ADR 0002): content view, health/ for coverage and R2 freshness
     2022/                       # Cyclethon 1 legacy-stats 1-pager (shares LegacyEditionOverview)
       layout.tsx                # This year's own Header/Footer + ArchivedEditionBanner
       page.tsx
@@ -107,8 +113,8 @@ src/
     2025/                       # Cyclethon 4 legacy-stats 1-pager, same shape as 2022/
     2026/                       # This edition's real implementation of every route
       layout.tsx                # This year's own Header/Footer (nav links point at /2026/...)
-      about/
-      about-cyclethon/
+      about/                    # Redirects to /about
+      about-cyclethon/          # Redirects to /about-cyclethon
       donations/
         live/
         search/
@@ -121,8 +127,6 @@ src/
       stats/
         donation-war/
       page.tsx                  # Homepage
-    about/                      # Redirects to /${year}/about
-    about-cyclethon/            # Redirects to /${year}/about-cyclethon
     api/
       donations/stream/         # SSE route for live donations
       webhooks/tiltify/         # Tiltify webhook receiver
@@ -138,8 +142,7 @@ src/
     stats/
       donation-war/             # Redirects to /${year}/stats/donation-war (query preserved)
     globals.css
-    layout.tsx                  # Root layout: fonts, metadata, providers (no Header/Footer — each year's own layout supplies those)
-    page.tsx                    # Redirects to /${year}
+    layout.tsx                  # Root layout: fonts, metadata, providers (no Header/Footer: each year's layout and the (site) layout supply those)
   components/
     journey/                    # Journey-specific components
     ui/

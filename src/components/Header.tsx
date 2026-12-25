@@ -11,26 +11,24 @@ import {
   Span,
   Stack,
 } from '@chakra-ui/react';
-import { Menu, Settings, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import NextLink from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 import { DonateLinkButton } from '@/components/DonateLinkButton';
-import { SettingsModal } from '@/components/SettingsModal';
+import { HeaderControls } from '@/components/HeaderControls';
+import { HeaderNavLink as NavLink } from '@/components/HeaderNavLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import { getEdition } from '@/lib/editions';
 import { useEditionContext } from '@/providers/EditionProvider';
-import { useLocaleContext } from '@/providers/LocaleProvider';
 
 export function Header() {
   const year = useEditionContext();
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const t = useTranslations('header');
-  const { resolvedLocale, setLocaleMode } = useLocaleContext();
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -39,15 +37,21 @@ export function Header() {
 
   const homeHref = `/${year}`;
   const journeyHref = `/${year}/journey`;
-  const aboutCyclethonHref = `/${year}/about-cyclethon`;
+  // Site-level pages sit at the root, outside any year. See ADR 0001 addendum.
+  const aboutCyclethonHref = '/about-cyclethon';
+  const aboutSiteHref = '/about';
+  const editionsHref = '/';
   const donationsLiveHref = `/${year}/donations/live`;
   const donationsSearchHref = `/${year}/donations/search`;
   const donationsTopHref = `/${year}/donations/top`;
 
-  const standaloneNavLinks = [
-    { href: journeyHref, labelKey: 'journey' },
+  const siteNavLinks = [
     { href: aboutCyclethonHref, labelKey: 'aboutCyclethon' },
+    { href: aboutSiteHref, labelKey: 'aboutSite' },
+    { href: editionsHref, labelKey: 'editions' },
   ];
+
+  const standaloneNavLinks = [{ href: journeyHref, labelKey: 'journey' }, ...siteNavLinks];
 
   const donationNavLinks = [
     { href: donationsLiveHref, labelKey: 'live' },
@@ -58,20 +62,20 @@ export function Header() {
   const isDonationsActive = pathname.includes('/donations/');
   const edition = getEdition(year);
   const isArchivedEdition = edition !== undefined && !edition.isLive;
-  // legacy-stats years don't have a donations/journey/about-cyclethon route
-  // tree yet, so they get a minimal nav rather than links into pages that
+  // legacy-stats years don't have a donations or journey route tree, so they
+  // get the year's home plus the site-level pages, not links into pages that
   // don't exist.
   const isLegacyStructure = edition?.structure === 'legacy-stats';
 
   const allNavLinks = isLegacyStructure
-    ? [{ href: homeHref, labelKey: 'home' }]
+    ? [{ href: homeHref, labelKey: 'home' }, ...siteNavLinks]
     : [
         { href: homeHref, labelKey: 'home' },
         { href: donationsLiveHref, labelKey: 'liveDonations' },
         { href: donationsSearchHref, labelKey: 'searchDonations' },
         { href: donationsTopHref, labelKey: 'topDonors' },
         { href: journeyHref, labelKey: 'journey' },
-        { href: aboutCyclethonHref, labelKey: 'aboutCyclethon' },
+        ...siteNavLinks,
       ];
 
   return (
@@ -121,7 +125,13 @@ export function Header() {
             {t('home')}
           </NavLink>
 
-          {isLegacyStructure ? null : (
+          {isLegacyStructure ? (
+            siteNavLinks.map(({ href, labelKey }) => (
+              <NavLink active={isActiveHref(pathname, href)} href={href} key={href}>
+                {t(labelKey)}
+              </NavLink>
+            ))
+          ) : (
             <>
               {/* Donations group */}
               <NavLink active={isDonationsActive} href={donationsLiveHref}>
@@ -136,7 +146,7 @@ export function Header() {
                 : null}
 
               {standaloneNavLinks.map(({ href, labelKey }) => (
-                <NavLink active={pathname.startsWith(href)} href={href} key={href}>
+                <NavLink active={isActiveHref(pathname, href)} href={href} key={href}>
                   {t(labelKey)}
                 </NavLink>
               ))}
@@ -147,42 +157,11 @@ export function Header() {
         <Spacer display={{ base: 'flex', md: 'none' }} />
 
         {/* Right controls */}
-        <HStack gap={2}>
-          {/* Locale */}
-          <Box
-            _hover={{ color: 'fg' }}
-            as="button"
-            borderRadius="sm"
-            color="fg.subtle"
-            cursor="pointer"
-            fontFamily="mono"
-            fontSize="sm"
-            fontWeight="semibold"
-            letterSpacing="widest"
-            onClick={() => setLocaleMode(resolvedLocale === 'EN' ? 'JA' : 'EN')}
-            px={1.5}
-            py={1}
-            textTransform="uppercase"
-          >
-            {resolvedLocale === 'EN' ? '日本語' : 'EN'}
-          </Box>
-
-          <IconButton
-            aria-label="Open settings"
-            onClick={() => setSettingsOpen(true)}
-            size="sm"
-            variant="ghost"
-          >
-            <Settings size={16} />
-          </IconButton>
-
-          {/* Donate CTA */}
+        <HeaderControls>
           {isArchivedEdition ? null : (
             <DonateLinkButton display={{ base: 'none', md: 'inline-block' }} />
           )}
-        </HStack>
-
-        <SettingsModal onClose={() => setSettingsOpen(false)} open={settingsOpen} />
+        </HeaderControls>
 
         {/* Mobile drawer */}
         <Drawer.Root
@@ -209,8 +188,7 @@ export function Header() {
                 <Drawer.Body pt={12}>
                   <Stack gap={1}>
                     {allNavLinks.map(({ href, labelKey }) => {
-                      const isActive =
-                        href === homeHref ? pathname === href : pathname.startsWith(href);
+                      const isActive = isActiveHref(pathname, href, href === homeHref);
                       return (
                         <Link
                           _hover={{ bg: 'bg.subtle', textDecoration: 'none' }}
@@ -239,36 +217,8 @@ export function Header() {
   );
 }
 
-function NavLink({
-  active,
-  children,
-  href,
-  sub = false,
-}: {
-  active: boolean;
-  children: React.ReactNode;
-  href: string;
-  sub?: boolean;
-}) {
-  return (
-    <Link
-      _hover={{ color: 'fg', textDecoration: 'none', borderBottomColor: 'accent' }}
-      asChild
-      borderBottomColor={active ? 'accent' : 'transparent'}
-      borderBottomWidth="1.5px"
-      color={active ? 'fg' : 'fg.muted'}
-      fontSize={sub ? '11px' : 'sm'}
-      fontWeight={active ? 600 : 400}
-      letterSpacing={sub ? 'wide' : 'normal'}
-      pb={0.5}
-      px={sub ? 2 : 3}
-      py={1}
-      textTransform={sub ? 'uppercase' : 'none'}
-      transition="all 0.12s"
-    >
-      <NextLink href={href}>
-        <Span>{children}</Span>
-      </NextLink>
-    </Link>
-  );
+// The root path only matches exactly, so "/" is not active on every page, and
+// a year's home matches exactly too, so it is not active on its sub-pages.
+function isActiveHref(pathname: string, href: string, exact = false): boolean {
+  return exact || href === '/' ? pathname === href : pathname.startsWith(href);
 }

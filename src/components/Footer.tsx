@@ -5,12 +5,18 @@ import NextLink from 'next/link';
 
 import { useTranslations } from '@/hooks/useTranslations';
 import { MAIN_DONATION_URL } from '@/lib/constants';
-import { getEdition } from '@/lib/editions';
+import { EDITIONS, getEdition } from '@/lib/editions';
 import { useEditionContext } from '@/providers/EditionProvider';
 
 import { PageContainer } from './PageContainer';
 
-export function Footer() {
+interface Props {
+  // True on the pages that belong to no edition (landing, about pages): the
+  // Site column links to those pages and every edition instead of one year's.
+  siteLevel?: boolean;
+}
+
+export function Footer({ siteLevel = false }: Props) {
   const year = useEditionContext();
   const t = useTranslations('footer');
   const edition = getEdition(year);
@@ -20,33 +26,40 @@ export function Footer() {
   // resolve.
   const isLegacyStructure = edition?.structure === 'legacy-stats';
 
-  const aboutHref = `/${year}/about`;
+  // Site-level pages sit at the root, outside any year.
+  const aboutHref = '/about';
 
   const causeLinks = [
     { external: true, href: 'https://primaryimmune.org', label: t('causeLinkIDF') },
-    ...(isArchivedEdition
+    ...(isArchivedEdition || siteLevel
       ? []
       : [{ external: true, href: MAIN_DONATION_URL, label: t('causeLinkDonate') }]),
   ];
 
-  const siteLinks = isLegacyStructure
-    ? []
-    : [
-        { href: `/${year}/donations/live`, label: t('siteLinkLiveDonations') },
-        { href: `/${year}/donations/search`, label: t('siteLinkSearch') },
-        { href: `/${year}/journey`, label: t('siteLinkJourney') },
-        { href: `/${year}/finish-line`, label: t('siteLinkFinishLine') },
-        { href: aboutHref, label: t('siteLinkAbout') },
-      ];
+  const pageLinks = [
+    { href: aboutHref, label: t('siteLinkAbout') },
+    { href: '/about-cyclethon', label: t('siteLinkAboutCyclethon') },
+  ];
+  const editionLinks = EDITIONS.map((e) => ({ href: `/${e.year}`, label: String(e.year) }));
+
+  const siteLinks = siteLevel
+    ? [...pageLinks, ...editionLinks]
+    : isLegacyStructure
+      ? [...pageLinks, { href: '/', label: t('siteLinkEditions') }]
+      : [
+          { href: `/${year}/donations/live`, label: t('siteLinkLiveDonations') },
+          { href: `/${year}/donations/search`, label: t('siteLinkSearch') },
+          { href: `/${year}/journey`, label: t('siteLinkJourney') },
+          { href: `/${year}/finish-line`, label: t('siteLinkFinishLine') },
+          ...pageLinks,
+          { href: '/', label: t('siteLinkEditions') },
+        ];
 
   return (
     <Box as="footer" bg="fg" color="bg">
       <PageContainer>
         <Box py={{ base: 10, md: 12 }}>
-          <SimpleGrid
-            columns={{ base: 1, md: isLegacyStructure ? 2 : 3 }}
-            gap={{ base: 8, md: 10 }}
-          >
+          <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>
             {/* Brand */}
             <Stack gap={3}>
               <Text fontFamily="heading" fontSize="2xl" fontWeight={400} letterSpacing="-0.02em">
@@ -94,31 +107,29 @@ export function Footer() {
             </Stack>
 
             {/* Site */}
-            {isLegacyStructure ? null : (
-              <Stack gap={3}>
-                <Text
-                  color="fg.subtle"
-                  fontFamily="mono"
+            <Stack gap={3}>
+              <Text
+                color="fg.subtle"
+                fontFamily="mono"
+                fontSize="sm"
+                letterSpacing="widest"
+                textTransform="uppercase"
+              >
+                {t('siteHeading')}
+              </Text>
+              {siteLinks.map(({ href, label }) => (
+                <Link
+                  _hover={{ color: 'bg', textDecoration: 'none' }}
+                  asChild
+                  color="bg"
                   fontSize="sm"
-                  letterSpacing="widest"
-                  textTransform="uppercase"
+                  key={label}
+                  opacity={0.65}
                 >
-                  {t('siteHeading')}
-                </Text>
-                {siteLinks.map(({ href, label }) => (
-                  <Link
-                    _hover={{ color: 'bg', textDecoration: 'none' }}
-                    asChild
-                    color="bg"
-                    fontSize="sm"
-                    key={label}
-                    opacity={0.65}
-                  >
-                    <NextLink href={href}>{label}</NextLink>
-                  </Link>
-                ))}
-              </Stack>
-            )}
+                  <NextLink href={href}>{label}</NextLink>
+                </Link>
+              ))}
+            </Stack>
           </SimpleGrid>
 
           {/* Bottom rule */}
@@ -130,14 +141,6 @@ export function Footer() {
             pt={4}
           >
             <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>
-              {isLegacyStructure ? null : (
-                <>
-                  <Link _hover={{ opacity: 1 }} asChild color="bg" textDecoration="none">
-                    <NextLink href={aboutHref}>{t('about')}</NextLink>
-                  </Link>
-                  {' · '}
-                </>
-              )}
               {t('disclaimer')}
             </Text>
             <Text color="bg" fontFamily="mono" fontSize="sm" letterSpacing="wide" opacity={0.4}>

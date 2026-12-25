@@ -126,3 +126,14 @@ a real route tree to link to, is undecided.
 - `/about` and `/about-cyclethon` are provisionally year-scoped but
   expected to move; anything that assumes they stay under `/${year}/...`
   should stay easy to change.
+
+## Addendum (2026-12-25): site-level pages
+
+This settles the gap flagged under "Not every page is year-specific".
+
+- **Three pages belong to no edition:** the landing page at `/`, About this site at `/about`, and About the Cyclethon series at `/about-cyclethon`. They live in a `(site)` route group at the app root. The group adds nothing to the URL and gives them their own layout: `SiteHeader` (links to the landing page, both about pages and every edition) and `Footer` with `siteLevel`.
+- **`/` is a landing page, not a redirect.** It was a redirect to the live edition. The placeholder landing page lists every edition. The other unprefixed paths (`/journey`, `/donations/live` and so on) still redirect to the live edition's route.
+- **Old links keep working.** `/2026/about` and `/2026/about-cyclethon` redirect to the site-level pages.
+- **Edition headers link to the site-level pages.** Every edition's `Header` and `Footer` link to `/about`, `/about-cyclethon` and `/` (all editions). `legacy-stats` years now show these instead of a home-only nav.
+- **Language stays a client-side preference, not a route.** The Japanese version of every page is the same URL with the language toggled, as decided above. There is no `/ja/...` mirror.
+- **2022 to 2025 stay one page each.** There are no per-day journal pages for those years: the data for them (daily totals, a recap video, a playlist, and for Cyclethon 4 some Reddit posts) does not support per-day pages.

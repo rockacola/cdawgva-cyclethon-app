@@ -1,16 +1,6 @@
-import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { AboutContent } from '@/components/AboutContent';
-import { PageContainer } from '@/components/PageContainer';
-
-export const metadata: Metadata = {
-  title: 'About | Cyclethon Tracker',
-};
-
+// The about pages are site-level now, so old /2026/about links keep working.
 export default function AboutPage2026() {
-  return (
-    <PageContainer>
-      <AboutContent />
-    </PageContainer>
-  );
+  redirect('/about');
 }

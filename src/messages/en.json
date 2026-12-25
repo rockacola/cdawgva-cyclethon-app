@@ -145,6 +145,8 @@
     "disclaimer": "Not affiliated with CDawgVA or Immune Deficiency Foundation",
     "siteHeading": "Site",
     "siteLinkAbout": "About",
+    "siteLinkAboutCyclethon": "About Cyclethon",
+    "siteLinkEditions": "All editions",
     "siteLinkFinishLine": "Finish Line",
     "siteLinkJourney": "Journey",
     "siteLinkLiveDonations": "Live Donations",
@@ -152,7 +154,9 @@
   },
   "header": {
     "aboutCyclethon": "About Cyclethon",
+    "aboutSite": "About this site",
     "donations": "Donations",
+    "editions": "Editions",
     "finishLine": "Finish Line",
     "home": "Home",
     "journey": "Journey",
@@ -385,5 +389,14 @@
     "recapVideoHeading": "Recap video",
     "routeMapHeading": "Route",
     "title": "Cyclethon {editionNumber}, {year}"
+  },
+  "landing": {
+    "editionMeta": "{year}, {dayCount} days",
+    "editionsHeading": "Editions",
+    "editionTitle": "Cyclethon {editionNumber}",
+    "latestBadge": "Latest",
+    "lead": "A fan-made tracker for the CDawgVA Cyclethon, the charity rides raising money for the Immune Deficiency Foundation.",
+    "placeholderNote": "This landing page is a placeholder. Pick an edition below.",
+    "title": "CDawgVA Cyclethon"
   }
 }
