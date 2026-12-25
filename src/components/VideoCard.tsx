@@ -69,11 +69,11 @@ export function VideoCard({ badge, caption, size = 'large', title, videoId }: Pr
           </Text>
         ) : null}
       </Box>
-      <Text mt={2} textStyle="labelMuted">
+      <Text mt={2} textStyle="caption">
         {caption}
       </Text>
       {title ? (
-        <Text fontSize="sm" lineClamp={2} lineHeight={1.35} mt={0.5}>
+        <Text color="fg" lineClamp={2} mt={0.5} textStyle="ui">
           {title}
         </Text>
       ) : null}

@@ -66,13 +66,10 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
       <Box py={{ base: 10, md: 16 }}>
         <PageContainer>
           {/* Masthead */}
-          <HStack
-            color="fg.subtle"
-            justify="space-between"
-            mb={{ base: 6, md: 8 }}
-            textStyle="labelPlain"
-          >
-            <Text as="h1">CDawgVA Cyclethon {edition.editionNumber}</Text>
+          <HStack color="fg.subtle" justify="space-between" mb={{ base: 6, md: 8 }} textStyle="ui">
+            <Text as="h1" color="fg" fontWeight={600}>
+              CDawgVA Cyclethon {edition.editionNumber}
+            </Text>
             {datesText ? <Text display={{ base: 'none', sm: 'block' }}>{datesText}</Text> : null}
             {routeText ? <Text display={{ base: 'none', md: 'block' }}>{routeText}</Text> : null}
           </HStack>
