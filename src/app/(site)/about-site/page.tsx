@@ -4,7 +4,7 @@ import { AboutContent } from '@/components/AboutContent';
 import { PageContainer } from '@/components/PageContainer';
 
 export const metadata: Metadata = {
-  title: 'About | Cyclethon Tracker',
+  title: 'About Site | Cyclethon Tracker',
 };
 
 export default function AboutPage() {

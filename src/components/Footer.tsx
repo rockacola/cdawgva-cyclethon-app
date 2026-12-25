@@ -5,55 +5,37 @@ import NextLink from 'next/link';
 
 import { useTranslations } from '@/hooks/useTranslations';
 import { MAIN_DONATION_URL } from '@/lib/constants';
-import { EDITIONS, getEdition } from '@/lib/editions';
-import { useEditionContext } from '@/providers/EditionProvider';
+import { CURRENT_EDITION, EDITIONS } from '@/lib/editions';
 
 import { PageContainer } from './PageContainer';
 
-interface Props {
-  // True on the pages that belong to no edition (landing, about pages): the
-  // Site column links to those pages and every edition instead of one year's.
-  siteLevel?: boolean;
-}
-
-export function Footer({ siteLevel = false }: Props) {
-  const year = useEditionContext();
+export function Footer() {
   const t = useTranslations('footer');
-  const edition = getEdition(year);
-  const isArchivedEdition = edition !== undefined && !edition.isLive;
-  // legacy-stats years don't have their own donations/journey/finish-line/about
-  // routes yet, so none of the usual Site links or the bottom "about" link
-  // resolve.
-  const isLegacyStructure = edition?.structure === 'legacy-stats';
-
-  // Site-level pages sit at the root, outside any year.
-  const aboutHref = '/about';
+  const tl = useTranslations('landing');
+  // The donate link only makes sense while a campaign is running.
+  const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
   const causeLinks = [
     { external: true, href: 'https://primaryimmune.org', label: t('causeLinkIDF') },
-    ...(isArchivedEdition || siteLevel
-      ? []
-      : [{ external: true, href: MAIN_DONATION_URL, label: t('causeLinkDonate') }]),
+    {
+      external: true,
+      href: 'https://primaryimmune.org/get-involved/raise-awareness-and-funds-idf/diy-gaming',
+      label: t('causeLinkIronmouse'),
+    },
+    ...(hasLiveEdition
+      ? [{ external: true, href: MAIN_DONATION_URL, label: t('causeLinkDonate') }]
+      : []),
   ];
 
-  const pageLinks = [
-    { href: aboutHref, label: t('siteLinkAbout') },
+  // The newest edition (the live one, or the latest if none is live).
+  const siteLinks = [
+    {
+      href: `/${CURRENT_EDITION.year}`,
+      label: `${CURRENT_EDITION.year} ${tl('editionTitle', { editionNumber: CURRENT_EDITION.editionNumber })}`,
+    },
     { href: '/about-cyclethon', label: t('siteLinkAboutCyclethon') },
+    { href: '/about-site', label: t('siteLinkAbout') },
   ];
-  const editionLinks = EDITIONS.map((e) => ({ href: `/${e.year}`, label: String(e.year) }));
-
-  const siteLinks = siteLevel
-    ? [...pageLinks, ...editionLinks]
-    : isLegacyStructure
-      ? [...pageLinks, { href: '/', label: t('siteLinkEditions') }]
-      : [
-          { href: `/${year}/donations/live`, label: t('siteLinkLiveDonations') },
-          { href: `/${year}/donations/search`, label: t('siteLinkSearch') },
-          { href: `/${year}/journey`, label: t('siteLinkJourney') },
-          { href: `/${year}/finish-line`, label: t('siteLinkFinishLine') },
-          ...pageLinks,
-          { href: '/', label: t('siteLinkEditions') },
-        ];
 
   return (
     <Box as="footer" bg="fg" color="bg">

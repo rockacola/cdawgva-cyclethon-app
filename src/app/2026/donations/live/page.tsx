@@ -1,35 +1,7 @@
-import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 
-import { DonationLiveFeed } from '@/components/DonationLiveFeed';
-import { PageContainer } from '@/components/PageContainer';
-import { getArchivedDonationsStatsUrl, getArchivedDonationsUrl } from '@/lib/constants';
-import { getEdition } from '@/lib/editions';
-import { getCampaignFact } from '@/lib/getCampaignFact';
-import { getDonations } from '@/lib/getDonations';
-
-export const revalidate = false;
-
-export const metadata: Metadata = {
-  title: 'Live Donations | Cyclethon Tracker',
-};
-
-const eventKey = getEdition(2026)!.eventKey;
-const archivedUrl = getArchivedDonationsUrl(eventKey);
-const archivedStatsUrl = getArchivedDonationsStatsUrl(eventKey);
-
-export default async function DonationsLivePage2026() {
-  const [{ donations }, initialCampaignFact] = await Promise.all([
-    getDonations(archivedUrl),
-    getCampaignFact(archivedStatsUrl),
-  ]);
-
-  return (
-    <PageContainer>
-      <DonationLiveFeed
-        initialCampaignFact={initialCampaignFact}
-        initialDonations={donations}
-        sourceUrl={archivedUrl}
-      />
-    </PageContainer>
-  );
+// The live feed page was removed after the event. Its components are kept for
+// a future live page. Old links go to donation search.
+export default function DonationsLivePage2026() {
+  redirect('/2026/donations/search');
 }

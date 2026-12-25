@@ -17,66 +17,37 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 import { DonateLinkButton } from '@/components/DonateLinkButton';
+import { EditionsMenu } from '@/components/EditionsMenu';
 import { HeaderControls } from '@/components/HeaderControls';
 import { HeaderNavLink as NavLink } from '@/components/HeaderNavLink';
 import { useTranslations } from '@/hooks/useTranslations';
-import { getEdition } from '@/lib/editions';
-import { useEditionContext } from '@/providers/EditionProvider';
+import { EDITIONS } from '@/lib/editions';
 
+// The one header, on every page: Home, About Cyclethon, About Site, and an
+// Editions menu. It knows nothing about a particular year. An edition that has
+// its own sections adds a second-tier nav below it (see EditionSubNav). See
+// docs/adr/0001-year-scoped-editions.md.
 export function Header() {
-  const year = useEditionContext();
   const pathname = usePathname();
+  const t = useTranslations('header');
+  const tl = useTranslations('landing');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
-  const t = useTranslations('header');
 
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
     setDrawerOpen(false);
   }
 
-  const homeHref = `/${year}`;
-  const journeyHref = `/${year}/journey`;
-  // Site-level pages sit at the root, outside any year. See ADR 0001 addendum.
-  const aboutCyclethonHref = '/about-cyclethon';
-  const aboutSiteHref = '/about';
-  const editionsHref = '/';
-  const donationsLiveHref = `/${year}/donations/live`;
-  const donationsSearchHref = `/${year}/donations/search`;
-  const donationsTopHref = `/${year}/donations/top`;
-
-  const siteNavLinks = [
-    { href: aboutCyclethonHref, labelKey: 'aboutCyclethon' },
-    { href: aboutSiteHref, labelKey: 'aboutSite' },
-    { href: editionsHref, labelKey: 'editions' },
+  const pageLinks = [
+    { href: '/', labelKey: 'home' },
+    { href: '/about-cyclethon', labelKey: 'aboutCyclethon' },
+    { href: '/about-site', labelKey: 'aboutSite' },
   ];
-
-  const standaloneNavLinks = [{ href: journeyHref, labelKey: 'journey' }, ...siteNavLinks];
-
-  const donationNavLinks = [
-    { href: donationsLiveHref, labelKey: 'live' },
-    { href: donationsSearchHref, labelKey: 'search' },
-    { href: donationsTopHref, labelKey: 'top' },
-  ];
-
-  const isDonationsActive = pathname.includes('/donations/');
-  const edition = getEdition(year);
-  const isArchivedEdition = edition !== undefined && !edition.isLive;
-  // legacy-stats years don't have a donations or journey route tree, so they
-  // get the year's home plus the site-level pages, not links into pages that
-  // don't exist.
-  const isLegacyStructure = edition?.structure === 'legacy-stats';
-
-  const allNavLinks = isLegacyStructure
-    ? [{ href: homeHref, labelKey: 'home' }, ...siteNavLinks]
-    : [
-        { href: homeHref, labelKey: 'home' },
-        { href: donationsLiveHref, labelKey: 'liveDonations' },
-        { href: donationsSearchHref, labelKey: 'searchDonations' },
-        { href: donationsTopHref, labelKey: 'topDonors' },
-        { href: journeyHref, labelKey: 'journey' },
-        ...siteNavLinks,
-      ];
+  const isActive = (href: string): boolean =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
+  // The donate button only makes sense while a campaign is running.
+  const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
   return (
     <Box as="header" borderBottomWidth="1px" px={{ base: 4, md: 8 }} py={3}>
@@ -94,7 +65,7 @@ export function Header() {
 
         {/* Wordmark */}
         <HStack asChild gap={2.5} textDecoration="none">
-          <NextLink href={homeHref}>
+          <NextLink href="/">
             <Box display={{ base: 'none', sm: 'block' }}>
               <Span
                 color="fg"
@@ -121,49 +92,24 @@ export function Header() {
 
         {/* Desktop nav */}
         <HStack display={{ base: 'none', md: 'flex' }} flex={1} gap={0} justify="center">
-          <NavLink active={pathname === homeHref} href={homeHref}>
-            {t('home')}
-          </NavLink>
-
-          {isLegacyStructure ? (
-            siteNavLinks.map(({ href, labelKey }) => (
-              <NavLink active={isActiveHref(pathname, href)} href={href} key={href}>
-                {t(labelKey)}
-              </NavLink>
-            ))
-          ) : (
-            <>
-              {/* Donations group */}
-              <NavLink active={isDonationsActive} href={donationsLiveHref}>
-                {t('donations')}
-              </NavLink>
-              {isDonationsActive
-                ? donationNavLinks.map(({ href, labelKey }) => (
-                    <NavLink active={pathname.startsWith(href)} href={href} key={href} sub>
-                      {t(labelKey)}
-                    </NavLink>
-                  ))
-                : null}
-
-              {standaloneNavLinks.map(({ href, labelKey }) => (
-                <NavLink active={isActiveHref(pathname, href)} href={href} key={href}>
-                  {t(labelKey)}
-                </NavLink>
-              ))}
-            </>
-          )}
+          {pageLinks.map(({ href, labelKey }) => (
+            <NavLink active={isActive(href)} href={href} key={href}>
+              {t(labelKey)}
+            </NavLink>
+          ))}
+          <EditionsMenu />
         </HStack>
 
         <Spacer display={{ base: 'flex', md: 'none' }} />
 
         {/* Right controls */}
         <HeaderControls>
-          {isArchivedEdition ? null : (
+          {hasLiveEdition ? (
             <DonateLinkButton display={{ base: 'none', md: 'inline-block' }} />
-          )}
+          ) : null}
         </HeaderControls>
 
-        {/* Mobile drawer */}
+        {/* Mobile drawer: the Editions menu is a plain list here, no dropdown. */}
         <Drawer.Root
           onOpenChange={(e) => setDrawerOpen(e.open)}
           open={drawerOpen}
@@ -187,25 +133,35 @@ export function Header() {
                 </Drawer.CloseTrigger>
                 <Drawer.Body pt={12}>
                   <Stack gap={1}>
-                    {allNavLinks.map(({ href, labelKey }) => {
-                      const isActive = isActiveHref(pathname, href, href === homeHref);
+                    {pageLinks.map(({ href, labelKey }) => (
+                      <DrawerLink active={isActive(href)} href={href} key={href}>
+                        {t(labelKey)}
+                      </DrawerLink>
+                    ))}
+                    <Span
+                      color="fg.subtle"
+                      fontFamily="mono"
+                      fontSize="xs"
+                      letterSpacing="widest"
+                      pb={1}
+                      pt={4}
+                      px={3}
+                      textTransform="uppercase"
+                    >
+                      {t('editions')}
+                    </Span>
+                    {[...EDITIONS].reverse().map((edition) => {
+                      const href = `/${edition.year}`;
                       return (
-                        <Link
-                          _hover={{ bg: 'bg.subtle', textDecoration: 'none' }}
-                          asChild
-                          bgColor={isActive ? 'bg.subtle' : undefined}
-                          borderRadius="sm"
-                          display="block"
-                          fontWeight={isActive ? 'semibold' : 'normal'}
-                          key={href}
-                          px={3}
-                          py={2}
-                        >
-                          <NextLink href={href}>{t(labelKey)}</NextLink>
-                        </Link>
+                        <DrawerLink active={isActive(href)} href={href} key={href}>
+                          {edition.year}
+                          <Span color="fg.subtle" fontSize="xs" ml={2}>
+                            {tl('editionTitle', { editionNumber: edition.editionNumber })}
+                          </Span>
+                        </DrawerLink>
                       );
                     })}
-                    {isArchivedEdition ? null : <DonateLinkButton display="block" mt={2} />}
+                    {hasLiveEdition ? <DonateLinkButton display="block" mt={2} /> : null}
                   </Stack>
                 </Drawer.Body>
               </Drawer.Content>
@@ -217,8 +173,27 @@ export function Header() {
   );
 }
 
-// The root path only matches exactly, so "/" is not active on every page, and
-// a year's home matches exactly too, so it is not active on its sub-pages.
-function isActiveHref(pathname: string, href: string, exact = false): boolean {
-  return exact || href === '/' ? pathname === href : pathname.startsWith(href);
+function DrawerLink({
+  active,
+  children,
+  href,
+}: {
+  active: boolean;
+  children: React.ReactNode;
+  href: string;
+}) {
+  return (
+    <Link
+      _hover={{ bg: 'bg.subtle', textDecoration: 'none' }}
+      asChild
+      bgColor={active ? 'bg.subtle' : undefined}
+      borderRadius="sm"
+      display="block"
+      fontWeight={active ? 'semibold' : 'normal'}
+      px={3}
+      py={2}
+    >
+      <NextLink href={href}>{children}</NextLink>
+    </Link>
+  );
 }

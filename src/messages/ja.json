@@ -142,11 +142,11 @@
     "causeHeading": "目的",
     "causeLinkDonate": "寄付する",
     "causeLinkIDF": "免疫不全財団",
+    "causeLinkIronmouse": "Ironmouseのストーリー",
     "disclaimer": "CDawgVA及び免疫不全財団とは一切関係ありません",
     "siteHeading": "サイト",
-    "siteLinkAbout": "概要",
+    "siteLinkAbout": "このサイトについて",
     "siteLinkAboutCyclethon": "Cyclethonについて",
-    "siteLinkEditions": "開催回一覧",
     "siteLinkFinishLine": "フィニッシュライン",
     "siteLinkJourney": "記録",
     "siteLinkLiveDonations": "リアルタイム寄付",
@@ -162,6 +162,7 @@
     "journey": "記録",
     "live": "リアルタイム",
     "liveDonations": "リアルタイム寄付",
+    "overview": "開催概要",
     "search": "検索",
     "searchDonations": "寄付検索",
     "top": "トップ",
@@ -387,7 +388,6 @@
     "lead": "CDawgVAのCyclethon（免疫不全財団のためのチャリティライド）を追跡するファン制作のトラッカーです。",
     "placeholderNote": "このトップページは仮のものです。下から開催回をお選びください。",
     "title": "CDawgVA Cyclethon"
-  }
   },
   "legacyEdition": {
     "abroadInJapanVideoLink": "Abroad in Japanによる総集編動画",
@@ -396,4 +396,5 @@
     "placeholderText": "準備中です。",
     "recapVideoLink": "ConnorDawgによる総集編動画",
     "vodPlaylistLink": "配信アーカイブ（YouTubeプレイリスト）"
+  }
 }

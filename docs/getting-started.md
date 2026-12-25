@@ -100,23 +100,22 @@ Used only for `npm run snapshot`. Not wired into the test suite — just a Node 
 src/
   app/                          # Next.js App Router
     (site)/                     # Route group (adds nothing to the URL): pages that belong to no edition
-      layout.tsx                # SiteHeader + Footer siteLevel
+      layout.tsx                # Header + Footer
       page.tsx                  # Landing page (placeholder), lists every edition
-      about/                    # About this site
+      about-site/               # About this site
       about-cyclethon/          # About the Cyclethon series
-    data/                       # Plain data pages (ADR 0002): content view, health/ for coverage and R2 freshness
     2022/                       # Cyclethon 1 legacy-stats 1-pager (shares LegacyEditionOverview)
-      layout.tsx                # This year's own Header/Footer + ArchivedEditionBanner
+      layout.tsx                # Header, ArchivedEditionBanner and Footer
       page.tsx
     2023/                       # Cyclethon 2 legacy-stats 1-pager, same shape as 2022/
     2024/                       # Cyclethon 3 legacy-stats 1-pager, same shape as 2022/
     2025/                       # Cyclethon 4 legacy-stats 1-pager, same shape as 2022/
     2026/                       # This edition's real implementation of every route
-      layout.tsx                # This year's own Header/Footer (nav links point at /2026/...)
-      about/                    # Redirects to /about
+      layout.tsx                # Header, EditionSubNav (second-tier nav) and Footer for this year
+      about/                    # Redirects to /about-site
       about-cyclethon/          # Redirects to /about-cyclethon
       donations/
-        live/
+        live/                   # Redirects to search (page removed)
         search/
         top/
       en/                       # Locale entry point
@@ -124,14 +123,13 @@ src/
       finish-line/
       journey/
         [day]/
-      stats/
-        donation-war/
       page.tsx                  # Homepage
+    about/                      # Redirects to /about-site
     api/
       donations/stream/         # SSE route for live donations
       webhooks/tiltify/         # Tiltify webhook receiver
     donations/                  # Redirects to /${year}/donations/search
-      live/                     # Redirects to /${year}/donations/live
+      live/                     # Redirects to /${year}/donations/search
       search/                   # Redirects to /${year}/donations/search
       top/                      # Redirects to /${year}/donations/top
     en/                         # Redirects to /${year}/en
@@ -139,8 +137,6 @@ src/
     ja/                         # Redirects to /${year}/ja
     journey/                    # Redirects to /${year}/journey
       [day]/                    # Redirects to /${year}/journey/[day]
-    stats/
-      donation-war/             # Redirects to /${year}/stats/donation-war (query preserved)
     globals.css
     layout.tsx                  # Root layout: fonts, metadata, providers (no Header/Footer: each year's layout and the (site) layout supply those)
   components/

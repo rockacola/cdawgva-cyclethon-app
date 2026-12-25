@@ -7,7 +7,7 @@ const BASE_URL = 'http://localhost:3000';
 
 const ROUTES = [
   { name: 'landing', path: '/' },
-  { name: 'about', path: '/about' },
+  { name: 'about-site', path: '/about-site' },
   { name: 'about-cyclethon', path: '/about-cyclethon' },
   { name: '2022', path: '/2022' },
   { name: '2023', path: '/2023' },
@@ -15,7 +15,6 @@ const ROUTES = [
   { name: '2025', path: '/2025' },
   { name: '2026-home', path: '/2026' },
   { name: '2026-donations', path: '/2026/donations' },
-  { name: '2026-donations-live', path: '/2026/donations/live' },
   { name: '2026-donations-search', path: '/2026/donations/search' },
   { name: '2026-donations-top', path: '/2026/donations/top' },
   { name: '2026-finish-line', path: '/2026/finish-line' },
