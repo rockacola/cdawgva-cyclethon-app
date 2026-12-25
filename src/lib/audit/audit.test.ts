@@ -225,3 +225,33 @@ test('auditJourney flags a km/h value stored as m/s and a day copied from the on
   assert.equal(messages.filter((m) => m.startsWith('day-5:') && m.includes('identical')).length, 0);
   assert.equal(messages.filter((m) => m.includes('likely copied')).length, 1);
 });
+
+test('auditJourney flags a link pasted into the wrong platform field', () => {
+  const base = { destination: 'A', mapEmbedUrl: 'https://example.com/map' };
+  const findings = auditJourney([
+    {
+      ...base,
+      dayKey: 'day-1',
+      redditUrl: 'https://old.reddit.com/r/CDawgVA/comments/abc/x/',
+      twitchUrl: 'https://www.twitch.tv/videos/2740154602',
+      youtubeUrl: 'https://youtu.be/wo9rOMyJ0fM?si=x',
+    },
+    {
+      ...base,
+      dayKey: 'day-2',
+      redditUrl: 'https://example.com/post',
+      twitchUrl: 'https://bingobaker.com/#abc',
+      youtubeUrl: 'https://vimeo.com/1',
+    },
+    { ...base, dayKey: 'day-3', twitchUrl: 'https://www.twitch.tv/cdawg' },
+  ]);
+  const messages = findings.map((f) => `${f.where}: ${f.message}`);
+  assert.equal(
+    messages.filter((m) => m.startsWith('day-1:') && m.includes(' is not a ')).length,
+    0
+  );
+  assert.ok(messages.some((m) => m.startsWith('day-2: twitchUrl is not a Twitch VOD link')));
+  assert.ok(messages.some((m) => m.startsWith('day-2: youtubeUrl is not a YouTube link')));
+  assert.ok(messages.some((m) => m.startsWith('day-2: redditUrl is not a Reddit link')));
+  assert.ok(messages.some((m) => m.startsWith('day-3: twitchUrl is not a Twitch VOD link')));
+});

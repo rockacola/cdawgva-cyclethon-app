@@ -16,11 +16,23 @@ const KNOWN_OPEN = new Set<string>([
   'day-11: copied stats',
 ]);
 
-test('the real journey data has no new unit or copy mistakes', () => {
+test('the real journey data has no new unit, copy or wrong-link mistakes', () => {
   const found = new Set(
     auditJourney(journeyData)
-      .filter((f) => f.message.includes('likely a km/h') || f.message.includes('likely copied'))
-      .map((f) => `${f.where}: ${f.message.includes('km/h') ? 'wind unit' : 'copied stats'}`)
+      .filter(
+        (f) =>
+          f.message.includes('likely a km/h') ||
+          f.message.includes('likely copied') ||
+          f.message.includes(' is not a ')
+      )
+      .map((f) => {
+        const kind = f.message.includes('km/h')
+          ? 'wind unit'
+          : f.message.includes('likely copied')
+            ? 'copied stats'
+            : 'link on the wrong platform';
+        return `${f.where}: ${kind}`;
+      })
   );
   const unexpected = [...found].filter((k) => !KNOWN_OPEN.has(k));
   const stale = [...KNOWN_OPEN].filter((k) => !found.has(k));

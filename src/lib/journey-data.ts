@@ -280,7 +280,7 @@ export const journeyData: DayEntry[] = [
     startPoint: 'Aomori Station',
     startPointJa: '青森駅',
     timeCycling: 391,
-    twitchUrl: 'https://bingobaker.com/#67fad5a4f7be3f0b',
+    twitchUrl: 'https://www.twitch.tv/videos/2741782273',
     windSpeedMs: 26.91,
     youtubeUrl: 'https://youtu.be/wo9rOMyJ0fM?si=7B4fSmk5d0ZVHz8Y',
   },

@@ -15,10 +15,13 @@ export interface AuditDay {
   guests?: { name: string; nameJa?: string }[];
   mapEmbedUrl?: string;
   mapLocations?: { id: string; title: string; titleJa?: string }[];
+  redditUrl?: string;
   startPoint?: string;
   startPointJa?: string;
   timeCycling?: number;
+  twitchUrl?: string;
   windSpeedMs?: number;
+  youtubeUrl?: string;
   donationWars?: { title: string; titleJa?: string }[];
 }
 
@@ -38,6 +41,48 @@ const STAT_FIELDS = [
   'windSpeedMs',
 ] as const;
 export const MIN_IDENTICAL_STAT_FIELDS = 3;
+
+// A link field must point at the platform its name says. Catches a link pasted
+// into the wrong column (for example a bingo card link in the Twitch field).
+function hostOf(url: string): string | null {
+  try {
+    return new URL(url).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function checkPlatformLinks(findings: Finding[], day: AuditDay): void {
+  const twitch = day.twitchUrl;
+  if (twitch !== undefined) {
+    const host = hostOf(twitch);
+    const isVod =
+      (host === 'twitch.tv' || host === 'www.twitch.tv') && /\/videos\/\d+/.test(twitch);
+    if (!isVod) {
+      findings.push(
+        finding('journey', 'error', day.dayKey, `twitchUrl is not a Twitch VOD link (${twitch})`)
+      );
+    }
+  }
+  const youtube = day.youtubeUrl;
+  if (youtube !== undefined) {
+    const host = hostOf(youtube) ?? '';
+    if (!(host === 'youtu.be' || host === 'youtube.com' || host.endsWith('.youtube.com'))) {
+      findings.push(
+        finding('journey', 'error', day.dayKey, `youtubeUrl is not a YouTube link (${youtube})`)
+      );
+    }
+  }
+  const reddit = day.redditUrl;
+  if (reddit !== undefined) {
+    const host = hostOf(reddit) ?? '';
+    if (!(host === 'reddit.com' || host.endsWith('.reddit.com'))) {
+      findings.push(
+        finding('journey', 'error', day.dayKey, `redditUrl is not a Reddit link (${reddit})`)
+      );
+    }
+  }
+}
 
 function checkJa(
   findings: Finding[],
@@ -100,6 +145,8 @@ export function auditJourney(days: AuditDay[]): Finding[] {
     for (const war of day.donationWars ?? []) {
       checkJa(findings, `${where} / donation war`, `war "${war.title}"`, war.title, war.titleJa);
     }
+
+    checkPlatformLinks(findings, day);
 
     if (day.windSpeedMs !== undefined && day.windSpeedMs > MAX_PLAUSIBLE_WIND_MS) {
       findings.push(
