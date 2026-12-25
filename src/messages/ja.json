@@ -100,7 +100,6 @@
     "categoryRestStop": "休憩",
     "categoryTerminal": "発着点",
     "categoryTour": "観光",
-    "clipComingSoon": "クリップ準備中",
     "console": "ゲーム機",
     "count": "件数",
     "country": "国",
@@ -174,9 +173,6 @@
   "home": {
     "eventDates": "2026年4月5日〜4月19日",
     "eventRoute": "青森県・大間 → 大阪",
-    "headlineLine1": "CDawgVAが日本を",
-    "headlineLine2": "自転車で走った",
-    "headlineLine3": "チャリティライド。",
     "heroDescription": "ライダー、バンクルー、ゲストサイクリスト、サポートクルー、そしてその後ろには大きなコミュニティ。みんなが免疫不全財団のために集まり、走っています。年々、その輪は少しずつ大きくなっていく。そして私たちは、それを見守り続けています。",
     "journeyDescription": "ルートはすでに設計されている。あとは私たち次第だ。15日間で走る距離、達成すべきマイルストーン、そして打ち破るべき目標。一日ずつ進んでいく。",
     "journeySectionLabel": "ジャーニー",
@@ -193,7 +189,8 @@
     "statsDonations": "寄付額",
     "statsDonors": "ドナー",
     "statsDistance": "距離",
-    "whoComingLabel": "参加メンバー"
+    "whoComingLabel": "参加メンバー",
+    "sectionVideosIndex": "動画"
   },
   "homeCause": {
     "body1": "450種類以上の希少な慢性疾患が、推定50万人のアメリカ人に影響を与えています。診断が下りるまでに平均9〜15年かかります。原発性免疫不全症を持つ人の70〜90%が、自分が患っていることを知りません。",
@@ -387,19 +384,13 @@
   },
   "legacyEdition": {
     "abroadInJapanVideoLink": "Abroad in Japanによる総集編動画",
-    "chartHeading": "日ごとの累計",
-    "datesPlaceholder": "開催日は確認中です",
-    "goalHeading": "目標",
     "highlightsHeading": "ハイライト",
-    "metaDays": "{dayCount}日間",
     "newsHeading": "ニュース報道",
     "photosHeading": "写真",
-    "placeholderText": "準備中です。",
-    "raisedHeading": "寄付額",
-    "recapVideoHeading": "総集編動画",
     "recapVideoLink": "ConnorDawgによる総集編動画",
     "routeMapHeading": "ルート",
-    "title": "Cyclethon {editionNumber}（{year}年）",
-    "vodPlaylistLink": "配信アーカイブ（YouTubeプレイリスト）"
+    "bonusLabel": "おまけ",
+    "recapsHeading": "総集編動画",
+    "vodsHeading": "配信アーカイブ"
   }
 }

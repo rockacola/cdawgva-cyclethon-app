@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { DonationFeed } from '@/components/DonationFeed';
 import { useTranslations } from '@/hooks/useTranslations';
+import { getEdition } from '@/lib/editions';
 import type { Donation } from '@/lib/types';
 import { useEditionContext } from '@/providers/EditionProvider';
 
@@ -31,6 +32,8 @@ interface Props {
 export function LatestDonations({ donations }: Props) {
   const year = useEditionContext();
   const t = useTranslations('donationFeed');
+  // Only editions with the full page tree have a donation search page.
+  const hasSearchPage = getEdition(year)?.structure === 'full-2026';
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
 
   const filters: { key: FilterKey; label: string }[] = [
@@ -76,20 +79,22 @@ export function LatestDonations({ donations }: Props) {
 
       <DonationFeed donations={filtered.slice(0, 20)} />
 
-      <HStack justify="flex-end" mt={4}>
-        <Link
-          asChild
-          borderBottomColor="accent"
-          borderBottomWidth="1px"
-          color="fg"
-          fontFamily="mono"
-          fontSize="xs"
-          pb={0.5}
-          textDecoration="none"
-        >
-          <NextLink href={`/${year}/donations/search`}>{t('viewAll')} →</NextLink>
-        </Link>
-      </HStack>
+      {hasSearchPage ? (
+        <HStack justify="flex-end" mt={4}>
+          <Link
+            asChild
+            borderBottomColor="accent"
+            borderBottomWidth="1px"
+            color="fg"
+            fontFamily="mono"
+            fontSize="xs"
+            pb={0.5}
+            textDecoration="none"
+          >
+            <NextLink href={`/${year}/donations/search`}>{t('viewAll')} →</NextLink>
+          </Link>
+        </HStack>
+      ) : null}
     </Box>
   );
 }

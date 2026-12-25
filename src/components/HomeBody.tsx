@@ -1,11 +1,13 @@
 'use client';
 
 import { DailyDonationsChart } from '@/components/DailyDonationsChart';
+import { EditionVideos } from '@/components/EditionVideos';
 import { HomeCause } from '@/components/HomeCause';
 import { LatestDonations } from '@/components/LatestDonations';
 import { LedgerSection } from '@/components/LedgerSection';
 import { WhoComing } from '@/components/WhoComing';
 import { useTranslations } from '@/hooks/useTranslations';
+import { EDITION_CONTENT } from '@/lib/editionContent';
 import type { Donation } from '@/lib/types';
 
 interface HomeBodyProps {
@@ -17,6 +19,10 @@ export function HomeBody({ donations }: HomeBodyProps) {
 
   return (
     <>
+      <LedgerSection index={t('sectionVideosIndex')}>
+        <EditionVideos content={EDITION_CONTENT[2026]} vods={[]} />
+      </LedgerSection>
+
       <LedgerSection index={t('sectionJourneyIndex')}>
         <DailyDonationsChart />
       </LedgerSection>

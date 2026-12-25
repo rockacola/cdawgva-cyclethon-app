@@ -151,8 +151,10 @@ src/
     types.ts
     constants.ts
     editions.ts                 # Registry of Cyclethon years, live flag, structure/theme axes
-    editionContent.ts           # Optional dates, videos, route map, news, highlights and photos per legacy year, plus the SHOW_PLACEHOLDERS switch
-    editionDates.ts             # Formats an edition's event dates (tested)
+    editionContent.ts           # Optional dates, videos, route map, news, highlights and photos per legacy year
+    editionDates.ts             # Formats an edition's event dates like the 2026 masthead (tested)
+    urlHygiene.ts               # Rules for how URLs in the source must look (tested over all source)
+    editionVods.ts              # Connor's full stream VODs per finished edition, a YouTube playlist snapshot (tested)
     dailyDonationsChartData.ts  # Builds the pre-event, per-day and post-event bars for the donations chart (tested)
     audit/                      # Pure data audit checks and coverage matrix, with node:test tests (ADR 0002)
     theme.ts
@@ -188,5 +190,7 @@ Three tools enforce consistent code style:
 - **TypeScript** — type checking. Config in `tsconfig.json`.
 
 **External links** (anything that leaves the site) use the `ExternalLink` component (`src/components/ExternalLink.tsx`), never a hand-written `target="_blank"`. It opens a new tab with `rel="noopener noreferrer"` and adds a small external-site icon after the text; pass `showIcon={false}` for a link that is only a brand icon. ESLint rejects `target="_blank"` anywhere else.
+
+**URL format** is checked by `src/lib/urlHygiene.test.ts`, which reads every URL written into the source: https only, no tracking parameters (`si`, `pp`, `utm_*`, `hl` and similar), YouTube as `https://www.youtube.com/watch?v=ID`, Twitch VODs as `https://www.twitch.tv/videos/ID`, Reddit on `old.reddit.com`, Instagram profiles as `https://www.instagram.com/name/`, and Google My Maps as `/maps/d/viewer` or `/embed` with `?mid=ID` (optionally `&ll=...&z=...`), never an edit link. A handful of sites that could not be confirmed to serve https are listed in `HTTP_ALLOWED_HOSTS` in `src/lib/urlHygiene.ts`.
 
 `npm run check` runs all three (plus Cypress typecheck and the unit tests). A clean `check` is the bar to clear before committing.

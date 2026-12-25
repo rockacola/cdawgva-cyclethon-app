@@ -1,8 +1,9 @@
 'use client';
 
-import { Box, Grid, HStack, Heading, Stack, Text } from '@chakra-ui/react';
+import { Box, HStack, Stack, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 
+import { StatsStrip } from '@/components/StatsStrip';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
 import { getTotalDonorCount, getTotalRaisedUSD } from '@/lib/donationUtils';
@@ -26,17 +27,15 @@ export function HomeHero({ stats }: HomeHeroProps) {
     <Box borderBottomWidth="1px" py={{ base: 10, md: 16 }}>
       {/* Masthead metadata row */}
       <HStack
-        borderBottomWidth="1px"
         color="fg.subtle"
         fontFamily="mono"
         fontSize="sm"
         justify="space-between"
         letterSpacing="widest"
         mb={{ base: 6, md: 8 }}
-        pb={3}
         textTransform="uppercase"
       >
-        <Text>CDawgVA Cyclethon 5</Text>
+        <Text as="h1">CDawgVA Cyclethon 5</Text>
         <Text display={{ base: 'none', sm: 'block' }}>{t('eventDates')}</Text>
         <Text display={{ base: 'none', md: 'block' }}>{t('eventRoute')}</Text>
       </HStack>
@@ -67,73 +66,23 @@ export function HomeHero({ stats }: HomeHeroProps) {
       </Box>
 
       <Stack gap={{ base: 5, md: 6 }} maxW="3xl">
-        {/* Editorial headline */}
-        <Heading
-          as="h1"
-          fontFamily="heading"
-          fontSize={{ base: '5xl', md: '6xl', lg: '7xl' }}
-          fontWeight={400}
-          letterSpacing="-0.03em"
-          lineHeight={0.95}
-        >
-          {t('headlineLine1')}
-          <br />
-          {t('headlineLine2')}
-          <br />
-          <Box as="em" color="accent" fontStyle="italic">
-            {t('headlineLine3')}
-          </Box>
-        </Heading>
-
         {/* Description */}
         <Text color="fg.muted" fontSize={{ base: 'md', md: 'lg' }} lineHeight={1.6} maxW="xl">
           {t('heroDescription')}
         </Text>
       </Stack>
 
-      {/* Stats strip */}
-      <Grid
-        borderTopWidth="1px"
-        gridTemplateColumns={{ base: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }}
-        mt={{ base: 8, md: 10 }}
-        pt={{ base: 4, md: 6 }}
-      >
-        {[
-          [dayCount.toLocaleString(), t('statsDays')],
-          [`${totalDistanceKm.toLocaleString()} km`, t('statsDistance')],
-          [totalDonors.toLocaleString(), t('statsDonors')],
-          [`${currencyPrefix}${totalDonations.toLocaleString()}`, t('statsDonations')],
-        ].map(([value, label], i) => (
-          <Box
-            borderLeftWidth={{ base: i % 2 !== 0 ? '1px' : 0, sm: i > 0 ? '1px' : 0 }}
-            borderTopWidth={{ base: i >= 2 ? '1px' : 0, sm: 0 }}
-            key={label}
-            pl={{ base: i % 2 !== 0 ? 3 : 0, sm: i > 0 ? 6 : 0 }}
-            pr={{ base: i % 2 === 0 ? 3 : 0, sm: 0 }}
-            py={{ base: 3, sm: 1 }}
-          >
-            <Text
-              fontFamily="heading"
-              fontSize={{ base: 'xl', md: '2xl' }}
-              fontWeight={400}
-              letterSpacing="-0.02em"
-              lineHeight={1}
-            >
-              {value}
-            </Text>
-            <Text
-              color="fg.subtle"
-              fontFamily="mono"
-              fontSize="sm"
-              letterSpacing="widest"
-              mt={0.5}
-              textTransform="uppercase"
-            >
-              {label}
-            </Text>
-          </Box>
-        ))}
-      </Grid>
+      <StatsStrip
+        items={[
+          { label: t('statsDays'), value: dayCount.toLocaleString() },
+          { label: t('statsDistance'), value: `${totalDistanceKm.toLocaleString()} km` },
+          { label: t('statsDonors'), value: totalDonors.toLocaleString() },
+          {
+            label: t('statsDonations'),
+            value: `${currencyPrefix}${totalDonations.toLocaleString()}`,
+          },
+        ]}
+      />
     </Box>
   );
 }

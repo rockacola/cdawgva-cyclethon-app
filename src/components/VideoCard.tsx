@@ -1,0 +1,89 @@
+'use client';
+
+import { Box, Text } from '@chakra-ui/react';
+import { Play } from 'lucide-react';
+
+import { ExternalLink } from '@/components/ExternalLink';
+import { YouTubeThumbnail } from '@/components/YouTubeThumbnail';
+
+interface Props {
+  // Shown on the thumbnail's corner, for example a video length.
+  badge?: string;
+  // A short line above the title, for example "Day 3" or "Recap by ConnorDawg".
+  caption: string;
+  size?: 'large' | 'small';
+  title?: string;
+  videoId: string;
+}
+
+// A YouTube thumbnail that opens the video on YouTube in a new tab. The whole
+// card is the link, so it has a play badge in place of the external-link icon.
+export function VideoCard({ badge, caption, size = 'large', title, videoId }: Props) {
+  const large = size === 'large';
+  return (
+    <ExternalLink
+      _hover={{ textDecoration: 'none', '& .thumb': { filter: 'brightness(1.08)' } }}
+      color="fg"
+      display="block"
+      href={`https://www.youtube.com/watch?v=${videoId}`}
+      showIcon={false}
+    >
+      <Box className="thumb" position="relative" transition="filter 0.15s">
+        <YouTubeThumbnail
+          alt=""
+          quality={large ? 'high' : 'standard'}
+          sizes={large ? '(max-width: 640px) 100vw, 480px' : '(max-width: 640px) 50vw, 240px'}
+          videoId={videoId}
+        />
+        <Box
+          alignItems="center"
+          bg="blackAlpha.700"
+          borderRadius="full"
+          color="white"
+          display="flex"
+          h={large ? 12 : 8}
+          justifyContent="center"
+          left="50%"
+          position="absolute"
+          top="50%"
+          transform="translate(-50%, -50%)"
+          w={large ? 12 : 8}
+        >
+          <Play fill="currentColor" size={large ? 20 : 14} />
+        </Box>
+        {badge ? (
+          <Text
+            bg="blackAlpha.800"
+            borderRadius="2px"
+            bottom={1.5}
+            color="white"
+            fontFamily="mono"
+            fontSize="xs"
+            lineHeight={1}
+            position="absolute"
+            px={1.5}
+            py={1}
+            right={1.5}
+          >
+            {badge}
+          </Text>
+        ) : null}
+      </Box>
+      <Text
+        color="fg.subtle"
+        fontFamily="mono"
+        fontSize="xs"
+        letterSpacing="widest"
+        mt={2}
+        textTransform="uppercase"
+      >
+        {caption}
+      </Text>
+      {title ? (
+        <Text fontSize="sm" lineClamp={2} lineHeight={1.35} mt={0.5}>
+          {title}
+        </Text>
+      ) : null}
+    </ExternalLink>
+  );
+}

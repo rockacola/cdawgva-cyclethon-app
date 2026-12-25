@@ -16,6 +16,7 @@ export function DayMapEmbed({ embedUrl, title = 'Route Map' }: Props) {
       <iframe
         allowFullScreen
         height="100%"
+        loading="lazy"
         src={embedUrl}
         style={{ border: 0, display: 'block' }}
         title={title}

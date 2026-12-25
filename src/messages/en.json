@@ -100,7 +100,6 @@
     "categoryRestStop": "Rest Stop",
     "categoryTerminal": "Terminal",
     "categoryTour": "Tour",
-    "clipComingSoon": "Clip coming soon",
     "console": "Game Console",
     "count": "Count",
     "country": "Country",
@@ -174,9 +173,6 @@
   "home": {
     "eventDates": "Apr 5 – Apr 19, 2026",
     "eventRoute": "Cape Oma → Osaka",
-    "headlineLine1": "CDawgVA cycled",
-    "headlineLine2": "across Japan",
-    "headlineLine3": "for charity.",
     "heroDescription": "Riders, van gang, guest cyclists, support crew, and a whole community behind them. Everyone's here to raise money for the Immune Deficiency Foundation. Every year it gets a little bigger. And we keep watching.",
     "journeyDescription": "The route is mapped. The rest is up to all of us. 15 days of ground to cover, milestones to hit, and targets to reach. One day at a time.",
     "journeySectionLabel": "The Journey",
@@ -193,7 +189,8 @@
     "statsDonations": "Donations",
     "statsDonors": "Donors",
     "statsDistance": "Distance",
-    "whoComingLabel": "Who's Coming"
+    "whoComingLabel": "Who's Coming",
+    "sectionVideosIndex": "Videos"
   },
   "homeCause": {
     "body1": "Over 450 types of rare, chronic conditions affect an estimated 500,000 Americans. On average, it takes 9 to 15 years to get a diagnosis. 70 to 90% of people with primary immunodeficiency don't know they have one.",
@@ -378,20 +375,14 @@
   },
   "legacyEdition": {
     "abroadInJapanVideoLink": "Recap video by Abroad in Japan",
-    "chartHeading": "Daily total",
-    "datesPlaceholder": "event dates to be confirmed",
-    "goalHeading": "Goal",
     "highlightsHeading": "Highlights",
-    "metaDays": "{dayCount} days",
     "newsHeading": "News coverage",
     "photosHeading": "Photos",
-    "placeholderText": "Coming soon.",
-    "raisedHeading": "Raised",
-    "recapVideoHeading": "Recap video",
     "recapVideoLink": "Recap video by ConnorDawg",
     "routeMapHeading": "Route",
-    "title": "Cyclethon {editionNumber}, {year}",
-    "vodPlaylistLink": "Full stream VODs (YouTube playlist)"
+    "bonusLabel": "Bonus",
+    "recapsHeading": "Recap videos",
+    "vodsHeading": "Full stream VODs"
   },
   "landing": {
     "editionMeta": "{year}, {dayCount} days",
