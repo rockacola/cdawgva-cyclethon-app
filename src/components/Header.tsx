@@ -21,7 +21,7 @@ import { EditionsMenu } from '@/components/EditionsMenu';
 import { HeaderControls } from '@/components/HeaderControls';
 import { HeaderNavLink as NavLink } from '@/components/HeaderNavLink';
 import { useTranslations } from '@/hooks/useTranslations';
-import { EDITIONS } from '@/lib/editions';
+import { CURRENT_EDITION, EDITIONS } from '@/lib/editions';
 
 // The one header, on every page: Home, About Cyclethon, About Site, and an
 // Editions menu. It knows nothing about a particular year. An edition that has
@@ -30,7 +30,7 @@ import { EDITIONS } from '@/lib/editions';
 export function Header() {
   const pathname = usePathname();
   const t = useTranslations('header');
-  const tl = useTranslations('landing');
+  const tl = useTranslations('editions');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [prevPathname, setPrevPathname] = useState(pathname);
 
@@ -39,13 +39,16 @@ export function Header() {
     setDrawerOpen(false);
   }
 
+  // Home is the current edition's page. There is no separate landing page.
+  const homeHref = `/${CURRENT_EDITION.year}`;
   const pageLinks = [
-    { href: '/', labelKey: 'home' },
+    { href: homeHref, labelKey: 'home' },
     { href: '/about-cyclethon', labelKey: 'aboutCyclethon' },
     { href: '/about-site', labelKey: 'aboutSite' },
   ];
+  // Home only matches its own page, not the edition's sub-pages.
   const isActive = (href: string): boolean =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href);
+    href === homeHref ? pathname === href : pathname.startsWith(href);
   // The donate button only makes sense while a campaign is running.
   const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
@@ -65,7 +68,7 @@ export function Header() {
 
         {/* Wordmark */}
         <HStack asChild gap={2.5} textDecoration="none">
-          <NextLink href="/">
+          <NextLink href={homeHref}>
             <Box display={{ base: 'none', sm: 'block' }}>
               <Span
                 color="fg"
@@ -156,7 +159,7 @@ export function Header() {
                         <DrawerLink active={isActive(href)} href={href} key={href}>
                           {edition.year}
                           <Span color="fg.subtle" fontSize="xs" ml={2}>
-                            {tl('editionTitle', { editionNumber: edition.editionNumber })}
+                            {tl('title', { editionNumber: edition.editionNumber })}
                           </Span>
                         </DrawerLink>
                       );

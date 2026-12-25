@@ -12,7 +12,7 @@ Every route's real implementation lives under `/${year}/...`. The unprefixed pat
 
 | Route                    | Component                                 | Notes                                                                                                                                 |
 | ------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                      | `src/app/(site)/page.tsx`                 | Landing page (placeholder), lists every edition                                                                                       |
+| `/`                      | `src/app/page.tsx`                        | Redirects to `/${year}` (the current edition)                                                                                         |
 | `/en`                    | `src/app/en/page.tsx`                     | Redirects to `/${year}/en`                                                                                                            |
 | `/ja`                    | `src/app/ja/page.tsx`                     | Redirects to `/${year}/ja`                                                                                                            |
 | `/about`                 | `src/app/about/page.tsx`                  | Redirects to `/about-site`                                                                                                            |

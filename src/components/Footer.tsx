@@ -12,7 +12,7 @@ import { PageContainer } from './PageContainer';
 
 export function Footer() {
   const t = useTranslations('footer');
-  const tl = useTranslations('landing');
+  const tl = useTranslations('editions');
   // The donate link only makes sense while a campaign is running.
   const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
@@ -29,7 +29,7 @@ export function Footer() {
   const siteLinks = [
     {
       href: `/${CURRENT_EDITION.year}`,
-      label: `${CURRENT_EDITION.year} ${tl('editionTitle', { editionNumber: CURRENT_EDITION.editionNumber })}`,
+      label: `${CURRENT_EDITION.year} ${tl('title', { editionNumber: CURRENT_EDITION.editionNumber })}`,
     },
     { href: '/about-cyclethon', label: t('siteLinkAboutCyclethon') },
     { href: '/about-site', label: t('siteLinkAbout') },

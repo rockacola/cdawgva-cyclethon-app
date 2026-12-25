@@ -18,7 +18,7 @@ const CLOSE_DELAY_MS = 150;
 // the drawer in Header instead, which lists the years without a dropdown.
 export function EditionsMenu() {
   const t = useTranslations('header');
-  const tl = useTranslations('landing');
+  const tl = useTranslations('editions');
   const pathname = usePathname();
   const wrapperRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -154,7 +154,7 @@ export function EditionsMenu() {
                   <HStack justify="space-between">
                     <Span>{edition.year}</Span>
                     <Text color="fg.subtle" fontSize="xs">
-                      {tl('editionTitle', { editionNumber: edition.editionNumber })}
+                      {tl('title', { editionNumber: edition.editionNumber })}
                     </Text>
                   </HStack>
                 </NextLink>

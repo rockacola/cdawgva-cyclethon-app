@@ -384,13 +384,7 @@
     "recapsHeading": "Recap videos",
     "vodsHeading": "Full stream VODs"
   },
-  "landing": {
-    "editionMeta": "{year}, {dayCount} days",
-    "editionsHeading": "Editions",
-    "editionTitle": "Cyclethon {editionNumber}",
-    "latestBadge": "Latest",
-    "lead": "A fan-made tracker for the CDawgVA Cyclethon, the charity rides raising money for the Immune Deficiency Foundation.",
-    "placeholderNote": "This landing page is a placeholder. Pick an edition below.",
-    "title": "CDawgVA Cyclethon"
+  "editions": {
+    "title": "Cyclethon {editionNumber}"
   }
 }

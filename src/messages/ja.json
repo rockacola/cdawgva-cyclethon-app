@@ -373,14 +373,8 @@
     "bannerTitle": "アーカイブ：Cyclethon {editionNumber}",
     "bannerViewCurrent": "現在のキャンペーンを見る"
   },
-  "landing": {
-    "editionMeta": "{year}年、{dayCount}日間",
-    "editionsHeading": "開催回",
-    "editionTitle": "Cyclethon {editionNumber}",
-    "latestBadge": "最新",
-    "lead": "CDawgVAのCyclethon（免疫不全財団のためのチャリティライド）を追跡するファン制作のトラッカーです。",
-    "placeholderNote": "このトップページは仮のものです。下から開催回をお選びください。",
-    "title": "CDawgVA Cyclethon"
+  "editions": {
+    "title": "Cyclethon {editionNumber}"
   },
   "legacyEdition": {
     "abroadInJapanVideoLink": "Abroad in Japanによる総集編動画",

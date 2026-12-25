@@ -99,9 +99,8 @@ Used only for `npm run snapshot`. Not wired into the test suite — just a Node 
 ```
 src/
   app/                          # Next.js App Router
-    (site)/                     # Route group (adds nothing to the URL): pages that belong to no edition
+    (site)/                     # Route group (adds nothing to the URL): the two about pages, which belong to no edition
       layout.tsx                # Header + Footer
-      page.tsx                  # Landing page (placeholder), lists every edition
       about-site/               # About this site
       about-cyclethon/          # About the Cyclethon series
     2022/                       # Cyclethon 1 legacy-stats 1-pager (shares LegacyEditionOverview)
@@ -125,6 +124,7 @@ src/
         [day]/
       page.tsx                  # Homepage
     about/                      # Redirects to /about-site
+    page.tsx                    # Redirects to /${year}
     api/
       donations/stream/         # SSE route for live donations
       webhooks/tiltify/         # Tiltify webhook receiver
