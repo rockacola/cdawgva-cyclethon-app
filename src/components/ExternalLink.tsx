@@ -21,6 +21,7 @@ type Props = Omit<LinkProps, 'href' | 'rel' | 'target'> & {
 export function ExternalLink({ children, href, iconSize = 10, showIcon = true, ...props }: Props) {
   return (
     <Link
+      color="accent.fg"
       data-testid="ExternalLink"
       href={href}
       rel="noopener noreferrer"

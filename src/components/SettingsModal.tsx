@@ -37,30 +37,27 @@ function SettingRow({ label, last, options }: SettingRowProps) {
       align="center"
       borderBottomWidth={last ? '0' : '1px'}
       borderColor="border"
+      flexWrap="wrap"
+      gap={3}
       justify="space-between"
       py={4}
     >
       <Text color="fg.subtle" textStyle="labelPlain">
         {label}
       </Text>
-      <HStack color="fg.muted" gap={1.5} textStyle="caption">
-        {options.map((opt, i) => (
-          <HStack gap={1.5} key={opt.label}>
-            {i > 0 && (
-              <Text color="border" userSelect="none">
-                |
-              </Text>
-            )}
-            {opt.active ? (
-              <Text color="accent.fg" fontWeight="medium">
-                {opt.label}
-              </Text>
-            ) : (
-              <Text _hover={{ color: 'fg' }} cursor="pointer" onClick={opt.onSelect}>
-                {opt.label}
-              </Text>
-            )}
-          </HStack>
+      <HStack gap={2}>
+        {options.map((opt) => (
+          <Box
+            _hover={opt.active ? undefined : { bg: 'border', color: 'fg' }}
+            as="button"
+            cursor={opt.active ? 'default' : 'pointer'}
+            key={opt.label}
+            layerStyle={opt.active ? 'chipActive' : 'chip'}
+            onClick={opt.onSelect}
+            textStyle="ui"
+          >
+            {opt.label}
+          </Box>
         ))}
       </HStack>
     </Flex>
@@ -82,14 +79,14 @@ export function SettingsModal({ onClose, open }: Props) {
       <Portal>
         <Dialog.Backdrop />
         <Dialog.Positioner>
-          <Dialog.Content data-testid="SettingsModal">
-            <Dialog.Header borderBottomWidth="1px" borderColor="border">
-              <Flex align="center" gap={3}>
-                <Box bg="accent" flexShrink={0} h="1px" w={4} />
-                <Dialog.Title fontWeight="normal" textStyle="label">
-                  {t('title')}
-                </Dialog.Title>
-              </Flex>
+          <Dialog.Content
+            bg="bg.panel"
+            borderRadius="card"
+            boxShadow="floating"
+            data-testid="SettingsModal"
+          >
+            <Dialog.Header>
+              <Dialog.Title textStyle="heading">{t('title')}</Dialog.Title>
               <Dialog.CloseTrigger asChild>
                 <IconButton aria-label="Close settings" size="sm" variant="ghost">
                   <X size={16} />

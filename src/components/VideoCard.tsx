@@ -55,12 +55,12 @@ export function VideoCard({ badge, caption, size = 'large', title, videoId }: Pr
         {badge ? (
           <Text
             bg="blackAlpha.800"
-            borderRadius="badge"
+            borderRadius="pill"
             bottom={1.5}
             color="white"
             lineHeight={1}
             position="absolute"
-            px={1.5}
+            px={2}
             py={1}
             right={1.5}
             textStyle="caption"

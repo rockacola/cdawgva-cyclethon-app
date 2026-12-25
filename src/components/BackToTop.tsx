@@ -27,7 +27,7 @@ export function BackToTop() {
       _hover={{ opacity: 1 }}
       aria-label="Back to top"
       bottom={6}
-      boxShadow="md"
+      boxShadow="floating"
       data-testid="BackToTop"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       opacity={0.3}
@@ -35,7 +35,7 @@ export function BackToTop() {
       right={{ base: 4, md: 8 }}
       size="md"
       transition="opacity 0.2s"
-      variant="solid"
+      variant="subtle"
       zIndex="overlay"
     >
       <ArrowUp size={18} />
