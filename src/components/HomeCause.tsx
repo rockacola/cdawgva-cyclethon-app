@@ -1,8 +1,9 @@
 'use client';
 
-import { Box, Grid, HStack, Link, Stack, Text } from '@chakra-ui/react';
+import { Box, Grid, HStack, Stack, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 
 export function HomeCause() {
@@ -34,28 +35,24 @@ export function HomeCause() {
           {t('body2')}
         </Text>
         <HStack gap={6} mt={1}>
-          <Link
+          <ExternalLink
             borderBottomWidth="1px"
             borderColor="accent"
             color="fg"
             fontSize="sm"
             href="https://primaryimmune.org/get-involved"
-            rel="noopener noreferrer"
-            target="_blank"
             textDecoration="none"
           >
             {t('learnMore')}
-          </Link>
-          <Link
+          </ExternalLink>
+          <ExternalLink
             color="fg.subtle"
             fontSize="sm"
             href="https://primaryimmune.org/get-involved/raise-awareness-and-funds-idf/diy-gaming"
-            rel="noopener noreferrer"
-            target="_blank"
             textDecoration="none"
           >
             {t('ironmouseStory')}
-          </Link>
+          </ExternalLink>
         </HStack>
       </Stack>
       <Box

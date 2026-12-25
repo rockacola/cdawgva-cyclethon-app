@@ -1,6 +1,7 @@
-import { Box, Flex, Link, Text } from '@chakra-ui/react';
-import { ExternalLink } from 'lucide-react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 import type { ReactNode } from 'react';
+
+import { ExternalLink } from '@/components/ExternalLink';
 
 export interface FlatCardProps {
   body: string;
@@ -23,22 +24,17 @@ export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
         {body}
       </Text>
       {href && label ? (
-        <Link
+        <ExternalLink
           _hover={{ color: 'fg' }}
-          alignItems="center"
           color="fg.subtle"
-          display="inline-flex"
           fontFamily="mono"
           fontSize="xs"
-          gap={1.5}
           href={href}
           letterSpacing="wide"
           mt={3}
-          rel="noopener noreferrer"
-          target="_blank"
         >
-          {label} <ExternalLink size={10} />
-        </Link>
+          {label}
+        </ExternalLink>
       ) : null}
     </Box>
   );

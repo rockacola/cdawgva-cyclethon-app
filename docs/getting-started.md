@@ -186,4 +186,6 @@ Three tools enforce consistent code style:
 - **ESLint** — bugs and style rules (import ordering, unused vars, type import style). Config in `eslint.config.mjs`.
 - **TypeScript** — type checking. Config in `tsconfig.json`.
 
-`npm run check` runs all three (plus Cypress typecheck). A clean `check` is the bar to clear before committing.
+**External links** (anything that leaves the site) use the `ExternalLink` component (`src/components/ExternalLink.tsx`), never a hand-written `target="_blank"`. It opens a new tab with `rel="noopener noreferrer"` and adds a small external-site icon after the text; pass `showIcon={false}` for a link that is only a brand icon. ESLint rejects `target="_blank"` anywhere else.
+
+`npm run check` runs all three (plus Cypress typecheck and the unit tests). A clean `check` is the bar to clear before committing.

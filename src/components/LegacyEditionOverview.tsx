@@ -1,10 +1,11 @@
 'use client';
 
-import { Box, Heading, Link, SimpleGrid, Stack, Text } from '@chakra-ui/react';
+import { Box, Heading, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { DonationProgressBar } from '@/components/DonationProgressBar';
+import { ExternalLink } from '@/components/ExternalLink';
 import { useColorModeValue } from '@/components/ui/color-mode';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
@@ -130,19 +131,15 @@ export function LegacyEditionOverview({ content, edition, stats }: Props) {
           <SectionHeading>{t('recapVideoHeading')}</SectionHeading>
           <Stack gap={1}>
             {content.recapVideoUrl ? (
-              <Link href={content.recapVideoUrl} rel="noopener noreferrer" target="_blank">
-                {t('recapVideoLink')}
-              </Link>
+              <ExternalLink href={content.recapVideoUrl}>{t('recapVideoLink')}</ExternalLink>
             ) : null}
             {content.abroadInJapanVideoUrl ? (
-              <Link href={content.abroadInJapanVideoUrl} rel="noopener noreferrer" target="_blank">
+              <ExternalLink href={content.abroadInJapanVideoUrl}>
                 {t('abroadInJapanVideoLink')}
-              </Link>
+              </ExternalLink>
             ) : null}
             {content.vodPlaylistUrl ? (
-              <Link href={content.vodPlaylistUrl} rel="noopener noreferrer" target="_blank">
-                {t('vodPlaylistLink')}
-              </Link>
+              <ExternalLink href={content.vodPlaylistUrl}>{t('vodPlaylistLink')}</ExternalLink>
             ) : null}
           </Stack>
         </Box>
@@ -177,9 +174,9 @@ export function LegacyEditionOverview({ content, edition, stats }: Props) {
           <SectionHeading>{t('newsHeading')}</SectionHeading>
           <Stack gap={1}>
             {content.newsLinks.map((link) => (
-              <Link href={link.url} key={link.url} rel="noopener noreferrer" target="_blank">
+              <ExternalLink href={link.url} key={link.url}>
                 {link.title}
-              </Link>
+              </ExternalLink>
             ))}
           </Stack>
         </Box>

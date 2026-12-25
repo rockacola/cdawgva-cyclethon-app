@@ -1,11 +1,12 @@
 'use client';
 
-import { Box, Grid, Link, Text } from '@chakra-ui/react';
+import { Box, Grid, Text } from '@chakra-ui/react';
 import { Globe } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { SiTwitch, SiYoutube } from 'react-icons/si';
 
 import { AvatarImage } from '@/components/AvatarImage';
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import { useLocaleContext } from '@/providers/LocaleProvider';
 
@@ -277,18 +278,17 @@ export function WhoComing() {
               {p.socials ? (
                 <Box display="flex" gap={2}>
                   {p.socials.map(({ icon, label, href, color }) => (
-                    <Link
+                    <ExternalLink
                       _hover={{ opacity: 1 }}
                       aria-label={label}
                       color={color}
                       href={href}
                       key={label}
                       opacity={0.55}
-                      rel="noopener noreferrer"
-                      target="_blank"
+                      showIcon={false}
                     >
                       {icon}
-                    </Link>
+                    </ExternalLink>
                   ))}
                 </Box>
               ) : null}

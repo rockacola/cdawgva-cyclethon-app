@@ -1,8 +1,8 @@
 'use client';
 
-import { Box, Flex, Grid, Link, Text } from '@chakra-ui/react';
-import { ExternalLink } from 'lucide-react';
+import { Box, Flex, Grid, Text } from '@chakra-ui/react';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import type { MapLocation, MapLocationCategory } from '@/lib/journey';
 import { useLocaleContext } from '@/providers/LocaleProvider';
@@ -66,53 +66,35 @@ export function DayMapLocations({ locations }: Props) {
               {loc.googleMapsUrl || loc.websiteUrl || loc.socials?.length ? (
                 <Flex flexWrap="wrap" gap={3} mt={1}>
                   {loc.googleMapsUrl ? (
-                    <Link
+                    <ExternalLink
                       color="fg.subtle"
                       fontFamily="mono"
                       fontSize="xs"
                       href={loc.googleMapsUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
                     >
-                      {t('googleMaps')}{' '}
-                      <ExternalLink
-                        size={9}
-                        style={{ display: 'inline', verticalAlign: 'middle' }}
-                      />
-                    </Link>
+                      {t('googleMaps')}
+                    </ExternalLink>
                   ) : null}
                   {loc.websiteUrl ? (
-                    <Link
+                    <ExternalLink
                       color="fg.subtle"
                       fontFamily="mono"
                       fontSize="xs"
                       href={loc.websiteUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
                     >
-                      {t('website')}{' '}
-                      <ExternalLink
-                        size={9}
-                        style={{ display: 'inline', verticalAlign: 'middle' }}
-                      />
-                    </Link>
+                      {t('website')}
+                    </ExternalLink>
                   ) : null}
                   {loc.socials?.map((social) => (
-                    <Link
+                    <ExternalLink
                       color="fg.subtle"
                       fontFamily="mono"
                       fontSize="xs"
                       href={social.url}
                       key={social.url}
-                      rel="noopener noreferrer"
-                      target="_blank"
                     >
-                      {social.platform}{' '}
-                      <ExternalLink
-                        size={9}
-                        style={{ display: 'inline', verticalAlign: 'middle' }}
-                      />
-                    </Link>
+                      {social.platform}
+                    </ExternalLink>
                   ))}
                 </Flex>
               ) : null}

@@ -1,7 +1,8 @@
-import { Box, HStack, Link, Stack, Text } from '@chakra-ui/react';
+import { Box, HStack, Stack, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 import { SiTwitch, SiYoutube } from 'react-icons/si';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import type { GuestCyclist } from '@/lib/journey';
 import { useLocaleContext } from '@/providers/LocaleProvider';
 
@@ -47,30 +48,28 @@ export function DayGuests({ guests }: Props) {
               </Text>
               <HStack gap={2} mt={1}>
                 {guest.youtubeUrl ? (
-                  <Link
+                  <ExternalLink
                     _hover={{ opacity: 1 }}
                     aria-label="YouTube"
                     color="#FF0000"
                     href={guest.youtubeUrl}
                     opacity={0.75}
-                    rel="noopener noreferrer"
-                    target="_blank"
+                    showIcon={false}
                   >
                     <SiYoutube size={ICON_SIZE} />
-                  </Link>
+                  </ExternalLink>
                 ) : null}
                 {guest.twitchUrl ? (
-                  <Link
+                  <ExternalLink
                     _hover={{ opacity: 1 }}
                     aria-label="Twitch"
                     color="#9146FF"
                     href={guest.twitchUrl}
                     opacity={0.75}
-                    rel="noopener noreferrer"
-                    target="_blank"
+                    showIcon={false}
                   >
                     <SiTwitch size={ICON_SIZE} />
-                  </Link>
+                  </ExternalLink>
                 ) : null}
               </HStack>
             </Stack>

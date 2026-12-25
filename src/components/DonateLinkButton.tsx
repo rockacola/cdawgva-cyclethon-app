@@ -1,8 +1,8 @@
 'use client';
 
 import type { LinkProps } from '@chakra-ui/react';
-import { Link } from '@chakra-ui/react';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import { MAIN_DONATION_URL } from '@/lib/constants';
 
@@ -14,7 +14,7 @@ export function DonateLinkButton({ href = MAIN_DONATION_URL, ...props }: DonateL
   const t = useTranslations('aboutCyclethon');
 
   return (
-    <Link
+    <ExternalLink
       _hover={{ opacity: 0.85, textDecoration: 'none' }}
       bg="accent"
       color="white"
@@ -25,11 +25,9 @@ export function DonateLinkButton({ href = MAIN_DONATION_URL, ...props }: DonateL
       href={href}
       px={5}
       py={3}
-      rel="noopener noreferrer"
-      target="_blank"
       {...props}
     >
       {t('charityDonateLink')}
-    </Link>
+    </ExternalLink>
   );
 }

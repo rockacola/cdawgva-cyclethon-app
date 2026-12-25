@@ -100,6 +100,21 @@ const eslintConfig = [
     },
   },
   {
+    // Links that leave the site go through ExternalLink, which sets the new tab,
+    // rel and the external-site icon in one place.
+    files: ['src/**/*.tsx'],
+    ignores: ['src/components/ExternalLink.tsx'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='target'][value.value='_blank']",
+          message: 'Use the ExternalLink component for links that open in a new tab.',
+        },
+      ],
+    },
+  },
+  {
     ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
   },
 ];

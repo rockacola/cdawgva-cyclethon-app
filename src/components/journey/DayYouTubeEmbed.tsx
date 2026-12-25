@@ -1,9 +1,10 @@
 'use client';
 
-import { Box, Button, Link, Stack } from '@chakra-ui/react';
+import { Box, Button, Stack } from '@chakra-ui/react';
 import Image from 'next/image';
 import { SiTwitch, SiYoutube } from 'react-icons/si';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import { getYouTubeVideoId } from '@/lib/youtube';
 
@@ -47,15 +48,10 @@ export function DayYouTubeEmbed({ twitchUrl, youtubeUrl }: Props) {
           variant="ghost"
           width="full"
         >
-          <Link
-            _hover={{ textDecoration: 'none' }}
-            href={youtubeUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+          <ExternalLink _hover={{ textDecoration: 'none' }} href={youtubeUrl}>
             <SiYoutube size={15} />
             {t('watchOnYouTube')}
-          </Link>
+          </ExternalLink>
         </Button>
       ) : null}
 
@@ -67,15 +63,10 @@ export function DayYouTubeEmbed({ twitchUrl, youtubeUrl }: Props) {
           variant="ghost"
           width="full"
         >
-          <Link
-            _hover={{ textDecoration: 'none' }}
-            href={twitchUrl}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+          <ExternalLink _hover={{ textDecoration: 'none' }} href={twitchUrl}>
             <SiTwitch size={15} />
             {t('watchOnTwitch')}
-          </Link>
+          </ExternalLink>
         </Button>
       ) : null}
     </Stack>

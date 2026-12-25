@@ -1,8 +1,9 @@
 'use client';
 
-import { Box, Flex, Link, SimpleGrid, Text } from '@chakra-ui/react';
-import { Calendar, Clock, ExternalLink, MapPin, Pizza } from 'lucide-react';
+import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
+import { Calendar, Clock, MapPin, Pizza } from 'lucide-react';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { FlatCard } from '@/components/FlatCard';
 import { DayMapEmbed } from '@/components/journey/DayMapEmbed';
 import { LedgerSection } from '@/components/LedgerSection';
@@ -88,22 +89,17 @@ export function FinishLineContent() {
       {/* Location */}
       <LedgerSection index="02" title={t('locationSectionLabel')}>
         <DayMapEmbed embedUrl={MAP_EMBED_URL} title={t('venue')} />
-        <Link
+        <ExternalLink
           _hover={{ color: 'fg' }}
-          alignItems="center"
           color="fg.subtle"
-          display="inline-flex"
           fontFamily="mono"
           fontSize="xs"
-          gap={1.5}
           href={MAP_LINK_URL}
           letterSpacing="wide"
           mt={4}
-          rel="noopener noreferrer"
-          target="_blank"
         >
-          {t('viewOnGoogleMaps')} <ExternalLink size={10} />
-        </Link>
+          {t('viewOnGoogleMaps')}
+        </ExternalLink>
       </LedgerSection>
 
       {/* Reservations */}

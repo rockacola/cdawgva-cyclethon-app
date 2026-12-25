@@ -1,8 +1,9 @@
 'use client';
 
-import { Box, HStack, Link, Stack, Text } from '@chakra-ui/react';
-import { ExternalLink, MessageSquare } from 'lucide-react';
+import { Box, HStack, Stack, Text } from '@chakra-ui/react';
+import { MessageSquare } from 'lucide-react';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 
 interface Props {
@@ -30,21 +31,14 @@ export function DaySource({ redditAuthor, redditLabel, redditUrl }: Props) {
         {redditAuthor ? (
           <Text color="fg.muted" fontSize="sm">
             {t('infographicsBy')}{' '}
-            <Link
-              href={`https://old.reddit.com/user/${redditAuthor}`}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
+            <ExternalLink href={`https://old.reddit.com/user/${redditAuthor}`}>
               u/{redditAuthor}
-            </Link>
+            </ExternalLink>
           </Text>
         ) : null}
         {redditUrl ? (
           <HStack fontSize="sm" gap={2}>
-            <Link href={redditUrl} rel="noopener noreferrer" target="_blank">
-              {redditLabel ?? t('redditPost')}{' '}
-              <ExternalLink size={11} style={{ display: 'inline', verticalAlign: 'middle' }} />
-            </Link>
+            <ExternalLink href={redditUrl}>{redditLabel ?? t('redditPost')}</ExternalLink>
           </HStack>
         ) : null}
       </Stack>

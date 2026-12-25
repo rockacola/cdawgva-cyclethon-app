@@ -3,6 +3,7 @@
 import { Box, HStack, Link, SimpleGrid, Stack, Text } from '@chakra-ui/react';
 import NextLink from 'next/link';
 
+import { ExternalLink } from '@/components/ExternalLink';
 import { useTranslations } from '@/hooks/useTranslations';
 import { MAIN_DONATION_URL } from '@/lib/constants';
 import { CURRENT_EDITION, EDITIONS } from '@/lib/editions';
@@ -16,15 +17,12 @@ export function Footer() {
   const hasLiveEdition = EDITIONS.some((edition) => edition.isLive);
 
   const causeLinks = [
-    { external: true, href: 'https://primaryimmune.org', label: t('causeLinkIDF') },
+    { href: 'https://primaryimmune.org', label: t('causeLinkIDF') },
     {
-      external: true,
       href: 'https://primaryimmune.org/get-involved/raise-awareness-and-funds-idf/diy-gaming',
       label: t('causeLinkIronmouse'),
     },
-    ...(hasLiveEdition
-      ? [{ external: true, href: MAIN_DONATION_URL, label: t('causeLinkDonate') }]
-      : []),
+    ...(hasLiveEdition ? [{ href: MAIN_DONATION_URL, label: t('causeLinkDonate') }] : []),
   ];
 
   // The newest edition (the live one, or the latest if none is live).
@@ -72,19 +70,17 @@ export function Footer() {
               >
                 {t('causeHeading')}
               </Text>
-              {causeLinks.map(({ href, label, external }) => (
-                <Link
+              {causeLinks.map(({ href, label }) => (
+                <ExternalLink
                   _hover={{ color: 'bg', textDecoration: 'none' }}
                   color="bg"
                   fontSize="sm"
                   href={href}
                   key={label}
                   opacity={0.65}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                  target={external ? '_blank' : undefined}
                 >
                   {label}
-                </Link>
+                </ExternalLink>
               ))}
             </Stack>
 
