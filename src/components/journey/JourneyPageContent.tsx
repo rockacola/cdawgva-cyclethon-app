@@ -76,13 +76,13 @@ export function JourneyPageContent({
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text textStyle="label">{t('sectionLabel')}</Text>
         </Flex>
 
         <Text as="h1" fontSize={{ base: '4xl', md: '7xl' }} textStyle="display">
           {t('headline')}
           <br />
-          <Box as="em" color="accent" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="italic">
             {totalDistanceKm.toFixed(0)} km
           </Box>
           {t('headlineKmSuffix')}
@@ -110,7 +110,7 @@ export function JourneyPageContent({
           mt={6}
           px={3}
           py={1.5}
-          textStyle="labelStrong"
+          textStyle="labelPlain"
           transition="background 0.15s"
         >
           <NextLink href={`/${year}/finish-line`}>

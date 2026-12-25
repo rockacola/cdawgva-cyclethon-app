@@ -30,7 +30,7 @@ export function HomeHero({ stats }: HomeHeroProps) {
         color="fg.subtle"
         justify="space-between"
         mb={{ base: 6, md: 8 }}
-        textStyle="labelLarge"
+        textStyle="labelPlain"
       >
         <Text as="h1">CDawgVA Cyclethon 5</Text>
         <Text display={{ base: 'none', sm: 'block' }}>{t('eventDates')}</Text>

@@ -256,7 +256,7 @@ export function WhoComing() {
         <Box background="bg" key={p.handle} padding={6}>
           {/* Card header: number + days */}
           <Box alignItems="baseline" display="flex" justifyContent="space-between" mb={4}>
-            <Text textStyle="sectionLabel">№ {(i + 1).toString().padStart(2, '0')}</Text>
+            <Text textStyle="label">№ {(i + 1).toString().padStart(2, '0')}</Text>
           </Box>
 
           {/* Portrait */}
@@ -286,7 +286,7 @@ export function WhoComing() {
                 </Box>
               ) : null}
             </Box>
-            <Text color="fg.subtle" mt={1} textStyle="captionWide">
+            <Text color="fg.subtle" mt={1} textStyle="caption">
               {p.handle} · {t(p.role)}
             </Text>
           </Box>

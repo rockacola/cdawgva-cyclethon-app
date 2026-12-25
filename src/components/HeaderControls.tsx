@@ -26,7 +26,7 @@ export function HeaderControls({ children }: { children?: React.ReactNode }) {
         onClick={() => setLocaleMode(resolvedLocale === 'EN' ? 'JA' : 'EN')}
         px={1.5}
         py={1}
-        textStyle="labelLarge"
+        textStyle="labelPlain"
       >
         {resolvedLocale === 'EN' ? '日本語' : 'EN'}
       </Box>

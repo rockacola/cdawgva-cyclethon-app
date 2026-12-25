@@ -132,7 +132,6 @@ export function EditionsMenu() {
           minW="52"
           position="absolute"
           py={1}
-          shadow="md"
           top="100%"
           zIndex="dropdown"
         >

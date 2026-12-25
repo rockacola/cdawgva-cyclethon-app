@@ -22,7 +22,7 @@ export function LedgerSection({ borderBottom = true, children, index, title }: L
         {/* Side label column */}
         <Box display={{ base: 'none', md: 'block' }} position="relative">
           <Box position="sticky" pt={1} top={6}>
-            <Text color="accent" mb={title ? 3 : 0} textStyle="labelLarge">
+            <Text color="accent.fg" mb={title ? 3 : 0} textStyle="labelPlain">
               § {index}
             </Text>
             {title ? (
@@ -35,7 +35,7 @@ export function LedgerSection({ borderBottom = true, children, index, title }: L
 
         {/* Mobile label */}
         <Box display={{ base: 'block', md: 'none' }} mb={5}>
-          <Text color="accent" mb={title ? 1 : 0} textStyle="labelLarge">
+          <Text color="accent.fg" mb={title ? 1 : 0} textStyle="labelPlain">
             § {index}
           </Text>
           {title ? (

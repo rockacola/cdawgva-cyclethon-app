@@ -87,7 +87,7 @@ The root layout wraps the app in four providers (innermost first):
 
 ## Styling
 
-Chakra UI v3 (with `next-themes`) provides the component and colour-mode system. Design tokens, named text styles (`textStyle="sectionLabel"`, `"display"`, `"caption"`, ...), layer styles (`layerStyle="card"`, `"panel"`, `"chip"`) and radius tokens (`card`, `control`, `media`, `pill`, ...) are defined in `src/lib/theme.ts`. Components use the names rather than repeating font, size, tracking and radius props inline, see `docs/adr/0003-visual-direction.md`. Fonts (`Playfair Display`, `JetBrains Mono`) are loaded via `next/font/google` in the root layout.
+Chakra UI v3 (with `next-themes`) provides the component and colour-mode system. Design tokens, named text styles (`textStyle="label"`, `"display"`, `"caption"`, ...), layer styles (`layerStyle="card"`, `"panel"`, `"chip"`) and radius tokens (`card`, `control`, `media`, `pill`, ...) are defined in `src/lib/theme.ts`. Components use the names rather than repeating font, size, tracking and radius props inline, see `docs/adr/0003-visual-direction.md`. Fonts (`Inter Tight` for headings, `Inter` for body and interface, `Noto Sans JP` for Japanese) are loaded via `next/font/google` in the root layout, which self-hosts them, so no request goes to Google at runtime. Chart colours are theme tokens read as CSS variables from `src/lib/chartColors.ts`.
 
 ---
 

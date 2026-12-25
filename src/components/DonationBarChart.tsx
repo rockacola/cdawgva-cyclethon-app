@@ -4,8 +4,8 @@ import { Box } from '@chakra-ui/react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 
 import { DonationBarChartTooltip } from '@/components/DonationBarChartTooltip';
-import { useColorModeValue } from '@/components/ui/color-mode';
 import type { ActivityBucket } from '@/hooks/useActivityBuckets';
+import { CHART_COLORS } from '@/lib/chartColors';
 import { formatTime, timezoneToIANA } from '@/lib/timezoneUtils';
 import { useTimezoneContext } from '@/providers/TimezoneProvider';
 
@@ -36,11 +36,11 @@ interface Props {
 export function DonationBarChart({ buckets, height = 90 }: Props) {
   const { timezoneMode } = useTimezoneContext();
 
-  const barColor = useColorModeValue('#e8b49c', '#c47840');
-  const barColorActive = useColorModeValue('#d94a1f', '#e8633a');
-  const tooltipBg = useColorModeValue('#f6f1e7', '#2a1f1a');
-  const tooltipBorder = useColorModeValue('#dcd3bf', '#4a3830');
-  const tooltipText = useColorModeValue('#1a1614', '#f0e8d8');
+  const barColor = CHART_COLORS.bar;
+  const barColorActive = CHART_COLORS.barActive;
+  const tooltipBg = CHART_COLORS.tooltipBg;
+  const tooltipBorder = CHART_COLORS.tooltipBorder;
+  const tooltipText = CHART_COLORS.tooltipText;
 
   const logScale = (v: number) => Math.pow(v, SCALE_EXPONENT);
   const scaledBuckets = buckets.map((b) => ({ ...b, scaledAmount: logScale(b.amountCent) }));
@@ -71,7 +71,7 @@ export function DonationBarChart({ buckets, height = 90 }: Props) {
                 />
               );
             }}
-            cursor={{ fill: 'rgba(128,128,128,0.1)' }}
+            cursor={{ fill: CHART_COLORS.cursor }}
           />
           <Bar
             activeBar={{ fill: barColorActive }}

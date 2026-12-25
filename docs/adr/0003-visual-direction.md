@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed. To be accepted once the first visual change (new tokens and fonts) is reviewed.
+Accepted. The first visual change (new tokens and fonts) was reviewed and approved.
 
 ## Context
 

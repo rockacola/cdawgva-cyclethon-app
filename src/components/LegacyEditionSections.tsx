@@ -10,7 +10,7 @@ import type { LegacyEditionContent } from '@/lib/editionContent';
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <Heading color="fg.subtle" mb={3} textStyle="labelLarge">
+    <Heading color="fg.subtle" mb={3} textStyle="labelPlain">
       {children}
     </Heading>
   );

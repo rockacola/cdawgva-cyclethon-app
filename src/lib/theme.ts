@@ -1,230 +1,258 @@
 import { createSystem, defaultConfig, defineConfig, defineRecipe } from '@chakra-ui/react';
 
-// The Ledger palette
-const L = {
+// Light values use _light, not base: Chakra's own tokens (bg, fg, border) define _light, which
+// would win over base and leave the default grey in light mode.
+// Warm neutrals, see docs/adr/0003-visual-direction.md. Every token has a light and a dark value.
+const P = {
   // light
-  paper: '#f6f1e7',
-  paperDim: '#efe8da',
-  paperMuted: '#e5dac8',
-  ink: '#1a1614',
-  inkDim: '#4a4239',
-  inkMuted: '#86796a',
-  rule: '#dcd3bf',
-  ruleStrong: '#bfb59e',
+  paper: '#ffffff',
+  paperDim: '#fbfaf8',
+  paperMuted: '#f4f2ee',
+  ink: '#1f1e1d',
+  inkDim: '#474645',
+  inkMuted: '#6f6c68',
+  rule: '#ece9e3',
+  ruleStrong: '#d8d3ca',
+  ruleControl: '#8a867f',
   // dark
-  darkPaper: '#1a1614',
-  darkPaperDim: '#261f1a',
-  darkPaperMuted: '#322820',
-  darkPaperPanel: '#201c18',
-  darkInk: '#f0e8d8',
-  darkInkDim: '#c4b8a8',
-  darkInkMuted: '#8a7e6e',
-  darkRule: '#3d302a',
-  darkRuleStrong: '#564540',
+  darkPaper: '#121110',
+  darkPaperDim: '#1a1918',
+  darkPaperMuted: '#262422',
+  darkPaperPanel: '#1a1918',
+  darkInk: '#f2efe9',
+  darkInkDim: '#cfcac1',
+  darkInkMuted: '#948e84',
+  darkRule: '#2c2a27',
+  darkRuleStrong: '#3d3a36',
+  darkRuleControl: '#6f6a62',
 };
 
-// Named styles. Phase A of docs/adr/0003-visual-direction.md: the values equal the look the
-// components had before they were named, so changing the look later is a change in this file.
+// Interface and body text share one family, headings use the tighter cut. Japanese falls through
+// to Noto Sans JP, which the root layout loads on demand.
+const SANS = 'var(--font-body), var(--font-jp), system-ui, sans-serif';
+const SANS_HEADING = 'var(--font-heading), var(--font-body), var(--font-jp), system-ui, sans-serif';
+
+const MOTION =
+  'background-color .2s ease-out, color .2s ease-out, transform .2s ease-out, box-shadow .2s ease-out';
+
 const buttonRecipe = defineRecipe({
+  base: {
+    borderRadius: 'pill',
+    fontWeight: '500',
+    transition: MOTION,
+  },
   variants: {
     variant: {
       accent: {
-        _hover: { opacity: 0.85 },
-        bg: 'accent',
-        color: 'white',
+        _hover: { opacity: 0.88 },
+        bg: 'accent.solid',
+        color: 'accent.contrast',
+      },
+      ghost: {
+        _hover: { bg: 'bg.muted' },
+      },
+      solid: {
+        _hover: { opacity: 0.88 },
+        bg: 'ink',
+        color: 'bg',
+      },
+      subtle: {
+        _hover: { bg: 'border' },
+        bg: 'bg.muted',
+        color: 'fg',
       },
     },
   },
 });
 
 const config = defineConfig({
+  globalCss: {
+    '*:focus-visible': {
+      outline: '2px solid',
+      outlineColor: 'accent.fg',
+      outlineOffset: '2px',
+    },
+  },
   theme: {
     layerStyles: {
-      // A bordered box with 1px rules
+      // A soft filled card, no border
       card: {
         value: {
-          borderColor: 'border',
-          borderWidth: '1px',
-          padding: '5',
+          background: 'bg.subtle',
+          borderRadius: 'card',
+          padding: { base: '5', md: '6' },
         },
       },
-      // A card that reacts to the pointer (same as card until the look changes)
+      // A card that lifts on hover (wrap links in it and keep the focus ring)
       cardInteractive: {
         value: {
-          borderColor: 'border',
-          borderWidth: '1px',
-          padding: '5',
+          _hover: {
+            '@media (prefers-reduced-motion: no-preference)': {
+              boxShadow: 'lift',
+              transform: 'translateY(-2px)',
+            },
+          },
+          background: 'bg.subtle',
+          borderRadius: 'card',
+          padding: { base: '5', md: '6' },
+          transition: MOTION,
         },
       },
       // A filled call to action
       accentSolid: {
         value: {
-          background: 'accent',
-          color: 'white',
+          background: 'accent.solid',
+          color: 'accent.contrast',
         },
       },
       // Menus, popovers and tooltips
       panel: {
         value: {
-          background: 'bg',
-          borderRadius: 'panel',
-          borderWidth: '1px',
+          background: 'bg.panel',
+          borderRadius: 'control',
+          boxShadow: 'floating',
         },
       },
       // A filter or selector pill
       chip: {
         value: {
-          background: 'transparent',
-          borderColor: 'border',
+          background: 'bg.muted',
           borderRadius: 'pill',
-          borderWidth: '1px',
           color: 'fg.muted',
-          paddingBlock: '1',
-          paddingInline: '3',
+          paddingBlock: '1.5',
+          paddingInline: '3.5',
+          transition: MOTION,
         },
       },
       chipActive: {
         value: {
-          background: 'accent',
-          borderColor: 'accent',
+          background: 'ink',
           borderRadius: 'pill',
-          borderWidth: '1px',
           color: 'bg',
-          paddingBlock: '1',
-          paddingInline: '3',
+          paddingBlock: '1.5',
+          paddingInline: '3.5',
+          transition: MOTION,
         },
       },
     },
     textStyles: {
-      // Large figures, serif with tight tracking. Size stays on the element
+      // Large figures
       display: {
         value: {
           fontFamily: 'heading',
-          fontWeight: '400',
-          letterSpacing: '-0.03em',
-          lineHeight: '0.95',
+          fontSize: { base: '36px', md: '48px' },
+          fontWeight: '500',
+          letterSpacing: '-0.02em',
+          lineHeight: { base: '1.1', md: '1.05' },
         },
       },
       title: {
         value: {
           fontFamily: 'heading',
-          letterSpacing: '-0.03em',
-          lineHeight: '1',
+          fontSize: { base: '26px', md: '32px' },
+          fontWeight: '500',
+          letterSpacing: '-0.015em',
+          lineHeight: { base: '1.2', md: '1.15' },
         },
       },
       heading: {
         value: {
           fontFamily: 'heading',
-          letterSpacing: '-0.02em',
+          fontSize: '22px',
+          fontWeight: '500',
+          letterSpacing: '-0.01em',
+          lineHeight: '1.25',
         },
       },
+      // Heading face at the size set on the element
       headingTight: {
         value: {
           fontFamily: 'heading',
-          letterSpacing: '-0.02em',
-          lineHeight: '1',
+          fontWeight: '500',
+          letterSpacing: '-0.01em',
+          lineHeight: '1.1',
         },
       },
       headingSoft: {
         value: {
           fontFamily: 'heading',
+          fontWeight: '500',
           letterSpacing: '-0.01em',
         },
       },
-      // Serif face with no tracking of its own (small figures and names)
-      body: {
+      wordmark: {
         value: {
           fontFamily: 'heading',
+          fontSize: '18px',
+          fontWeight: '600',
         },
       },
-      // Small monospace captions
-      caption: {
+      // Paragraphs
+      body: {
         value: {
-          fontFamily: 'mono',
-          fontSize: 'xs',
+          color: 'fg.muted',
+          fontFamily: 'body',
+          fontSize: { base: '16px', md: '17px' },
+          fontWeight: '400',
+          letterSpacing: '-0.01em',
+          lineHeight: '1.55',
         },
       },
-      captionWide: {
+      // The body face at the size and colour set on the element
+      plain: {
         value: {
-          fontFamily: 'mono',
-          fontSize: 'xs',
-          letterSpacing: 'wide',
+          fontFamily: 'body',
         },
       },
-      captionLarge: {
+      ui: {
         value: {
-          fontFamily: 'mono',
-          fontSize: 'sm',
+          fontFamily: 'body',
+          fontSize: '15px',
+          fontWeight: '500',
+          lineHeight: '1.3',
         },
       },
-      // Uppercase monospace labels. Not named label: Chakra ships a label text style of its own
-      sectionLabel: {
+      // Section labels, sentence case
+      label: {
         value: {
-          color: 'accent',
-          fontFamily: 'mono',
-          fontSize: 'xs',
-          letterSpacing: 'widest',
-          textTransform: 'uppercase',
-        },
-      },
-      labelCaps: {
-        value: {
-          fontFamily: 'mono',
-          fontSize: 'xs',
-          letterSpacing: 'widest',
-          textTransform: 'uppercase',
+          color: 'accent.fg',
+          fontFamily: 'body',
+          fontSize: '14px',
+          fontWeight: '600',
+          lineHeight: '1.3',
         },
       },
       labelMuted: {
         value: {
           color: 'fg.subtle',
-          fontFamily: 'mono',
-          fontSize: 'xs',
-          letterSpacing: 'widest',
-          textTransform: 'uppercase',
+          fontFamily: 'body',
+          fontSize: '14px',
+          fontWeight: '600',
+          lineHeight: '1.3',
         },
       },
-      labelWide: {
+      labelPlain: {
         value: {
-          fontFamily: 'mono',
-          fontSize: 'xs',
-          letterSpacing: 'wide',
-          textTransform: 'uppercase',
+          fontFamily: 'body',
+          fontSize: '14px',
+          fontWeight: '600',
+          lineHeight: '1.3',
         },
       },
-      labelStrong: {
+      caption: {
         value: {
-          fontSize: 'xs',
-          fontWeight: 'semibold',
-          letterSpacing: 'wide',
-          textTransform: 'uppercase',
+          color: 'fg.subtle',
+          fontFamily: 'body',
+          fontSize: '13px',
+          fontWeight: '400',
+          lineHeight: '1.4',
         },
       },
-      wordmark: {
-        value: {
-          fontSize: 'sm',
-          fontWeight: 'semibold',
-          textTransform: 'uppercase',
-        },
-      },
-      labelLarge: {
-        value: {
-          fontFamily: 'mono',
-          fontSize: 'sm',
-          letterSpacing: 'widest',
-          textTransform: 'uppercase',
-        },
-      },
-      ui: {
-        value: {
-          fontFamily: 'heading',
-          fontSize: 'sm',
-          fontWeight: '500',
-        },
-      },
+      // Figures: tabular so columns line up
       numeric: {
         value: {
-          fontFamily: 'mono',
+          fontFamily: 'body',
+          fontVariantNumeric: 'tabular-nums',
         },
       },
     },
@@ -233,34 +261,17 @@ const config = defineConfig({
     },
     tokens: {
       radii: {
-        // Current values: Chakra's sm is 4px, the literal radii were 2px. Phase B sets the real scale
-        badge: { value: '2px' },
-        card: { value: '4px' },
-        control: { value: '4px' },
-        embed: { value: '4px' },
-        media: { value: '2px' },
-        panel: { value: '2px' },
+        badge: { value: '8px' },
+        card: { value: '20px' },
+        control: { value: '12px' },
+        embed: { value: '16px' },
+        media: { value: '16px' },
+        panel: { value: '12px' },
         pill: { value: '9999px' },
       },
       fonts: {
-        heading: { value: 'var(--font-playfair), "Playfair Display", Georgia, serif' },
-        mono: { value: 'var(--font-mono), "JetBrains Mono", ui-monospace, Menlo, monospace' },
-      },
-      colors: {
-        // Repurposed as warm amber — used by HomeHero badges
-        indigo: {
-          50: { value: '#fdf6ed' },
-          100: { value: '#f5e4c8' },
-          200: { value: '#eaccaa' },
-          300: { value: '#dab080' },
-          400: { value: '#c98f56' },
-          500: { value: '#b8742e' },
-          600: { value: '#9a5c1f' },
-          700: { value: '#7a4614' },
-          800: { value: '#5c320b' },
-          900: { value: '#3d2005' },
-          950: { value: '#240f00' },
-        },
+        body: { value: SANS },
+        heading: { value: SANS_HEADING },
       },
     },
     slotRecipes: {
@@ -275,23 +286,45 @@ const config = defineConfig({
     },
     semanticTokens: {
       colors: {
+        accent: {
+          DEFAULT: { value: { _light: '#d94a1f', _dark: '#e8633a' } },
+          // Text on the page and on filled accent buttons
+          contrast: { value: { _light: '#ffffff', _dark: '#121110' } },
+          // Accent used as text or a link
+          fg: { value: { _light: '#b83a10', _dark: '#f08a62' } },
+          solid: { value: { _light: '#c2410c', _dark: '#e8633a' } },
+        },
         bg: {
-          DEFAULT: { value: { base: L.paper, _dark: L.darkPaper } },
-          muted: { value: { base: L.paperMuted, _dark: L.darkPaperMuted } },
-          panel: { value: { base: L.paper, _dark: L.darkPaperPanel } },
-          subtle: { value: { base: L.paperDim, _dark: L.darkPaperDim } },
+          DEFAULT: { value: { _light: P.paper, _dark: P.darkPaper } },
+          muted: { value: { _light: P.paperMuted, _dark: P.darkPaperMuted } },
+          panel: { value: { _light: P.paper, _dark: P.darkPaperPanel } },
+          subtle: { value: { _light: P.paperDim, _dark: P.darkPaperDim } },
         },
         border: {
-          DEFAULT: { value: { base: L.rule, _dark: L.darkRule } },
-          emphasized: { value: { base: L.ruleStrong, _dark: L.darkRuleStrong } },
+          DEFAULT: { value: { _light: P.rule, _dark: P.darkRule } },
+          // Borders of inputs that must be seen
+          control: { value: { _light: P.ruleControl, _dark: P.darkRuleControl } },
+          emphasized: { value: { _light: P.ruleStrong, _dark: P.darkRuleStrong } },
+        },
+        chart: {
+          bar: { value: { _light: '#e56a3f', _dark: '#c4572f' } },
+          barActive: { value: { _light: '#c2410c', _dark: '#f08a62' } },
+          line: { value: { _light: P.ink, _dark: P.darkInk } },
         },
         fg: {
-          DEFAULT: { value: { base: L.ink, _dark: L.darkInk } },
-          muted: { value: { base: L.inkDim, _dark: L.darkInkDim } },
-          subtle: { value: { base: L.inkMuted, _dark: L.darkInkMuted } },
+          DEFAULT: { value: { _light: P.ink, _dark: P.darkInk } },
+          muted: { value: { _light: P.inkDim, _dark: P.darkInkDim } },
+          subtle: { value: { _light: P.inkMuted, _dark: P.darkInkMuted } },
         },
-        accent: {
-          DEFAULT: { value: { base: '#d94a1f', _dark: '#e8633a' } },
+        // Primary button fill, its text is bg
+        ink: { value: { _light: '#171717', _dark: P.darkInk } },
+      },
+      shadows: {
+        floating: {
+          value: { _light: '0 8px 30px rgba(23,23,23,0.08)', _dark: '0 8px 30px rgba(0,0,0,0.5)' },
+        },
+        lift: {
+          value: { _light: '0 6px 20px rgba(23,23,23,0.06)', _dark: '0 6px 20px rgba(0,0,0,0.4)' },
         },
       },
     },

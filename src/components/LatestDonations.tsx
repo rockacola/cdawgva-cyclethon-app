@@ -53,14 +53,13 @@ export function LatestDonations({ donations }: Props) {
           const isActive = activeFilter === key;
           return (
             <Box
-              _hover={{ borderColor: 'accent', color: 'fg' }}
+              _hover={isActive ? undefined : { bg: 'border', color: 'fg' }}
               as="button"
               cursor="pointer"
               key={key}
               layerStyle={isActive ? 'chipActive' : 'chip'}
               onClick={() => setActiveFilter(key)}
-              textStyle="labelCaps"
-              transition="all 0.12s"
+              textStyle="labelPlain"
             >
               {label}
             </Box>

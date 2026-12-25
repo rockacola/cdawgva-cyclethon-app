@@ -132,12 +132,12 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
       <PageHeader>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text textStyle="label">{t('sectionLabel')}</Text>
         </Flex>
 
         <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
-          <Box as="em" color="accent" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="italic">
             {t('headlineAccent')}
           </Box>
         </Text>
@@ -191,7 +191,7 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
           <Box order={{ base: 1, md: 0 }}>
             <Flex align="center" gap={3} mb={5}>
               <Box bg="accent" flexShrink={0} h="1px" w={5} />
-              <Text textStyle="sectionLabel">{t('feedLabel')}</Text>
+              <Text textStyle="label">{t('feedLabel')}</Text>
             </Flex>
             <DonationFeed donations={donations} />
             <Text color="fg.subtle" fontSize="xs" mt={6}>
@@ -205,14 +205,14 @@ export function DonationLiveFeed({ initialCampaignFact, initialDonations, source
               <Box borderBottomWidth="1px" borderColor="border" p={5}>
                 <Flex align="center" gap={3} mb={4}>
                   <Box bg="accent" flexShrink={0} h="1px" w={5} />
-                  <Text textStyle="sectionLabel">{t('activityLabel')}</Text>
+                  <Text textStyle="label">{t('activityLabel')}</Text>
                 </Flex>
                 <DonationActivityChart />
               </Box>
               <Box p={5}>
                 <Flex align="center" gap={3} mb={3}>
                   <Box bg="accent" flexShrink={0} h="1px" w={5} />
-                  <Text textStyle="sectionLabel">{t('campaignProgressLabel')}</Text>
+                  <Text textStyle="label">{t('campaignProgressLabel')}</Text>
                 </Flex>
                 <DonationProgressBar fact={campaignFact} />
               </Box>

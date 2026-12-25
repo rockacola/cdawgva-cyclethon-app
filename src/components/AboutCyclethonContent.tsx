@@ -52,17 +52,12 @@ export function AboutCyclethonContent() {
     <Box data-testid="AboutCyclethonContent" display="contents">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
-        <Flex align="center" gap={3} mb={4}>
+        <Flex align="center" gap={3}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text as="h1" textStyle="label">
+            {t('sectionLabel')}
+          </Text>
         </Flex>
-
-        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
-          {t('headline')}{' '}
-          <Box as="em" color="accent" fontStyle="italic">
-            {t('headlineAccent')}
-          </Box>
-        </Text>
 
         <Text
           color="fg.muted"
@@ -80,7 +75,7 @@ export function AboutCyclethonContent() {
             t('metaPartner'),
             t('metaLifetime', { amount: fmtShort(LIFETIME, currencyPrefix) }),
           ].map((item) => (
-            <Text color="fg.subtle" key={item} textStyle="captionWide">
+            <Text color="fg.subtle" key={item} textStyle="caption">
               {item}
             </Text>
           ))}
@@ -144,7 +139,7 @@ export function AboutCyclethonContent() {
             >
               {t('charityName')}
             </Text>
-            <Text color="fg.subtle" mt={3} textStyle="labelWide">
+            <Text color="fg.subtle" mt={3} textStyle="labelPlain">
               {t('charityUrl')}
             </Text>
           </Box>

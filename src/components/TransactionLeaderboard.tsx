@@ -68,7 +68,7 @@ export function TransactionLeaderboard({ donations }: Props) {
             py={4}
           >
             <Text
-              color={isTop ? 'accent' : 'fg.subtle'}
+              color={isTop ? 'accent.fg' : 'fg.subtle'}
               fontSize="xl"
               fontVariantNumeric="tabular-nums"
               textStyle="heading"
@@ -93,7 +93,7 @@ export function TransactionLeaderboard({ donations }: Props) {
 
             <Box textAlign="right">
               <Text
-                color="accent"
+                color="accent.fg"
                 fontSize="lg"
                 fontVariantNumeric="tabular-nums"
                 textStyle="heading"

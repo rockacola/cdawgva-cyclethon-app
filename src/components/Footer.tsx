@@ -45,7 +45,7 @@ export function Footer() {
               <Text fontSize="2xl" fontWeight={400} textStyle="heading">
                 CDawgVA Cyclethon
               </Text>
-              <Text color="fg.subtle" textStyle="labelLarge">
+              <Text color="fg.subtle" textStyle="labelPlain">
                 {t('brandTagline')}
               </Text>
               <Text color="bg" fontSize="xs" lineHeight={1.6} opacity={0.6}>
@@ -55,17 +55,18 @@ export function Footer() {
 
             {/* The Cause */}
             <Stack gap={3}>
-              <Text color="fg.subtle" textStyle="labelLarge">
+              <Text color="fg.subtle" textStyle="labelPlain">
                 {t('causeHeading')}
               </Text>
               {causeLinks.map(({ href, label }) => (
                 <ExternalLink
-                  _hover={{ color: 'bg', textDecoration: 'none' }}
+                  _hover={{ opacity: 1, textDecoration: 'underline', textUnderlineOffset: '3px' }}
                   color="bg"
                   fontSize="sm"
                   href={href}
                   key={label}
                   opacity={0.65}
+                  transition="opacity 0.2s ease-out"
                 >
                   {label}
                 </ExternalLink>
@@ -74,17 +75,18 @@ export function Footer() {
 
             {/* Site */}
             <Stack gap={3}>
-              <Text color="fg.subtle" textStyle="labelLarge">
+              <Text color="fg.subtle" textStyle="labelPlain">
                 {t('siteHeading')}
               </Text>
               {siteLinks.map(({ href, label }) => (
                 <Link
-                  _hover={{ color: 'bg', textDecoration: 'none' }}
+                  _hover={{ opacity: 1, textDecoration: 'underline', textUnderlineOffset: '3px' }}
                   asChild
                   color="bg"
                   fontSize="sm"
                   key={label}
                   opacity={0.65}
+                  transition="opacity 0.2s ease-out"
                 >
                   <NextLink href={href}>{label}</NextLink>
                 </Link>
@@ -100,10 +102,10 @@ export function Footer() {
             mt={{ base: 8, md: 10 }}
             pt={4}
           >
-            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="captionLarge">
+            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="caption">
               {t('disclaimer')}
             </Text>
-            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="captionLarge">
+            <Text color="bg" letterSpacing="wide" opacity={0.4} textStyle="caption">
               v{process.env.APP_VERSION}
             </Text>
           </HStack>

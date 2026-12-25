@@ -107,7 +107,7 @@ export function DonationWarsSummary() {
             px={5}
             py={3.5}
           >
-            <Text color="accent" textStyle="captionWide">
+            <Text color="accent.fg" textStyle="caption">
               {row.dayLabel}
             </Text>
             <Text fontSize="sm">{row.title}</Text>

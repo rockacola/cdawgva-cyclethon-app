@@ -14,9 +14,9 @@ export interface FlatCardProps {
 export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
   return (
     <Box data-testid="FlatCard" layerStyle="card">
-      <Flex align="center" color="accent" gap={2} mb={3}>
+      <Flex align="center" color="accent.fg" gap={2} mb={3}>
         {icon}
-        <Text textStyle="labelCaps">{title}</Text>
+        <Text textStyle="labelPlain">{title}</Text>
       </Flex>
       <Text color="fg.muted" fontSize="sm" lineHeight={1.6}>
         {body}
@@ -27,7 +27,7 @@ export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
           color="fg.subtle"
           href={href}
           mt={3}
-          textStyle="captionWide"
+          textStyle="caption"
         >
           {label}
         </ExternalLink>

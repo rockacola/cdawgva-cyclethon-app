@@ -25,7 +25,7 @@ export function HomeCause() {
           fontWeight={400}
           letterSpacing="-0.03em"
           lineHeight={1.05}
-          textStyle="body"
+          textStyle="plain"
         >
           {t('heading')}
         </Text>

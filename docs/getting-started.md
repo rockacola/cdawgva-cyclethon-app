@@ -157,7 +157,8 @@ src/
     editionVods.ts              # Connor's full stream VODs per finished edition, a YouTube playlist snapshot (tested)
     dailyDonationsChartData.ts  # Builds the pre-event, per-day and post-event bars for the donations chart (tested)
     audit/                      # Pure data audit checks and coverage matrix, with node:test tests (ADR 0002)
-    theme.ts
+    theme.ts                    # Colour tokens, fonts, named text styles, layer styles, radii and the button recipe
+    chartColors.ts              # Chart colours as CSS variables of the theme tokens
     journey-data.ts             # Static per-day journey data
     donations-emitter.ts        # In-memory SSE event emitter
     ...

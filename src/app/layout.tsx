@@ -2,7 +2,7 @@ import './globals.css';
 
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata } from 'next';
-import { JetBrains_Mono, Playfair_Display } from 'next/font/google';
+import { Inter, Inter_Tight, Noto_Sans_JP } from 'next/font/google';
 
 import { BackToTop } from '@/components/BackToTop';
 import { AppearanceProvider } from '@/providers/AppearanceProvider';
@@ -10,25 +10,33 @@ import { ChakraProvider } from '@/providers/ChakraProvider';
 import { LocaleProvider } from '@/providers/LocaleProvider';
 import { TimezoneProvider } from '@/providers/TimezoneProvider';
 
-const playfair = Playfair_Display({
-  style: ['italic', 'normal'],
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-heading',
+  weight: ['500', '600'],
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-mono',
+  variable: '--font-body',
+  weight: ['400', '500', '600'],
+});
+
+// Large, so it is not preloaded: the browser fetches only the slices a page uses
+const notoSansJp = Noto_Sans_JP({
+  preload: false,
+  variable: '--font-jp',
+  weight: ['400', '500', '700'],
 });
 
 export const metadata: Metadata = {
-  description: 'Fan-made donation tracker for CDawgVA Cyclethon 5',
+  description: 'Fan-made donation tracker for the CDawgVA Cyclethons',
   icons: {
     icon: '/favicon.png',
   },
   themeColor: [
-    { color: '#f6f1e7', media: '(prefers-color-scheme: light)' },
-    { color: '#1a1614', media: '(prefers-color-scheme: dark)' },
+    { color: '#ffffff', media: '(prefers-color-scheme: light)' },
+    { color: '#121110', media: '(prefers-color-scheme: dark)' },
   ],
   title: 'Cyclethon Tracker',
 };
@@ -36,7 +44,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      className={`${playfair.variable} ${jetbrainsMono.variable}`}
+      className={`${interTight.variable} ${inter.variable} ${notoSansJp.variable}`}
       lang="en"
       suppressHydrationWarning
     >

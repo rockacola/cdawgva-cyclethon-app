@@ -87,7 +87,7 @@ export function FinishLineContent() {
           color="fg.subtle"
           href={MAP_LINK_URL}
           mt={4}
-          textStyle="captionWide"
+          textStyle="caption"
         >
           {t('viewOnGoogleMaps')}
         </ExternalLink>

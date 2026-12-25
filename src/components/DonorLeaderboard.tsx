@@ -58,7 +58,7 @@ export function DonorLeaderboard({ donations }: Props) {
 
         return (
           <Grid
-            alignItems="baseline"
+            alignItems="start"
             borderBottomWidth="1px"
             borderColor="border"
             gap={5}
@@ -67,7 +67,7 @@ export function DonorLeaderboard({ donations }: Props) {
             py={4}
           >
             <Text
-              color={isTop ? 'accent' : 'fg.subtle'}
+              color={isTop ? 'accent.fg' : 'fg.subtle'}
               fontSize="xl"
               fontVariantNumeric="tabular-nums"
               textStyle="heading"

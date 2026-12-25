@@ -119,12 +119,12 @@ export function DonationSearcher() {
       <PageHeader borderBottomWidth="0">
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text textStyle="label">{t('sectionLabel')}</Text>
         </Flex>
 
         <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
-          <Box as="em" color="accent" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="italic">
             {t('headlineAccent')}
           </Box>
         </Text>
@@ -214,7 +214,7 @@ export function DonationSearcher() {
                 onClick={onRemove}
                 px={3}
                 py={1}
-                textStyle="captionWide"
+                textStyle="caption"
               >
                 {label} ✕
               </Box>
@@ -224,7 +224,7 @@ export function DonationSearcher() {
               _hover={{ color: 'fg' }}
               cursor="pointer"
               onClick={clearFilters}
-              textStyle="sectionLabel"
+              textStyle="label"
             >
               {t('clearAll')}
             </Text>
@@ -294,7 +294,7 @@ export function DonationSearcher() {
           ))}
 
           {paginated.length === 0 && (
-            <Text color="fg.subtle" mt={6} textStyle="captionLarge">
+            <Text color="fg.subtle" mt={6} textStyle="caption">
               {t('noResults')}
             </Text>
           )}
@@ -310,7 +310,7 @@ export function DonationSearcher() {
       {totalPages > 1 && (
         <Box pb={6}>
           <Flex align="center" flexWrap="wrap" gap={4} justify="space-between">
-            <Text color="fg.subtle" textStyle="captionWide">
+            <Text color="fg.subtle" textStyle="caption">
               {t('pageOf', { page, total: totalPages })} ·{' '}
               {t('showing', {
                 from: (page - 1) * pageSize + 1,
@@ -332,7 +332,7 @@ export function DonationSearcher() {
                 }}
                 px={3}
                 py={1.5}
-                textStyle="captionWide"
+                textStyle="caption"
               >
                 {t('prev')}
               </Box>
@@ -349,7 +349,7 @@ export function DonationSearcher() {
                 }}
                 px={3}
                 py={1.5}
-                textStyle="captionWide"
+                textStyle="caption"
               >
                 {t('next')}
               </Box>

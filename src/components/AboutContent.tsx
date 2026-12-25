@@ -78,13 +78,12 @@ export function AboutContent() {
     <Box data-testid="AboutContent">
       {/* Page header */}
       <PageHeader>
-        <Flex align="center" gap={3} mb={4}>
+        <Flex align="center" gap={3}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text as="h1" textStyle="label">
+            {t('sectionLabel')}
+          </Text>
         </Flex>
-        <Text as="h1" fontSize={{ base: '4xl', md: '6xl' }} textStyle="display">
-          {t('title')}
-        </Text>
         <Text
           color="fg.muted"
           fontSize={{ base: 'md', md: 'lg' }}

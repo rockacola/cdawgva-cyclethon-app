@@ -14,9 +14,9 @@ import {
 import type { NameType, Payload, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import type { TooltipProps } from 'recharts/types/component/Tooltip';
 
-import { useColorModeValue } from '@/components/ui/color-mode';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
+import { CHART_COLORS } from '@/lib/chartColors';
 import { buildChartData, chartRowKind } from '@/lib/dailyDonationsChartData';
 import type { ChartRange } from '@/lib/dailyDonationsChartData';
 import type { DailyTotal } from '@/lib/types';
@@ -98,15 +98,15 @@ export function DonationsPerDayChart({
   range,
 }: Props) {
   const barSize = useBreakpointValue({ base: 12, md: 18 });
-  const barColor = useColorModeValue('#e8b49c', '#c47840');
-  const barColorActive = useColorModeValue('#d94a1f', '#e8633a');
-  const lineColor = useColorModeValue('#d94a1f', '#e8633a');
-  const tooltipBg = useColorModeValue('#f6f1e7', '#2a1f1a');
-  const tooltipBorder = useColorModeValue('#dcd3bf', '#4a3830');
-  const tooltipText = useColorModeValue('#1a1614', '#f0e8d8');
-  const chartBg = useColorModeValue('#f6f1e7', '#1e1510');
-  const gridColor = useColorModeValue('rgba(0,0,0,0.07)', 'rgba(255,255,255,0.07)');
-  const tickColor = useColorModeValue('#9a8f83', '#6e5f52');
+  const barColor = CHART_COLORS.bar;
+  const barColorActive = CHART_COLORS.barActive;
+  const lineColor = CHART_COLORS.line;
+  const tooltipBg = CHART_COLORS.tooltipBg;
+  const tooltipBorder = CHART_COLORS.tooltipBorder;
+  const tooltipText = CHART_COLORS.tooltipText;
+  const chartBg = CHART_COLORS.panel;
+  const gridColor = CHART_COLORS.grid;
+  const tickColor = CHART_COLORS.axis;
 
   if (isLoading) {
     return (

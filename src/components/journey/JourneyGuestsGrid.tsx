@@ -45,7 +45,7 @@ export function JourneyGuestsGrid({ guests }: Props) {
             <Text fontSize="lg" lineHeight={1.1} textStyle="heading">
               {displayName}
             </Text>
-            <Text color="fg.subtle" mt={0.5} textStyle="captionWide">
+            <Text color="fg.subtle" mt={0.5} textStyle="caption">
               @{guest.handler}
             </Text>
 
@@ -56,7 +56,7 @@ export function JourneyGuestsGrid({ guests }: Props) {
                 display="inline-block"
                 px={2}
                 py={0.5}
-                textStyle="captionWide"
+                textStyle="caption"
               >
                 {days === 1
                   ? t('guestDayLabel', { count: days })

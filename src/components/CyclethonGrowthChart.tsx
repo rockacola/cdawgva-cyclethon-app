@@ -6,9 +6,9 @@ import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'rec
 import type { NameType, Payload, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 import type { TooltipProps } from 'recharts/types/component/Tooltip';
 
-import { useColorModeValue } from '@/components/ui/color-mode';
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
 import { useTranslations } from '@/hooks/useTranslations';
+import { CHART_COLORS } from '@/lib/chartColors';
 import { buildChartRows, cyclethonHistory } from '@/lib/cyclethonHistory';
 
 const data = buildChartRows();
@@ -137,10 +137,10 @@ function CustomLegend({
 }
 
 export function CyclethonGrowthChart() {
-  const tooltipBg = useColorModeValue('#ffffff', '#1f2937');
-  const tooltipBorder = useColorModeValue('#e5e7eb', '#374151');
-  const tooltipText = useColorModeValue('#111827', '#f9fafb');
-  const axisColor = useColorModeValue('#9ca3af', '#6b7280');
+  const tooltipBg = CHART_COLORS.tooltipBg;
+  const tooltipBorder = CHART_COLORS.tooltipBorder;
+  const tooltipText = CHART_COLORS.tooltipText;
+  const axisColor = CHART_COLORS.axis;
   const tNav = useTranslations('dayNav');
   const currencyPrefix = useCurrencyPrefix();
   const showDayLabel = useBreakpointValue({ base: false, md: true });

@@ -36,7 +36,7 @@ export function StatsStrip({ items }: Props) {
           <Text fontSize={{ base: 'xl', md: '2xl' }} fontWeight={400} textStyle="headingTight">
             {value}
           </Text>
-          <Text color="fg.subtle" mt={0.5} textStyle="labelLarge">
+          <Text color="fg.subtle" mt={0.5} textStyle="labelPlain">
             {label}
           </Text>
         </Box>

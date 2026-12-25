@@ -45,12 +45,12 @@ export function DayMapLocations({ locations }: Props) {
             <Box
               borderColor={isTerminal ? 'accent' : 'border'}
               borderWidth="1px"
-              color={isTerminal ? 'accent' : 'fg.subtle'}
+              color={isTerminal ? 'accent.fg' : 'fg.subtle'}
               display="inline-block"
               px={2}
               py={0.5}
               textAlign="center"
-              textStyle="labelWide"
+              textStyle="labelPlain"
             >
               {categoryLabel}
             </Box>

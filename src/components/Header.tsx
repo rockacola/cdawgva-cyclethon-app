@@ -73,7 +73,7 @@ export function Header() {
               <Span color="fg" lineHeight={1.2} textStyle="wordmark">
                 Cyclethon
               </Span>{' '}
-              <Span color="fg.subtle" lineHeight={1.2} textStyle="labelLarge">
+              <Span color="fg.subtle" lineHeight={1.2} textStyle="labelPlain">
                 Tracker
               </Span>
             </Box>

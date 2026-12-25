@@ -68,7 +68,7 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
           color="fg.subtle"
           justify="space-between"
           mb={{ base: 6, md: 8 }}
-          textStyle="labelLarge"
+          textStyle="labelPlain"
         >
           <Text as="h1">CDawgVA Cyclethon {edition.editionNumber}</Text>
           {datesText ? <Text display={{ base: 'none', sm: 'block' }}>{datesText}</Text> : null}

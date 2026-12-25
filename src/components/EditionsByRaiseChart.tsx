@@ -72,14 +72,14 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
           return (
             <Box key={e.edition}>
               <Text
-                color={isLatest ? 'accent' : 'fg'}
+                color={isLatest ? 'accent.fg' : 'fg'}
                 fontSize="lg"
                 fontStyle="italic"
-                textStyle="body"
+                textStyle="plain"
               >
                 Cyclethon {e.edition}
               </Text>
-              <Text color="fg.subtle" mt={0.5} textStyle="labelWide">
+              <Text color="fg.subtle" mt={0.5} textStyle="labelPlain">
                 {e.year}
               </Text>
               <Text color="fg.muted" fontSize="xs" lineHeight={1.4} mt={1.5}>
@@ -111,14 +111,14 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
             {/* Edition meta row */}
             <Flex align="baseline" gap={2} mb={1.5}>
               <Text
-                color={isLatest ? 'accent' : 'fg'}
+                color={isLatest ? 'accent.fg' : 'fg'}
                 fontSize="sm"
                 fontStyle="italic"
-                textStyle="body"
+                textStyle="plain"
               >
                 Cyclethon {e.edition}
               </Text>
-              <Text color="fg.subtle" textStyle="labelWide">
+              <Text color="fg.subtle" textStyle="labelPlain">
                 {e.year}
               </Text>
             </Flex>

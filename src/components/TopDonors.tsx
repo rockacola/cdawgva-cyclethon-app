@@ -62,15 +62,15 @@ export function TopDonors() {
   return (
     <Box data-testid="TopDonors">
       {/* ── Page header ───────────────────────────── */}
-      <PageHeader>
+      <PageHeader borderBottomWidth={0}>
         <Flex align="center" gap={3} mb={4}>
           <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="sectionLabel">{t('sectionLabel')}</Text>
+          <Text textStyle="label">{t('sectionLabel')}</Text>
         </Flex>
 
         <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
           {t('headline')}{' '}
-          <Box as="em" color="accent" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="italic">
             {t('headlineAccent')}
           </Box>
         </Text>
@@ -88,7 +88,7 @@ export function TopDonors() {
 
       {/* ── Top-line stats ────────────────────────── */}
       {stats && topDonorAmount && topTxAmount && medianAmount ? (
-        <Box borderBottomWidth="1px" borderColor="border" py={8}>
+        <Box py={8}>
           <Grid
             borderColor="border"
             borderWidth="1px"
@@ -98,7 +98,7 @@ export function TopDonors() {
               <Text textStyle="labelMuted">{t('topDonorTotal')}</Text>
               <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {topDonorAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
                   {topDonorAmount.cents}
                 </Text>
               </Text>
@@ -114,7 +114,7 @@ export function TopDonors() {
               <Text textStyle="labelMuted">{t('biggestSingleGift')}</Text>
               <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {topTxAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
                   {topTxAmount.cents}
                 </Text>
               </Text>
@@ -127,7 +127,7 @@ export function TopDonors() {
               <Text textStyle="labelMuted">{t('medianGift')}</Text>
               <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {medianAmount.whole}
-                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="body">
+                <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
                   {medianAmount.cents}
                 </Text>
               </Text>
@@ -137,7 +137,7 @@ export function TopDonors() {
               <Text textStyle="labelMuted">{t('under25Gifts')}</Text>
               <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
                 {stats.under25Pct}
-                <Text as="span" color="fg.subtle" fontSize="lg" textStyle="body">
+                <Text as="span" color="fg.subtle" fontSize="lg" textStyle="plain">
                   %
                 </Text>
               </Text>
@@ -158,7 +158,7 @@ export function TopDonors() {
         <Box>
           <Flex align="center" gap={3} mb={5}>
             <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text textStyle="sectionLabel">{t('leaderboardByDonor')}</Text>
+            <Text textStyle="label">{t('leaderboardByDonor')}</Text>
           </Flex>
           <DonorLeaderboard donations={donations} />
         </Box>
@@ -166,7 +166,7 @@ export function TopDonors() {
         <Box>
           <Flex align="center" gap={3} mb={5}>
             <Box bg="accent" flexShrink={0} h="1px" w={5} />
-            <Text textStyle="sectionLabel">{t('leaderboardSingleBiggest')}</Text>
+            <Text textStyle="label">{t('leaderboardSingleBiggest')}</Text>
           </Flex>
           <TransactionLeaderboard donations={donations} />
         </Box>

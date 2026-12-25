@@ -94,10 +94,10 @@ export function DayPageContent({ content, day }: Props) {
                 fontWeight={400}
                 letterSpacing="-0.03em"
                 lineHeight="0.9"
-                textStyle="body"
+                textStyle="plain"
               >
                 {startPoint}{' '}
-                <Box as="em" color="accent" fontStyle="italic">
+                <Box as="em" color="accent.fg" fontStyle="italic">
                   →
                 </Box>
                 <br />
@@ -110,7 +110,7 @@ export function DayPageContent({ content, day }: Props) {
                 fontWeight={400}
                 letterSpacing="-0.03em"
                 lineHeight="0.9"
-                textStyle="body"
+                textStyle="plain"
               >
                 {dayLabel}
               </Text>
