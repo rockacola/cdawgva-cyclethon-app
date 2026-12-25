@@ -185,3 +185,43 @@ test('countBySeverity tallies findings', () => {
   ]);
   assert.deepEqual(counts, { error: 1, info: 0, warn: 2 });
 });
+
+test('auditJourney flags a km/h value stored as m/s and a day copied from the one before', () => {
+  const base = { destination: 'A', mapEmbedUrl: 'https://example.com/map' };
+  const findings = auditJourney([
+    { ...base, dayKey: 'day-1', distanceKm: 70, windSpeedMs: 4.97 },
+    { ...base, dayKey: 'day-2', distanceKm: 80, windSpeedMs: 26.91 },
+    {
+      ...base,
+      amountRaised: 57059,
+      caloriesBurnt: 4166,
+      dayKey: 'day-3',
+      distanceKm: 88,
+      windSpeedMs: 3.56,
+    },
+    {
+      ...base,
+      amountRaised: 57059,
+      caloriesBurnt: 4166,
+      dayKey: 'day-4',
+      distanceKm: 88,
+      windSpeedMs: 3.56,
+    },
+    {
+      ...base,
+      amountRaised: 57059,
+      caloriesBurnt: 5000,
+      dayKey: 'day-5',
+      distanceKm: 90,
+      windSpeedMs: 3.56,
+    },
+  ]);
+  const messages = findings.map((f) => `${f.where}: ${f.message}`);
+
+  assert.ok(messages.some((m) => m.startsWith('day-2: wind speed 26.91 m/s is 96.9 km/h')));
+  assert.equal(messages.filter((m) => m.includes('wind speed')).length, 1);
+  assert.ok(messages.some((m) => m.startsWith('day-4: 4 stat fields identical to day-3')));
+  // Day 5 shares only amount and wind with day 4, two fields, so it is not flagged.
+  assert.equal(messages.filter((m) => m.startsWith('day-5:') && m.includes('identical')).length, 0);
+  assert.equal(messages.filter((m) => m.includes('likely copied')).length, 1);
+});

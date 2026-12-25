@@ -5,6 +5,9 @@ import type { Finding } from './types.ts';
 // Structural subset of DayEntry (src/lib/journey.ts) so this file takes plain
 // data and needs no value imports from the app.
 export interface AuditDay {
+  amountRaised?: number;
+  avgTempCelsius?: number;
+  caloriesBurnt?: number;
   dayKey: string;
   destination: string;
   destinationJa?: string;
@@ -14,8 +17,27 @@ export interface AuditDay {
   mapLocations?: { id: string; title: string; titleJa?: string }[];
   startPoint?: string;
   startPointJa?: string;
+  timeCycling?: number;
+  windSpeedMs?: number;
   donationWars?: { title: string; titleJa?: string }[];
 }
+
+// A wind speed above this, in metres per second, is about 72 km/h: a storm.
+// The infographics give km/h, so a larger number is most likely a km/h value
+// entered into the m/s field (the day page multiplies by 3.6).
+export const MAX_PLAUSIBLE_WIND_MS = 20;
+
+// Stat fields compared between consecutive days to spot a copied day. Three or
+// more equal values in a row is not chance.
+const STAT_FIELDS = [
+  'amountRaised',
+  'avgTempCelsius',
+  'caloriesBurnt',
+  'distanceKm',
+  'timeCycling',
+  'windSpeedMs',
+] as const;
+export const MIN_IDENTICAL_STAT_FIELDS = 3;
 
 function checkJa(
   findings: Finding[],
@@ -45,7 +67,7 @@ export function auditJourney(days: AuditDay[]): Finding[] {
   const seenDayKeys = new Set<string>();
   const seenLocationIds = new Set<string>();
 
-  for (const day of days) {
+  days.forEach((day, index) => {
     const where = day.dayKey;
     if (seenDayKeys.has(day.dayKey)) {
       findings.push(finding('journey', 'error', where, 'duplicate dayKey'));
@@ -78,7 +100,35 @@ export function auditJourney(days: AuditDay[]): Finding[] {
     for (const war of day.donationWars ?? []) {
       checkJa(findings, `${where} / donation war`, `war "${war.title}"`, war.title, war.titleJa);
     }
-  }
+
+    if (day.windSpeedMs !== undefined && day.windSpeedMs > MAX_PLAUSIBLE_WIND_MS) {
+      findings.push(
+        finding(
+          'journey',
+          'warn',
+          where,
+          `wind speed ${day.windSpeedMs} m/s is ${(day.windSpeedMs * 3.6).toFixed(1)} km/h, likely a km/h value stored as m/s`
+        )
+      );
+    }
+
+    const previous = days[index - 1];
+    if (previous) {
+      const same = STAT_FIELDS.filter(
+        (field) => day[field] !== undefined && day[field] === previous[field]
+      );
+      if (same.length >= MIN_IDENTICAL_STAT_FIELDS) {
+        findings.push(
+          finding(
+            'journey',
+            'warn',
+            where,
+            `${same.length} stat fields identical to ${previous.dayKey} (${same.join(', ')}), likely copied`
+          )
+        );
+      }
+    }
+  });
 
   return findings;
 }
