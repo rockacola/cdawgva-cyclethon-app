@@ -380,7 +380,7 @@ export const journeyData: DayEntry[] = [
     startPointJa: '深浦駅',
     timeCycling: 356,
     twitchUrl: 'https://www.twitch.tv/videos/2742572727',
-    windSpeedMs: 17.9,
+    windSpeedMs: 4.97,
     youtubeUrl: 'https://www.youtube.com/watch?v=HPX5H9F4yug',
   },
   {
@@ -957,7 +957,7 @@ export const journeyData: DayEntry[] = [
     timeCycling: 236,
     totalAmountRaised: 656788,
     twitchUrl: 'https://www.twitch.tv/videos/2747485321',
-    windSpeedMs: 8.23,
+    windSpeedMs: 2.29,
     youtubeUrl: 'https://www.youtube.com/watch?v=7kAU6EXNeAg',
   },
   {
@@ -1186,7 +1186,7 @@ export const journeyData: DayEntry[] = [
     timeCycling: 286,
     totalAmountRaised: 900895,
     twitchUrl: 'https://www.twitch.tv/videos/2749841678',
-    windSpeedMs: 9.97,
+    windSpeedMs: 2.77,
     youtubeUrl: 'https://www.youtube.com/watch?v=EcB5H9ACGFU',
   },
   {
@@ -1258,7 +1258,7 @@ export const journeyData: DayEntry[] = [
     timeCycling: 276,
     totalAmountRaised: 1053888,
     twitchUrl: 'https://www.twitch.tv/videos/2750667695',
-    windSpeedMs: 5.59,
+    windSpeedMs: 1.55,
     youtubeUrl: 'https://www.youtube.com/watch?v=0KGrh8bGrQE',
   },
   {
@@ -1337,7 +1337,7 @@ export const journeyData: DayEntry[] = [
     timeCycling: 197,
     totalAmountRaised: 1457580,
     twitchUrl: 'https://www.twitch.tv/videos/2751518392',
-    windSpeedMs: 7.4,
+    windSpeedMs: 2.06,
     youtubeUrl: 'https://www.youtube.com/watch?v=sOC7bxi8W_Q',
   },
 ];

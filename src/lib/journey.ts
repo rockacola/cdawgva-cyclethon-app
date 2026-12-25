@@ -59,6 +59,8 @@ export interface DayEntry {
   caloriesBurnt?: number;
   distanceKm?: number;
   timeCycling?: number;
+  // Metres per second. The infographics give km/h, so divide by 3.6 before
+  // entering a value here: the day page multiplies by 3.6 to show km/h.
   windSpeedMs?: number;
 
   // map
