@@ -10,7 +10,7 @@
     "lint:fix": "eslint src --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/lib/audit/*.test.ts\"",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/lib/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "typecheck:cy": "tsc --noEmit --project cypress/tsconfig.json",
     "check": "npm run format && npm run lint:fix && npm run typecheck && npm run typecheck:cy && npm run test",

@@ -388,4 +388,12 @@
     "placeholderNote": "このトップページは仮のものです。下から開催回をお選びください。",
     "title": "CDawgVA Cyclethon"
   }
+  },
+  "legacyEdition": {
+    "abroadInJapanVideoLink": "Abroad in Japanによる総集編動画",
+    "datesPlaceholder": "開催日は確認中です",
+    "metaDays": "{dayCount}日間",
+    "placeholderText": "準備中です。",
+    "recapVideoLink": "ConnorDawgによる総集編動画",
+    "vodPlaylistLink": "配信アーカイブ（YouTubeプレイリスト）"
 }

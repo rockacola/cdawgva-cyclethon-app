@@ -381,14 +381,20 @@
   },
   "legacyEdition": {
     "chartHeading": "Daily total",
+    "abroadInJapanVideoLink": "Recap video by Abroad in Japan",
     "goalHeading": "Goal",
+    "datesPlaceholder": "event dates to be confirmed",
     "highlightsHeading": "Highlights",
     "newsHeading": "News coverage",
+    "metaDays": "{dayCount} days",
     "photosHeading": "Photos",
     "raisedHeading": "Raised",
+    "placeholderText": "Coming soon.",
     "recapVideoHeading": "Recap video",
     "routeMapHeading": "Route",
-    "title": "Cyclethon {editionNumber}, {year}"
+    "recapVideoLink": "Recap video by ConnorDawg",
+    "title": "Cyclethon {editionNumber}, {year}",
+    "vodPlaylistLink": "Full stream VODs (YouTube playlist)"
   },
   "landing": {
     "editionMeta": "{year}, {dayCount} days",
