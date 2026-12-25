@@ -10,41 +10,38 @@ Fan-made donation tracker for CDawgVA Cyclethon — a charity cycling event that
 
 Every route's real implementation lives under `/${year}/...`. The unprefixed paths below are thin redirects to whichever year `editions.ts` marks `isLive` — they exist so `/journey`, `/donations/live`, etc. keep working as stable, year-independent links, but they hold no content of their own.
 
-| Route                      | Component                                  | Notes                                                               |
-| -------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
-| `/`                        | `src/app/(site)/page.tsx`                  | Landing page (placeholder), lists every edition                     |
-| `/en`                      | `src/app/en/page.tsx`                      | Redirects to `/${year}/en`                                          |
-| `/ja`                      | `src/app/ja/page.tsx`                      | Redirects to `/${year}/ja`                                          |
-| `/about`                   | `src/app/(site)/about/page.tsx`            | About this site (site-level, not part of any edition)               |
-| `/about-cyclethon`         | `src/app/(site)/about-cyclethon/page.tsx`  | About the Cyclethon series (site-level)                             |
-| `/donations`               | `src/app/donations/page.tsx`               | Redirects to `/${year}/donations/search`                            |
-| `/donations/live`          | `src/app/donations/live/page.tsx`          | Redirects to `/${year}/donations/live`                              |
-| `/donations/search`        | `src/app/donations/search/page.tsx`        | Redirects to `/${year}/donations/search`                            |
-| `/donations/top`           | `src/app/donations/top/page.tsx`           | Redirects to `/${year}/donations/top`                               |
-| `/journey`                 | `src/app/journey/page.tsx`                 | Redirects to `/${year}/journey`                                     |
-| `/journey/[day]`           | `src/app/journey/[day]/page.tsx`           | Redirects to `/${year}/journey/[day]`                               |
-| `/finish-line`             | `src/app/finish-line/page.tsx`             | Redirects to `/${year}/finish-line`                                 |
-| `/stats/donation-war`      | `src/app/stats/donation-war/page.tsx`      | Redirects to `/${year}/stats/donation-war`, preserving query params |
-| `/data`                    | `src/app/data/page.tsx`                    | Content view with inline gap flags, unstyled, `noindex` (ADR 0002)  |
-| `/data/health`             | `src/app/data/health/page.tsx`             | Coverage, R2 freshness, findings, sitemap, unstyled, `noindex`      |
-| `/2022`                    | `src/app/2022/page.tsx`                    | Cyclethon 1 (2022) legacy-stats 1-pager                             |
-| `/2023`                    | `src/app/2023/page.tsx`                    | Cyclethon 2 (2023) legacy-stats 1-pager                             |
-| `/2024`                    | `src/app/2024/page.tsx`                    | Cyclethon 3 (2024) legacy-stats 1-pager                             |
-| `/2025`                    | `src/app/2025/page.tsx`                    | Cyclethon 4 (2025) legacy-stats 1-pager                             |
-| `/2026`                    | `src/app/2026/page.tsx`                    | Homepage — hero, cause, body sections                               |
-| `/2026/ja`, `/2026/en`     | `src/app/2026/{ja,en}/page.tsx`            | Locale entry points                                                 |
-| `/2026/about`              | `src/app/2026/about/page.tsx`              | Redirects to `/about`                                               |
-| `/2026/about-cyclethon`    | `src/app/2026/about-cyclethon/page.tsx`    | Redirects to `/about-cyclethon`                                     |
-| `/2026/finish-line`        | `src/app/2026/finish-line/page.tsx`        | Post-event finish line page                                         |
-| `/2026/donations`          | `src/app/2026/donations/page.tsx`          | Redirects to `/2026/donations/search`                               |
-| `/2026/donations/live`     | `src/app/2026/donations/live/page.tsx`     | Real-time live donation feed                                        |
-| `/2026/donations/search`   | `src/app/2026/donations/search/page.tsx`   | Donation search                                                     |
-| `/2026/donations/top`      | `src/app/2026/donations/top/page.tsx`      | Top donors leaderboard                                              |
-| `/2026/journey`            | `src/app/2026/journey/page.tsx`            | Journey overview with layout wrapper                                |
-| `/2026/journey/[day]`      | `src/app/2026/journey/[day]/page.tsx`      | Per-day log: map, stats, donations, guests                          |
-| `/2026/stats/donation-war` | `src/app/2026/stats/donation-war/page.tsx` | Donation war stats with layout wrapper                              |
-| `/api/donations/stream`    | `src/app/api/donations/stream/route.ts`    | Server-Sent Events stream for live donations                        |
-| `/api/webhooks/tiltify`    | `src/app/api/webhooks/tiltify/route.ts`    | Tiltify webhook receiver                                            |
+| Route                    | Component                                 | Notes                                                                                                                                 |
+| ------------------------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                      | `src/app/(site)/page.tsx`                 | Landing page (placeholder), lists every edition                                                                                       |
+| `/en`                    | `src/app/en/page.tsx`                     | Redirects to `/${year}/en`                                                                                                            |
+| `/ja`                    | `src/app/ja/page.tsx`                     | Redirects to `/${year}/ja`                                                                                                            |
+| `/about`                 | `src/app/about/page.tsx`                  | Redirects to `/about-site`                                                                                                            |
+| `/about-site`            | `src/app/(site)/about-site/page.tsx`      | About this site (site-level, not part of any edition)                                                                                 |
+| `/about-cyclethon`       | `src/app/(site)/about-cyclethon/page.tsx` | About the Cyclethon series (site-level)                                                                                               |
+| `/donations`             | `src/app/donations/page.tsx`              | Redirects to `/${year}/donations/search`                                                                                              |
+| `/donations/live`        | `src/app/donations/live/page.tsx`         | Redirects to `/${year}/donations/search` (the live page was removed)                                                                  |
+| `/donations/search`      | `src/app/donations/search/page.tsx`       | Redirects to `/${year}/donations/search`                                                                                              |
+| `/donations/top`         | `src/app/donations/top/page.tsx`          | Redirects to `/${year}/donations/top`                                                                                                 |
+| `/journey`               | `src/app/journey/page.tsx`                | Redirects to `/${year}/journey`                                                                                                       |
+| `/journey/[day]`         | `src/app/journey/[day]/page.tsx`          | Redirects to `/${year}/journey/[day]`                                                                                                 |
+| `/finish-line`           | `src/app/finish-line/page.tsx`            | Redirects to `/${year}/finish-line`                                                                                                   |
+| `/2022`                  | `src/app/2022/page.tsx`                   | Cyclethon 1 (2022) legacy-stats 1-pager                                                                                               |
+| `/2023`                  | `src/app/2023/page.tsx`                   | Cyclethon 2 (2023) legacy-stats 1-pager                                                                                               |
+| `/2024`                  | `src/app/2024/page.tsx`                   | Cyclethon 3 (2024) legacy-stats 1-pager                                                                                               |
+| `/2025`                  | `src/app/2025/page.tsx`                   | Cyclethon 4 (2025) legacy-stats 1-pager                                                                                               |
+| `/2026`                  | `src/app/2026/page.tsx`                   | Homepage — hero, cause, body sections                                                                                                 |
+| `/2026/ja`, `/2026/en`   | `src/app/2026/{ja,en}/page.tsx`           | Locale entry points                                                                                                                   |
+| `/2026/about`            | `src/app/2026/about/page.tsx`             | Redirects to `/about-site`                                                                                                            |
+| `/2026/about-cyclethon`  | `src/app/2026/about-cyclethon/page.tsx`   | Redirects to `/about-cyclethon`                                                                                                       |
+| `/2026/finish-line`      | `src/app/2026/finish-line/page.tsx`       | Post-event finish line page                                                                                                           |
+| `/2026/donations`        | `src/app/2026/donations/page.tsx`         | Redirects to `/2026/donations/search`                                                                                                 |
+| `/2026/donations/live`   | `src/app/2026/donations/live/page.tsx`    | Redirects to `/2026/donations/search`. The live feed page was removed after the event, its components are kept for a future live page |
+| `/2026/donations/search` | `src/app/2026/donations/search/page.tsx`  | Donation search                                                                                                                       |
+| `/2026/donations/top`    | `src/app/2026/donations/top/page.tsx`     | Top donors leaderboard                                                                                                                |
+| `/2026/journey`          | `src/app/2026/journey/page.tsx`           | Journey overview with layout wrapper                                                                                                  |
+| `/2026/journey/[day]`    | `src/app/2026/journey/[day]/page.tsx`     | Per-day log: map, stats, donations, guests                                                                                            |
+| `/api/donations/stream`  | `src/app/api/donations/stream/route.ts`   | Server-Sent Events stream for live donations                                                                                          |
+| `/api/webhooks/tiltify`  | `src/app/api/webhooks/tiltify/route.ts`   | Tiltify webhook receiver                                                                                                              |
 
 Right now `/2026/...` fetches the same live R2/Tiltify data as any current year's pages would — nothing is frozen yet. When 2026's campaign ends (see `docs/adr/0001-year-scoped-editions.md`, Phase 3), its data-fetching switches to a frozen snapshot and `isLive` flips to `false`; only then does `/2026/...` become a true archive, and a future year (e.g. 2027) takes over the unprefixed redirects.
 
@@ -71,7 +68,7 @@ Right now `/2026/...` fetches the same live R2/Tiltify data as any current year'
 
 ## Data audit
 
-`src/lib/audit/` holds pure TypeScript checks over the app's data: EN/JA message parity (`translation.ts`), journey translation and structure (`journey.ts`), registry and R2 stats consistency (`registry.ts`), and the coverage matrix of editions by content slot (`coverage.ts`). Each returns findings (`{ area, severity, where, message }`) and takes plain data, with no React and no value imports from the rest of the app, so `npm run test` runs them under `node:test` without a bundler. `/data` shows the compiled-in content itself (journey days, edition content, all EN/JA strings) with each item's gaps flagged beside it, and `/data/health` shows the coverage matrix, R2 freshness, all findings and the sitemap. Both are unstyled, `noindex`, and aggregates only. `collect.ts` is the server-side glue that feeds them. See `docs/adr/0002-data-audit-and-data-pages.md`.
+`src/lib/audit/` holds pure TypeScript checks over the app's data: EN/JA message parity (`translation.ts`), journey translation and structure (`journey.ts`), registry and R2 stats consistency (`registry.ts`), and the coverage matrix of editions by content slot (`coverage.ts`). Each returns findings (`{ area, severity, where, message }`) and takes plain data, with no React and no value imports from the rest of the app, so `npm run test` runs them under `node:test` without a bundler. Nothing renders them at the moment: the `/data` pages that did were removed on 2026-12-25 while the approach is rethought, see `docs/adr/0002-data-audit-and-data-pages.md`.
 
 ---
 

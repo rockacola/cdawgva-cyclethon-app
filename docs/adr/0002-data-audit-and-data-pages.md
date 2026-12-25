@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted, then partly superseded on 2026-12-25: the `/data` pages were removed while the approach is rethought. The audit layer and its tests remain. See the last addendum.
 
 ## Context
 
@@ -69,3 +69,4 @@ Constraints:
 - **`daily_totals` is not one row per event day.** It has one row per day that had donations, and donations continue for months after an event (2022 has 23 rows spanning 2022-08-28 to 2022-11-05 for an 8-day event). The stats audit therefore does not compare the row count with `dayCount` or flag date gaps. It reports structural problems (empty, duplicate, out of order) and an info line with the span. Per-day snapshot files are expected for each row, not for each event day.
 - **`cyclethonHistory` series are padded with null** to a shared length, so the registry check compares the last day with a value, not the array length.
 - **Readable styling, still plain.** The first build was unstyled HTML and too hard to read. `/data` now has a scoped CSS module (width limit, zebra rows, sticky nav, flag badges, tinted rows for errors and warnings, dark mode). It is deliberately separate from Chakra and the app theme.
+- **`/data` pages removed (2026-12-25).** `src/app/data/`, the server-side collector `collect.ts` and the CSS module were deleted. `src/lib/audit/` and its tests stay, with no renderer for now. How content and data health get verified (pages, a command-line check, or a check in CI) is to be decided, possibly together with the 2027 `/live` and `/mission-control` pages. The decisions above about privacy (aggregates only, no donor rows) still apply to whatever replaces them.
