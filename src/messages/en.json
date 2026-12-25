@@ -45,6 +45,8 @@
   },
   "donationChart": {
     "daily": "Daily",
+    "postEvent": "Post-event",
+    "preEvent": "Pre-event",
     "total": "Total"
   },
   "donationFeed": {
@@ -170,34 +172,27 @@
     "topDonors": "Top Donors"
   },
   "home": {
-    "15days": "15 Days",
-    "again": "Again.",
-    "complete": "Complete",
     "eventDates": "Apr 5 – Apr 19, 2026",
     "eventRoute": "Cape Oma → Osaka",
+    "headlineLine1": "CDawgVA cycled",
+    "headlineLine2": "across Japan",
+    "headlineLine3": "for charity.",
     "heroDescription": "Riders, van gang, guest cyclists, support crew, and a whole community behind them. Everyone's here to raise money for the Immune Deficiency Foundation. Every year it gets a little bigger. And we keep watching.",
-    "japanYear": "Japan · 2026",
     "journeyDescription": "The route is mapped. The rest is up to all of us. 15 days of ground to cover, milestones to hit, and targets to reach. One day at a time.",
     "journeySectionLabel": "The Journey",
-    "onTheRoad": "On the road",
     "roleCohost": "Co-host · Cyclist",
     "roleGuestCyclist": "Guest cyclist",
     "roleHost": "Host · Cyclist",
     "roleVanGang": "Van gang",
     "roleVirtualCohost": "Virtual co-host",
     "sectionCastIndex": "The cast",
-    "sectionCastTitle": "The people behind the ride.",
     "sectionCauseIndex": "The cause",
-    "sectionCauseTitle": "Why this ride.",
     "sectionDonationsIndex": "Donations",
-    "sectionDonationsTitle": "Every dollar tells a story.",
     "sectionJourneyIndex": "Journey",
-    "sectionJourneyTitle": "15 days, one growing total.",
     "statsDays": "Days",
     "statsDonations": "Donations",
     "statsDonors": "Donors",
     "statsDistance": "Distance",
-    "theyreBack": "They're back",
     "whoComingLabel": "Who's Coming"
   },
   "homeCause": {

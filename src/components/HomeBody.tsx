@@ -17,23 +17,19 @@ export function HomeBody({ donations }: HomeBodyProps) {
 
   return (
     <>
-      <LedgerSection index={t('sectionJourneyIndex')} title={t('sectionJourneyTitle')}>
+      <LedgerSection index={t('sectionJourneyIndex')}>
         <DailyDonationsChart />
       </LedgerSection>
 
-      <LedgerSection index={t('sectionCauseIndex')} title={t('sectionCauseTitle')}>
+      <LedgerSection index={t('sectionCauseIndex')}>
         <HomeCause />
       </LedgerSection>
 
-      <LedgerSection index={t('sectionCastIndex')} title={t('sectionCastTitle')}>
+      <LedgerSection index={t('sectionCastIndex')}>
         <WhoComing />
       </LedgerSection>
 
-      <LedgerSection
-        borderBottom={false}
-        index={t('sectionDonationsIndex')}
-        title={t('sectionDonationsTitle')}
-      >
+      <LedgerSection borderBottom={false} index={t('sectionDonationsIndex')}>
         <LatestDonations donations={donations} />
       </LedgerSection>
     </>

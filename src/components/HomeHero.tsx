@@ -1,6 +1,6 @@
 'use client';
 
-import { Badge, Box, Grid, HStack, Heading, Stack, Text } from '@chakra-ui/react';
+import { Box, Grid, HStack, Heading, Stack, Text } from '@chakra-ui/react';
 import Image from 'next/image';
 
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
@@ -54,7 +54,7 @@ export function HomeHero({ stats }: HomeHeroProps) {
         w="100%"
       >
         <Image
-          alt="Cyclethon — on the road again"
+          alt="CDawgVA cycling through Japan during Cyclethon 5"
           fill
           priority
           src="/images/2026/cyclethon-4-1.jpg"
@@ -67,47 +67,6 @@ export function HomeHero({ stats }: HomeHeroProps) {
       </Box>
 
       <Stack gap={{ base: 5, md: 6 }} maxW="3xl">
-        {/* Edition chips */}
-        <HStack flexWrap="wrap" gap={2}>
-          <Badge
-            borderRadius="full"
-            fontFamily="mono"
-            fontSize="sm"
-            letterSpacing="widest"
-            px={2.5}
-            py={1}
-            textTransform="uppercase"
-            variant="outline"
-          >
-            {t('15days')}
-          </Badge>
-          <Badge
-            borderRadius="full"
-            fontFamily="mono"
-            fontSize="sm"
-            letterSpacing="widest"
-            px={2.5}
-            py={1}
-            textTransform="uppercase"
-            variant="outline"
-          >
-            {t('japanYear')}
-          </Badge>
-          <Badge
-            borderRadius="full"
-            color="accent"
-            fontFamily="mono"
-            fontSize="sm"
-            letterSpacing="widest"
-            px={2.5}
-            py={1}
-            textTransform="uppercase"
-            variant="outline"
-          >
-            {t('complete')}
-          </Badge>
-        </HStack>
-
         {/* Editorial headline */}
         <Heading
           as="h1"
@@ -117,12 +76,12 @@ export function HomeHero({ stats }: HomeHeroProps) {
           letterSpacing="-0.03em"
           lineHeight={0.95}
         >
-          {t('theyreBack')}
+          {t('headlineLine1')}
           <br />
-          {t('onTheRoad')}
+          {t('headlineLine2')}
           <br />
           <Box as="em" color="accent" fontStyle="italic">
-            {t('again')}.
+            {t('headlineLine3')}
           </Box>
         </Heading>
 

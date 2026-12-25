@@ -45,6 +45,8 @@
   },
   "donationChart": {
     "daily": "日毎",
+    "postEvent": "開催後",
+    "preEvent": "開催前",
     "total": "合計"
   },
   "donationFeed": {
@@ -170,34 +172,27 @@
     "topDonors": "トップドナー"
   },
   "home": {
-    "15days": "15日間",
-    "again": "走り出す。",
-    "complete": "完走",
     "eventDates": "2026年4月5日〜4月19日",
     "eventRoute": "青森県・大間 → 大阪",
+    "headlineLine1": "CDawgVAが日本を",
+    "headlineLine2": "自転車で走った",
+    "headlineLine3": "チャリティライド。",
     "heroDescription": "ライダー、バンクルー、ゲストサイクリスト、サポートクルー、そしてその後ろには大きなコミュニティ。みんなが免疫不全財団のために集まり、走っています。年々、その輪は少しずつ大きくなっていく。そして私たちは、それを見守り続けています。",
-    "japanYear": "日本・2026年",
     "journeyDescription": "ルートはすでに設計されている。あとは私たち次第だ。15日間で走る距離、達成すべきマイルストーン、そして打ち破るべき目標。一日ずつ進んでいく。",
     "journeySectionLabel": "ジャーニー",
-    "onTheRoad": "この道へ",
     "roleCohost": "共同ホスト・サイクリスト",
     "roleGuestCyclist": "ゲストサイクリスト",
     "roleHost": "ホスト・サイクリスト",
     "roleVanGang": "バンチーム",
     "roleVirtualCohost": "バーチャル共同ホスト",
     "sectionCastIndex": "キャスト",
-    "sectionCastTitle": "この旅を支える人たち",
     "sectionCauseIndex": "目的",
-    "sectionCauseTitle": "なぜ走るのか",
     "sectionDonationsIndex": "寄付",
-    "sectionDonationsTitle": "一人ひとりの寄付に、物語がある",
     "sectionJourneyIndex": "記録",
-    "sectionJourneyTitle": "15日間、積み重なるひとつの想い。",
     "statsDays": "日間",
     "statsDonations": "寄付額",
     "statsDonors": "ドナー",
     "statsDistance": "距離",
-    "theyreBack": "また今年も",
     "whoComingLabel": "参加メンバー"
   },
   "homeCause": {

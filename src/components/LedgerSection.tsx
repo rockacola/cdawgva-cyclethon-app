@@ -7,7 +7,8 @@ interface LedgerSectionProps {
   borderBottom?: boolean;
   children: ReactNode;
   index: string;
-  title: string;
+  // Optional: a section can be just the label in the side column.
+  title?: string;
 }
 
 export function LedgerSection({ borderBottom = true, children, index, title }: LedgerSectionProps) {
@@ -22,21 +23,23 @@ export function LedgerSection({ borderBottom = true, children, index, title }: L
               fontFamily="mono"
               fontSize="sm"
               letterSpacing="widest"
-              mb={3}
+              mb={title ? 3 : 0}
               textTransform="uppercase"
             >
               § {index}
             </Text>
-            <Heading
-              as="h2"
-              fontFamily="heading"
-              fontSize="xl"
-              fontWeight={400}
-              letterSpacing="-0.02em"
-              lineHeight={1.2}
-            >
-              {title}
-            </Heading>
+            {title ? (
+              <Heading
+                as="h2"
+                fontFamily="heading"
+                fontSize="xl"
+                fontWeight={400}
+                letterSpacing="-0.02em"
+                lineHeight={1.2}
+              >
+                {title}
+              </Heading>
+            ) : null}
           </Box>
         </Box>
 
@@ -47,20 +50,22 @@ export function LedgerSection({ borderBottom = true, children, index, title }: L
             fontFamily="mono"
             fontSize="sm"
             letterSpacing="widest"
-            mb={1}
+            mb={title ? 1 : 0}
             textTransform="uppercase"
           >
             § {index}
           </Text>
-          <Heading
-            as="h2"
-            fontFamily="heading"
-            fontSize="xl"
-            fontWeight={400}
-            letterSpacing="-0.02em"
-          >
-            {title}
-          </Heading>
+          {title ? (
+            <Heading
+              as="h2"
+              fontFamily="heading"
+              fontSize="xl"
+              fontWeight={400}
+              letterSpacing="-0.02em"
+            >
+              {title}
+            </Heading>
+          ) : null}
         </Box>
 
         {/* Content column */}

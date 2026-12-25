@@ -153,6 +153,7 @@ src/
     editions.ts                 # Registry of Cyclethon years, live flag, structure/theme axes
     editionContent.ts           # Optional dates, videos, route map, news, highlights and photos per legacy year, plus the SHOW_PLACEHOLDERS switch
     editionDates.ts             # Formats an edition's event dates (tested)
+    dailyDonationsChartData.ts  # Builds the pre-event, per-day and post-event bars for the donations chart (tested)
     audit/                      # Pure data audit checks and coverage matrix, with node:test tests (ADR 0002)
     theme.ts
     journey-data.ts             # Static per-day journey data
