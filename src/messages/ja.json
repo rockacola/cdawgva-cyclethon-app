@@ -391,10 +391,19 @@
   },
   "legacyEdition": {
     "abroadInJapanVideoLink": "Abroad in Japanによる総集編動画",
+    "chartHeading": "日ごとの累計",
     "datesPlaceholder": "開催日は確認中です",
+    "goalHeading": "目標",
+    "highlightsHeading": "ハイライト",
     "metaDays": "{dayCount}日間",
+    "newsHeading": "ニュース報道",
+    "photosHeading": "写真",
     "placeholderText": "準備中です。",
+    "raisedHeading": "寄付額",
+    "recapVideoHeading": "総集編動画",
     "recapVideoLink": "ConnorDawgによる総集編動画",
+    "routeMapHeading": "ルート",
+    "title": "Cyclethon {editionNumber}（{year}年）",
     "vodPlaylistLink": "配信アーカイブ（YouTubeプレイリスト）"
   }
 }
