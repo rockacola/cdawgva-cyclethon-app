@@ -21,6 +21,7 @@ export function EditionSubNav() {
     { exact: false, href: `${base}/donations/search`, label: t('searchDonations') },
     { exact: false, href: `${base}/donations/top`, label: t('topDonors') },
     { exact: false, href: `${base}/journey`, label: t('journey') },
+    { exact: false, href: `${base}/finish-line`, label: t('finishLine') },
   ];
 
   return (
