@@ -25,7 +25,7 @@ const SOURCES: Source[] = [
   },
   {
     detailKey: 'sourceRedditDetail',
-    href: 'https://www.reddit.com/r/CDawgVA/',
+    href: 'https://old.reddit.com/r/CDawgVA/',
     icon: <MessageSquare size={14} />,
     linkKey: 'sourceRedditLink',
     nameKey: 'sourceRedditName',
