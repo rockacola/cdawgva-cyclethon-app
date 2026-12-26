@@ -33,5 +33,27 @@ A hybrid: adopt the reference's shapes, type behaviour and spacing, keep a warm 
 - **Contrast:** every text and graphic pair used by the tokens passes WCAG AA in both modes (the lowest text pair is `fg.subtle` on `bg.muted`, 4.67 light and 4.76 dark). The previous orange as text on white was 4.24, which is why `accent.fg` exists.
 - **Names, not inline props:** components use `textStyle`, `layerStyle` and radius tokens. Chakra ships its own `label` text style, so `label` is redefined deliberately, and its own focus ring, which the global focus rule overrides with `!important`.
 - **Layout:** pages are stacks of full-width `Section` and `PageHeader` bands that bring their own 1072px container. The journey pages keep a sidebar column and use plain blocks instead of bands.
-- **Deviations from the first plan:** stat values use the `title` size (22px to 32px) instead of `display`, because 48px figures overflow a quarter-width card; Inter has no italic loaded, so italics were removed; the footer has a top border so it does not merge with a subtle band above it.
+- **Deviations from the first plan:** stat values use the `headingTight` face at 18px to 20px on phones and 32px on desktop instead of `display`, because 48px figures overflow a quarter-width card; Inter has no italic loaded, so italics were removed; the footer has a top border so it does not merge with a subtle band above it.
 - **Motion (phase E):** the stats count up once, the donation bars and line draw in over 0.7s, and video cards lift 2px on hover. All of it stops under reduced motion. The `cardInteractive` layer style and the button `accent` variant stay unused.
+
+## Colour pass
+
+The first palette was muted: colour appeared only as small orange text and chart bars. The reference site is neutral too, and gets its colour from illustrations, which cannot be copied. The principle taken from it is a few flat, saturated colours with pale partners, used as areas next to warm neutrals. Each colour has one job:
+
+- **Blue is information.** Stat cards (`cardTint`, `tint.card`), chart panels, key-fact cards and the pale header band on pages that have no blue cards. Light `#e8f1f8`, dark `#16293a`.
+- **Peach is things you can act on.** The active nav pill, the sub nav track, chips, `subtle` buttons and link cards (`cardAction`). `tint.peach` and `tint.peachStrong` for hover. Light `#ffe9df` and `#ffd9c7`. Dark is a warm taupe (`#3a2b24`, `#4d392f`) because a dark orange tint read as muddy brown.
+- **Navy is the cause.** The `band` token, close to the Tiltify blue (`#08395c` light, `#0f3a5c` dark), for the cause and charity bands, with `band.contrast` text. The earlier orange band was too bright and too red.
+- **Orange stays the accent:** links, labels, large amounts and chart bars. Earlier editions in the editions chart use `chart.barPast`, a muted blue, next to the current edition in orange.
+- **Grey is for plain surfaces only.**
+- **One blue mass per screen.** A page with blue stat cards keeps a plain header, a page without them gets the blue header band.
+
+Contrast was computed for every new pair. Body text on the tints is 8.06:1 or better. The lowest text pair is `fg.subtle` on `tint.card`, 4.63:1 light and 4.57:1 dark. White on the navy band is 12.0:1.
+
+Findings that apply to later work:
+
+- **A text style's own colour and size win over the same prop on the element.** `textStyle="caption"` with `color="white"` rendered grey, and `fontSize` next to `textStyle="title"` was ignored. For a coloured text use `captionPlain`, `bodyPlain` or `labelPlain` (the same styles without a colour). To size a heading use `headingTight`, which has no size.
+- **A layer style's background and padding win over props too.** A different card needs its own layer style (`cardTint`, `cardAction`), not a `bg` prop.
+- **`1fr` grid columns grow with their content.** Use `minmax(0, 1fr)`. Stat grids and the leaderboards overflowed their container by 6 to 9px on phones until they did.
+- **Hydration:** the colour mode provider wraps the Chakra provider (the other order made the server and client disagree about the theme script), and `body` suppresses hydration warnings because browser extensions add attributes to it. `themeColor` is in the `viewport` export, not `metadata`.
+
+Checked in the browser: light and dark on every page that changed, and 390px wide in English and Japanese on nine routes (no overflow, no clipped text). Not checked: the dark mode of `/2026/journey` and the 2022 to 2025 pages, which use the same tokens.
