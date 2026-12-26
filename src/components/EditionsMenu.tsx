@@ -21,6 +21,7 @@ export function EditionsMenu() {
   const tl = useTranslations('editions');
   const pathname = usePathname();
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [open, setOpen] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -47,6 +48,8 @@ export function EditionsMenu() {
         if (event.key === 'Escape') {
           setOpen(false);
           setPinned(false);
+          // The focused menu link unmounts with the menu, so hand focus back to the trigger.
+          triggerRef.current?.focus();
         }
       };
       document.addEventListener('pointerdown', onPointerDown);
@@ -108,6 +111,7 @@ export function EditionsMenu() {
         }}
         px="14px"
         py="6px"
+        ref={triggerRef}
         textStyle="ui"
         transition="background-color .2s ease-out, color .2s ease-out"
       >

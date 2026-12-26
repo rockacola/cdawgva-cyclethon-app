@@ -67,10 +67,11 @@ const buttonRecipe = defineRecipe({
 
 const config = defineConfig({
   globalCss: {
+    // !important: Chakra's own link and button styles set a grey focus ring that would win
     '*:focus-visible': {
-      outline: '2px solid',
-      outlineColor: 'accent.fg',
-      outlineOffset: '2px',
+      '--focus-ring-color': 'var(--chakra-colors-accent-fg)',
+      outline: '2px solid var(--chakra-colors-accent-fg) !important',
+      outlineOffset: '2px !important',
     },
   },
   theme: {
@@ -173,13 +174,6 @@ const config = defineConfig({
           lineHeight: '1.1',
         },
       },
-      headingSoft: {
-        value: {
-          fontFamily: 'heading',
-          fontWeight: '500',
-          letterSpacing: '-0.01em',
-        },
-      },
       wordmark: {
         value: {
           fontFamily: 'heading',
@@ -196,6 +190,8 @@ const config = defineConfig({
           fontWeight: '400',
           letterSpacing: '-0.01em',
           lineHeight: '1.55',
+          // Japanese needs more air between lines
+          '[lang="ja"] &': { lineHeight: '1.7' },
         },
       },
       // The body face at the size and colour set on the element
@@ -266,7 +262,6 @@ const config = defineConfig({
         control: { value: '12px' },
         embed: { value: '16px' },
         media: { value: '16px' },
-        panel: { value: '12px' },
         pill: { value: '9999px' },
       },
       fonts: {
