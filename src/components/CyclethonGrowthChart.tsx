@@ -57,10 +57,11 @@ function ChartTooltip({
       style={{
         background: bg,
         border: `1px solid ${borderColor}`,
-        borderRadius: 4,
+        borderRadius: 12,
+        boxShadow: 'var(--chakra-shadows-floating)',
         color: textColor,
         fontSize: 12,
-        padding: '6px 10px',
+        padding: '8px 12px',
       }}
     >
       <div style={{ fontWeight: 600, marginBottom: 4 }}>
@@ -126,7 +127,7 @@ function CustomLegend({
                 width: 16,
               }}
             />
-            <Text color="fg.muted" fontSize="xs">
+            <Text color="fg.muted" textStyle="caption">
               {s.label}
             </Text>
           </HStack>

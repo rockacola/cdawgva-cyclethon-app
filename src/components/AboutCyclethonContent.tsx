@@ -53,20 +53,11 @@ export function AboutCyclethonContent() {
     <Box data-testid="AboutCyclethonContent" display="contents">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
-        <Flex align="center" gap={3}>
-          <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text as="h1" textStyle="label">
-            {t('sectionLabel')}
-          </Text>
-        </Flex>
+        <Text as="h1" textStyle="label">
+          {t('sectionLabel')}
+        </Text>
 
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.55}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('headerDescription')}
         </Text>
 
@@ -88,19 +79,13 @@ export function AboutCyclethonContent() {
         <Grid gap={{ base: 8, md: 16 }} templateColumns={{ base: '1fr', md: '1fr 1fr' }}>
           {/* Quote */}
           <Box>
-            <Text
-              color="fg"
-              fontSize={{ base: 'xl', md: '2xl' }}
-              fontStyle="italic"
-              lineHeight={1.3}
-              textStyle="heading"
-            >
+            <Text color="fg" textStyle="title">
               {t('quote')}
             </Text>
           </Box>
 
           {/* Prose */}
-          <Box color="fg.muted" fontSize="sm" lineHeight={1.7}>
+          <Box textStyle="body">
             <Text mt={0}>{t('intro')}</Text>
             <Text mt={4}>{t('cause')}</Text>
             <Text mt={4}>{t('recognition')}</Text>
@@ -123,20 +108,15 @@ export function AboutCyclethonContent() {
         <Grid gap={{ base: 8, md: 16 }} templateColumns={{ base: '1fr', md: '1fr 1.3fr' }}>
           <Box>
             <SectionLabel>{t('sectionCharity')}</SectionLabel>
-            <Text
-              as="h2"
-              fontSize={{ base: '3xl', md: '4xl' }}
-              fontWeight={400}
-              textStyle="headingTight"
-            >
+            <Text as="h2" textStyle="title">
               {t('charityName')}
             </Text>
-            <Text color="fg.subtle" mt={3} textStyle="labelPlain">
+            <Text mt={3} textStyle="caption">
               {t('charityUrl')}
             </Text>
           </Box>
 
-          <Box color="fg.muted" fontSize="sm" lineHeight={1.7}>
+          <Box textStyle="body">
             <Text>{t('charityBody1')}</Text>
             <Text mt={4}>{t('charityBody2')}</Text>
             <DonateLinkButton mt={5} />

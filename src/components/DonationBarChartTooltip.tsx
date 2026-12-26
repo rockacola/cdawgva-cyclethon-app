@@ -42,10 +42,11 @@ export function DonationBarChartTooltip({
       style={{
         background: bg,
         border: `1px solid ${borderColor}`,
-        borderRadius: 4,
+        borderRadius: 12,
+        boxShadow: 'var(--chakra-shadows-floating)',
         color: textColor,
         fontSize: 12,
-        padding: '6px 10px',
+        padding: '8px 12px',
       }}
     >
       <div style={{ marginBottom: 6, opacity: 0.7 }}>

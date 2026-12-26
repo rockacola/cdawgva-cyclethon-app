@@ -49,15 +49,13 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
           const pct = e.raised / max;
           return (
             <Flex direction="column" h="100%" justify="flex-end" key={e.edition}>
-              <Text fontSize="md" fontVariantNumeric="tabular-nums" mb={2} textStyle="heading">
+              <Text color="fg" fontWeight={600} mb={2} textStyle="numeric">
                 {fmtShort(e.raised, currencyPrefix)}
               </Text>
               <Box
-                bg={isLatest ? 'accent' : 'fg'}
-                borderTopColor="accent"
-                borderTopWidth={isLatest ? '3px' : '0'}
+                bg={isLatest ? 'chart.bar' : 'border.emphasized'}
+                borderTopRadius="badge"
                 minH="4px"
-                opacity={isLatest ? 1 : 0.15}
                 style={{ height: `${pct * 100}%` }}
               />
             </Flex>
@@ -71,18 +69,13 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
           const isLatest = i === editions.length - 1;
           return (
             <Box key={e.edition}>
-              <Text
-                color={isLatest ? 'accent.fg' : 'fg'}
-                fontSize="lg"
-                fontStyle="italic"
-                textStyle="plain"
-              >
+              <Text color={isLatest ? 'accent.fg' : 'fg'} textStyle="heading">
                 Cyclethon {e.edition}
               </Text>
-              <Text color="fg.subtle" mt={0.5} textStyle="labelPlain">
+              <Text mt={0.5} textStyle="caption">
                 {e.year}
               </Text>
-              <Text color="fg.muted" fontSize="xs" lineHeight={1.4} mt={1.5}>
+              <Text mt={1.5} textStyle="caption">
                 {resolvedLocale === 'JA' ? e.routeJa : e.route}
               </Text>
               <Text color="fg.subtle" mt={1} textStyle="caption">
@@ -110,45 +103,30 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
           <Box key={e.edition}>
             {/* Edition meta row */}
             <Flex align="baseline" gap={2} mb={1.5}>
-              <Text
-                color={isLatest ? 'accent.fg' : 'fg'}
-                fontSize="sm"
-                fontStyle="italic"
-                textStyle="plain"
-              >
+              <Text color={isLatest ? 'accent.fg' : 'fg'} textStyle="ui">
                 Cyclethon {e.edition}
               </Text>
-              <Text color="fg.subtle" textStyle="labelPlain">
-                {e.year}
-              </Text>
+              <Text textStyle="caption">{e.year}</Text>
             </Flex>
 
             {/* Horizontal bar + amount */}
             <Flex align="center" gap={3}>
               <Box flex={1} h="28px" position="relative">
                 <Box
-                  bg={isLatest ? 'accent' : 'fg'}
-                  borderRightColor="accent"
-                  borderRightWidth={isLatest ? '3px' : '0'}
+                  bg={isLatest ? 'chart.bar' : 'border.emphasized'}
+                  borderRightRadius="badge"
                   h="100%"
                   minW="4px"
-                  opacity={isLatest ? 1 : 0.15}
                   style={{ width: `${pct * 100}%` }}
                 />
               </Box>
-              <Text
-                fontSize="sm"
-                fontVariantNumeric="tabular-nums"
-                minW="48px"
-                textAlign="right"
-                textStyle="heading"
-              >
+              <Text color="fg" fontWeight={600} minW="48px" textAlign="right" textStyle="numeric">
                 {fmtShort(e.raised, currencyPrefix)}
               </Text>
             </Flex>
 
             {/* Route + days */}
-            <Text color="fg.muted" fontSize="xs" lineHeight={1.4} mt={1}>
+            <Text mt={1} textStyle="caption">
               {resolvedLocale === 'JA' ? e.routeJa : e.route}
               {' · '}
               {t('editionDays', { count: e.days })}

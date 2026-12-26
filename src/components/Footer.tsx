@@ -43,7 +43,7 @@ export function Footer() {
   } as const;
 
   return (
-    <Box as="footer" bg="bg.subtle" data-testid="Footer">
+    <Box as="footer" bg="bg.subtle" borderColor="border" borderTopWidth="1px" data-testid="Footer">
       <PageContainer>
         <Box py={{ base: 12, md: 16 }}>
           <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 8, md: 10 }}>

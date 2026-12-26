@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Flex, SimpleGrid, Text } from '@chakra-ui/react';
+import { Box, SimpleGrid, Text } from '@chakra-ui/react';
 import { Activity, Droplets, Hash, Heart, MessageSquare, Tv } from 'lucide-react';
 import type { ReactNode } from 'react';
 
@@ -78,28 +78,13 @@ export function AboutContent() {
     <Box data-testid="AboutContent">
       {/* Page header */}
       <PageHeader>
-        <Flex align="center" gap={3}>
-          <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text as="h1" textStyle="label">
-            {t('sectionLabel')}
-          </Text>
-        </Flex>
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.6}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text as="h1" textStyle="label">
+          {t('sectionLabel')}
+        </Text>
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('intro1')}
         </Text>
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.6}
-          maxW="2xl"
-          mt={3}
-        >
+        <Text maxW="2xl" mt={3} textStyle="body">
           {t('intro2')}
         </Text>
       </PageHeader>
@@ -122,7 +107,7 @@ export function AboutContent() {
 
       {/* How to support */}
       <Section label={t('supportLabel')}>
-        <Text color="fg.muted" fontSize="sm" lineHeight={1.6} mb={5}>
+        <Text mb={5} textStyle="body">
           {t('supportIntro')}
         </Text>
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={2}>
