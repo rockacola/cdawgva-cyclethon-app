@@ -359,8 +359,8 @@ const config = defineConfig({
           // Stat cards (information)
           card: { value: { _light: '#e8f1f8', _dark: '#16293a' } },
           // Chips (things you can act on, close to the orange accent)
-          peach: { value: { _light: '#ffe9df', _dark: '#3a1d12' } },
-          peachStrong: { value: { _light: '#ffd9c7', _dark: '#4a2616' } },
+          peach: { value: { _light: '#ffe9df', _dark: '#3a2b24' } },
+          peachStrong: { value: { _light: '#ffd9c7', _dark: '#4d392f' } },
         },
         // Primary button fill, its text is bg
         ink: { value: { _light: '#171717', _dark: P.darkInk } },
