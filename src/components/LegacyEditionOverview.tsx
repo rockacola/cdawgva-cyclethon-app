@@ -84,7 +84,7 @@ export function LegacyEditionOverview({ content, donations, edition, stats }: Pr
         </Section>
       ) : null}
 
-      <Section label={th('sectionJourneyIndex')} tone="subtle">
+      <Section label={th('sectionJourneyIndex')} tone="tint">
         {range ? (
           <DonationsPerDayChart
             dailyTotals={stats.stats.daily_totals}

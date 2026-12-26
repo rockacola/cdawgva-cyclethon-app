@@ -99,6 +99,7 @@ export function AboutContent() {
               icon={icon}
               key={nameKey}
               label={linkKey ? t(linkKey) : undefined}
+              tint="info"
               title={t(nameKey)}
             />
           ))}
@@ -118,6 +119,7 @@ export function AboutContent() {
               icon={icon}
               key={titleKey}
               label={t(labelKey)}
+              tint="action"
               title={t(titleKey)}
             />
           ))}

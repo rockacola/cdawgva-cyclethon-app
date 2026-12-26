@@ -53,7 +53,7 @@ function DesktopChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
                 {fmtShort(e.raised, currencyPrefix)}
               </Text>
               <Box
-                bg={isLatest ? 'chart.bar' : 'border.emphasized'}
+                bg={isLatest ? 'chart.bar' : 'chart.barPast'}
                 borderTopRadius="badge"
                 minH="4px"
                 style={{ height: `${pct * 100}%` }}
@@ -113,7 +113,7 @@ function MobileChart({ currencyPrefix, editions }: EditionsByRaiseChartProps) {
             <Flex align="center" gap={3}>
               <Box flex={1} h="28px" position="relative">
                 <Box
-                  bg={isLatest ? 'chart.bar' : 'border.emphasized'}
+                  bg={isLatest ? 'chart.bar' : 'chart.barPast'}
                   borderRightRadius="badge"
                   h="100%"
                   minW="4px"
