@@ -36,11 +36,12 @@ export function TransactionLeaderboard({ donations }: Props) {
   return (
     <Box data-testid="TransactionLeaderboard">
       <Grid
-        borderBottomWidth="1px"
-        borderColor="fg"
+        bg="bg.subtle"
+        borderRadius="control"
         gap={5}
         gridTemplateColumns="36px 1fr auto"
-        pb={2.5}
+        px={3}
+        py={2.5}
       >
         <Text textStyle="labelMuted">#</Text>
         <Text textStyle="labelMuted">
@@ -62,9 +63,11 @@ export function TransactionLeaderboard({ donations }: Props) {
             alignItems="start"
             borderBottomWidth="1px"
             borderColor="border"
+            borderRadius="control"
             gap={5}
             gridTemplateColumns="36px 1fr auto"
             key={d.id}
+            px={3}
             py={4}
           >
             <Text
@@ -77,27 +80,22 @@ export function TransactionLeaderboard({ donations }: Props) {
             </Text>
 
             <Box>
-              <Text fontSize="sm" fontWeight={500}>
+              <Text color="fg" textStyle="ui">
                 <DonorName name={d.donor_name} />
               </Text>
               {d.donor_comment ? (
-                <Text color="fg.muted" fontSize="sm" fontStyle="italic" lineHeight={1.45} mt={1}>
+                <Text color="fg.muted" fontSize="15px" lineHeight={1.5} mt={1} textStyle="plain">
                   &ldquo;{d.donor_comment}&rdquo;
                 </Text>
               ) : (
-                <Text color="fg.subtle" fontStyle="italic" mt={0.5} textStyle="caption">
+                <Text color="fg.subtle" mt={0.5} textStyle="caption">
                   {t('noComment')}
                 </Text>
               )}
             </Box>
 
             <Box textAlign="right">
-              <Text
-                color="accent.fg"
-                fontSize="lg"
-                fontVariantNumeric="tabular-nums"
-                textStyle="heading"
-              >
+              <Text color="accent.fg" fontSize="lg" fontWeight={600} textStyle="numeric">
                 {whole}
                 <Text as="span" color="fg.subtle" fontSize="xs">
                   {cents}

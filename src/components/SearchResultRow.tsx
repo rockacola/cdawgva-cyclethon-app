@@ -27,17 +27,19 @@ export function SearchResultRow({ donation }: Props) {
       alignItems="baseline"
       borderBottomWidth="1px"
       borderColor="border"
+      borderRadius="control"
       data-testid="SearchResultRow"
       gap={6}
       gridTemplateColumns="100px 180px 160px 1fr"
+      px={3}
       py={4}
     >
       <Text
         color={isLarge ? 'accent.fg' : 'fg'}
         fontSize={isLarge ? '2xl' : 'lg'}
-        fontVariantNumeric="tabular-nums"
+        fontWeight={600}
         textAlign="right"
-        textStyle="headingSoft"
+        textStyle="numeric"
       >
         {whole}
         <Span color="fg.subtle" fontSize="sm" textStyle="plain">
@@ -45,7 +47,7 @@ export function SearchResultRow({ donation }: Props) {
         </Span>
       </Text>
 
-      <Text fontSize="sm" fontWeight={500}>
+      <Text color="fg" textStyle="ui">
         <DonorName name={donation.donor_name} />
       </Text>
 
@@ -60,9 +62,9 @@ export function SearchResultRow({ donation }: Props) {
 
       <Text
         color={donation.donor_comment ? 'fg.muted' : 'fg.subtle'}
-        fontSize="sm"
-        fontStyle={donation.donor_comment ? 'italic' : 'italic'}
+        fontSize="15px"
         lineHeight={1.5}
+        textStyle="plain"
       >
         {donation.donor_comment || t('noComment')}
       </Text>

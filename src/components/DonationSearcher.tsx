@@ -118,39 +118,24 @@ export function DonationSearcher() {
     <Box data-testid="DonationSearcher">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
-        <Flex align="center" gap={3} mb={4}>
-          <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="label">{t('sectionLabel')}</Text>
-        </Flex>
+        <Text mb={4} textStyle="label">
+          {t('sectionLabel')}
+        </Text>
 
-        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
+        <Text as="h1" textStyle="display">
           {t('headline')}{' '}
-          <Box as="em" color="accent.fg" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="normal">
             {t('headlineAccent')}
           </Box>
         </Text>
 
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.55}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('description')}
         </Text>
       </PageHeader>
       <PageContainer>
         {/* ── Filter bar ────────────────────────────── */}
-        <Box
-          bg="bg.subtle"
-          borderBottomWidth="1px"
-          borderColor="border"
-          borderTopWidth="1px"
-          mx={{ base: -4, md: -6 }}
-          px={{ base: 4, md: 6 }}
-          py={{ base: 5, md: 7 }}
-        >
+        <Box layerStyle="card">
           <Grid gap={3} gridTemplateColumns={{ base: '1fr', md: '2fr 1fr 1fr' }}>
             <Box>
               <Text mb={1.5} textStyle="labelMuted">
@@ -158,8 +143,8 @@ export function DonationSearcher() {
               </Text>
               <Input
                 bg="bg"
-                borderColor="border"
-                borderRadius={0}
+                borderColor="border.control"
+                borderRadius="control"
                 onChange={(e) => handleFilterChange(e.target.value)}
                 placeholder={t('searchPlaceholder')}
                 size="sm"
@@ -172,8 +157,8 @@ export function DonationSearcher() {
               </Text>
               <Input
                 bg="bg"
-                borderColor="border"
-                borderRadius={0}
+                borderColor="border.control"
+                borderRadius="control"
                 min={0}
                 onChange={(e) => handleAmountMinChange(e.target.value)}
                 placeholder={t('minAmount')}
@@ -188,8 +173,8 @@ export function DonationSearcher() {
               </Text>
               <Input
                 bg="bg"
-                borderColor="border"
-                borderRadius={0}
+                borderColor="border.control"
+                borderRadius="control"
                 min={0}
                 onChange={(e) => handleAmountMaxChange(e.target.value)}
                 placeholder={t('maxAmount')}
@@ -205,17 +190,12 @@ export function DonationSearcher() {
               <Text textStyle="labelMuted">{t('activeFiltersLabel')}</Text>
               {activeChips.map(({ label, onRemove }) => (
                 <Box
-                  _hover={{ bg: 'bg.muted' }}
-                  bg="bg"
-                  borderColor="border.emphasized"
-                  borderRadius={999}
-                  borderWidth="1px"
+                  _hover={{ bg: 'border' }}
                   cursor="pointer"
                   key={label}
+                  layerStyle="chip"
                   onClick={onRemove}
-                  px={3}
-                  py={1}
-                  textStyle="caption"
+                  textStyle="labelPlain"
                 >
                   {label} ✕
                 </Box>
@@ -234,7 +214,7 @@ export function DonationSearcher() {
         </Box>
 
         {/* ── Results summary + sort ─────────────────── */}
-        <Box borderBottomWidth="1px" borderColor="border" py={5}>
+        <Box py={5}>
           <Flex align="baseline" flexWrap="wrap" gap={4} justify="space-between">
             <Box>
               <Text as="span" fontSize="2xl" textStyle="heading">
@@ -244,25 +224,19 @@ export function DonationSearcher() {
               </Text>
             </Box>
 
-            <Flex align="center" gap={1}>
-              <Text mr={2} textStyle="labelMuted">
+            <Flex align="center" flexWrap="wrap" gap={2}>
+              <Text mr={1} textStyle="labelMuted">
                 {t('sortLabel')}
               </Text>
               {SORT_OPTIONS.map((opt) => (
                 <Box
-                  _hover={{ bg: sort === opt.value ? 'fg' : 'bg.muted' }}
-                  bg={sort === opt.value ? 'fg' : 'transparent'}
-                  borderColor={sort === opt.value ? 'fg' : 'border'}
-                  borderWidth="1px"
-                  color={sort === opt.value ? 'bg' : 'fg.muted'}
+                  _hover={sort === opt.value ? undefined : { bg: 'border', color: 'fg' }}
                   cursor="pointer"
-                  fontSize={{ base: '2xs', md: 'xs' }}
                   key={opt.value}
-                  letterSpacing="wide"
+                  layerStyle={sort === opt.value ? 'chipActive' : 'chip'}
                   onClick={() => handleSortChange(opt.value)}
-                  px={3}
-                  py={1.5}
-                  textStyle="numeric"
+                  textStyle="labelPlain"
+                  whiteSpace="nowrap"
                 >
                   {t(opt.labelKey)}
                 </Box>
@@ -277,11 +251,12 @@ export function DonationSearcher() {
           <Box display={{ base: 'none', md: 'block' }}>
             {/* Column headers */}
             <Grid
-              borderBottomColor="fg"
-              borderBottomWidth="1px"
+              bg="bg.subtle"
+              borderRadius="control"
               gap={6}
               gridTemplateColumns="100px 180px 160px 1fr"
-              pb={3}
+              px={3}
+              py={2.5}
             >
               {[t('colAmount'), t('colDonor'), t('colWhen'), t('colComment')].map((col, i) => (
                 <Text key={col} textAlign={i === 0 ? 'right' : 'left'} textStyle="labelMuted">
@@ -321,36 +296,30 @@ export function DonationSearcher() {
 
               <Flex align="center" gap={1}>
                 <Box
-                  _hover={page > 1 ? { bg: 'bg.muted' } : undefined}
-                  borderColor="border"
-                  borderWidth="1px"
-                  color={page <= 1 ? 'fg.subtle' : 'fg.muted'}
+                  _hover={page > 1 ? { bg: 'border' } : undefined}
                   cursor={page > 1 ? 'pointer' : 'not-allowed'}
+                  layerStyle="chip"
                   onClick={() => {
                     if (page > 1) {
                       setPage((p) => p - 1);
                     }
                   }}
-                  px={3}
-                  py={1.5}
-                  textStyle="caption"
+                  opacity={page <= 1 ? 0.5 : 1}
+                  textStyle="labelPlain"
                 >
                   {t('prev')}
                 </Box>
                 <Box
-                  _hover={page < totalPages ? { bg: 'bg.muted' } : undefined}
-                  borderColor="border"
-                  borderWidth="1px"
-                  color={page >= totalPages ? 'fg.subtle' : 'fg.muted'}
+                  _hover={page < totalPages ? { bg: 'border' } : undefined}
                   cursor={page < totalPages ? 'pointer' : 'not-allowed'}
+                  layerStyle="chip"
                   onClick={() => {
                     if (page < totalPages) {
                       setPage((p) => p + 1);
                     }
                   }}
-                  px={3}
-                  py={1.5}
-                  textStyle="caption"
+                  opacity={page >= totalPages ? 0.5 : 1}
+                  textStyle="labelPlain"
                 >
                   {t('next')}
                 </Box>

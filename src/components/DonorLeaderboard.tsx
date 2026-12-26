@@ -34,11 +34,12 @@ export function DonorLeaderboard({ donations }: Props) {
   return (
     <Box data-testid="DonorLeaderboard">
       <Grid
-        borderBottomWidth="1px"
-        borderColor="fg"
+        bg="bg.subtle"
+        borderRadius="control"
         gap={5}
         gridTemplateColumns="36px 1fr auto"
-        pb={2.5}
+        px={3}
+        py={2.5}
       >
         <Text textStyle="labelMuted">#</Text>
         <Text textStyle="labelMuted">{t('donor')}</Text>
@@ -61,9 +62,11 @@ export function DonorLeaderboard({ donations }: Props) {
             alignItems="start"
             borderBottomWidth="1px"
             borderColor="border"
+            borderRadius="control"
             gap={5}
             gridTemplateColumns="36px 1fr auto"
             key={donor.donor_name}
+            px={3}
             py={4}
           >
             <Text
@@ -76,7 +79,7 @@ export function DonorLeaderboard({ donations }: Props) {
             </Text>
 
             <Box>
-              <Text fontSize="sm" fontWeight={500}>
+              <Text color="fg" textStyle="ui">
                 <DonorName name={donor.donor_name} />
               </Text>
               <Text color="fg.subtle" mt={0.5} textStyle="caption">
@@ -85,7 +88,7 @@ export function DonorLeaderboard({ donations }: Props) {
             </Box>
 
             <Box textAlign="right">
-              <Text fontSize="lg" fontVariantNumeric="tabular-nums" textStyle="heading">
+              <Text fontSize="lg" fontWeight={600} textStyle="numeric">
                 {whole}
                 <Text as="span" color="fg.subtle" fontSize="xs">
                   {cents}

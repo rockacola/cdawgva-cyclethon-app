@@ -47,25 +47,13 @@ export function FinishLineContent() {
       {/* Page header */}
       <PageHeader>
         <SectionLabel>{t('eventLabel')}</SectionLabel>
-        <Text as="h1" fontSize={{ base: '4xl', md: '6xl' }} textStyle="display">
+        <Text as="h1" textStyle="display">
           {t('title')}
         </Text>
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.6}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('blurb1')}
         </Text>
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.6}
-          maxW="2xl"
-          mt={3}
-        >
+        <Text maxW="2xl" mt={3} textStyle="body">
           {t('blurb2')}
         </Text>
       </PageHeader>
@@ -98,7 +86,7 @@ export function FinishLineContent() {
         <Box layerStyle="card">
           {RESERVATION_ROWS.map(({ labelKey, timeKey }) => (
             <Flex justify="space-between" key={labelKey} mb={3}>
-              <Text fontSize="sm" fontWeight="semibold">
+              <Text color="fg" textStyle="ui">
                 {t(labelKey)}
               </Text>
               <Text color="fg.muted" fontSize="sm">

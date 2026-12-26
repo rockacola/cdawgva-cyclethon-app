@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Flex, Grid, Text } from '@chakra-ui/react';
+import { Box, Grid, SimpleGrid, Text } from '@chakra-ui/react';
 import { useMemo } from 'react';
 
 import { DonorLeaderboard } from '@/components/DonorLeaderboard';
@@ -64,25 +64,18 @@ export function TopDonors() {
     <Box data-testid="TopDonors">
       {/* ── Page header ───────────────────────────── */}
       <PageHeader>
-        <Flex align="center" gap={3} mb={4}>
-          <Box bg="accent" flexShrink={0} h="1px" w={5} />
-          <Text textStyle="label">{t('sectionLabel')}</Text>
-        </Flex>
+        <Text mb={4} textStyle="label">
+          {t('sectionLabel')}
+        </Text>
 
-        <Text as="h1" fontSize={{ base: '5xl', md: '7xl' }} textStyle="display">
+        <Text as="h1" textStyle="display">
           {t('headline')}{' '}
-          <Box as="em" color="accent.fg" fontStyle="italic">
+          <Box as="em" color="accent.fg" fontStyle="normal">
             {t('headlineAccent')}
           </Box>
         </Text>
 
-        <Text
-          color="fg.muted"
-          fontSize={{ base: 'md', md: 'lg' }}
-          lineHeight={1.55}
-          maxW="2xl"
-          mt={5}
-        >
+        <Text maxW="2xl" mt={5} textStyle="body">
           {t('description')}
         </Text>
       </PageHeader>
@@ -90,16 +83,12 @@ export function TopDonors() {
         {/* ── Top-line stats ────────────────────────── */}
         {stats && topDonorAmount && topTxAmount && medianAmount ? (
           <Box py={8}>
-            <Grid
-              borderColor="border"
-              borderWidth="1px"
-              gridTemplateColumns={{ base: '1fr 1fr', md: 'repeat(4, 1fr)' }}
-            >
-              <Box p={5}>
-                <Text textStyle="labelMuted">{t('topDonorTotal')}</Text>
-                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+            <SimpleGrid columns={{ base: 2, md: 4 }} gap={4}>
+              <Box layerStyle="card">
+                <Text textStyle="caption">{t('topDonorTotal')}</Text>
+                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {topDonorAmount.whole}
-                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {topDonorAmount.cents}
                   </Text>
                 </Text>
@@ -111,11 +100,11 @@ export function TopDonors() {
                 </Text>
               </Box>
 
-              <Box borderColor="border" borderLeftWidth="1px" p={5}>
-                <Text textStyle="labelMuted">{t('biggestSingleGift')}</Text>
-                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+              <Box layerStyle="card">
+                <Text textStyle="caption">{t('biggestSingleGift')}</Text>
+                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {topTxAmount.whole}
-                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {topTxAmount.cents}
                   </Text>
                 </Text>
@@ -124,21 +113,21 @@ export function TopDonors() {
                 </Text>
               </Box>
 
-              <Box borderColor="border" borderLeftWidth="1px" p={5}>
-                <Text textStyle="labelMuted">{t('medianGift')}</Text>
-                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+              <Box layerStyle="card">
+                <Text textStyle="caption">{t('medianGift')}</Text>
+                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {medianAmount.whole}
-                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="plain">
+                  <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {medianAmount.cents}
                   </Text>
                 </Text>
               </Box>
 
-              <Box bg="bg.subtle" borderColor="border" borderLeftWidth="1px" p={5}>
-                <Text textStyle="labelMuted">{t('under25Gifts')}</Text>
-                <Text fontSize="3xl" fontVariantNumeric="tabular-nums" mt={1} textStyle="title">
+              <Box layerStyle="card">
+                <Text textStyle="caption">{t('under25Gifts')}</Text>
+                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {stats.under25Pct}
-                  <Text as="span" color="fg.subtle" fontSize="lg" textStyle="plain">
+                  <Text as="span" color="fg.subtle" fontSize="lg" textStyle="numeric">
                     %
                   </Text>
                 </Text>
@@ -146,7 +135,7 @@ export function TopDonors() {
                   {t('donationPlural', { count: stats.under25Count.toLocaleString() })}
                 </Text>
               </Box>
-            </Grid>
+            </SimpleGrid>
           </Box>
         ) : null}
 
@@ -157,18 +146,16 @@ export function TopDonors() {
           templateColumns={{ base: '1fr', md: '1fr 1fr' }}
         >
           <Box>
-            <Flex align="center" gap={3} mb={5}>
-              <Box bg="accent" flexShrink={0} h="1px" w={5} />
-              <Text textStyle="label">{t('leaderboardByDonor')}</Text>
-            </Flex>
+            <Text mb={5} textStyle="label">
+              {t('leaderboardByDonor')}
+            </Text>
             <DonorLeaderboard donations={donations} />
           </Box>
 
           <Box>
-            <Flex align="center" gap={3} mb={5}>
-              <Box bg="accent" flexShrink={0} h="1px" w={5} />
-              <Text textStyle="label">{t('leaderboardSingleBiggest')}</Text>
-            </Flex>
+            <Text mb={5} textStyle="label">
+              {t('leaderboardSingleBiggest')}
+            </Text>
             <TransactionLeaderboard donations={donations} />
           </Box>
         </Grid>
