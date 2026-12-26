@@ -16,6 +16,7 @@ export function DonationTime({ timestamp }: Props) {
 
   return (
     <Text
+      as="span"
       color="fg.subtle"
       data-testid="DonationTime"
       display={{ base: 'inline-block', md: 'block' }}

@@ -26,7 +26,7 @@ export function DonorName({ name }: Props) {
     );
   }
   return (
-    <Box data-testid="DonorName" display="contents">
+    <Box as="span" data-testid="DonorName" display="contents">
       {name}
     </Box>
   );
