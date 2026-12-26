@@ -5,7 +5,7 @@ import { test } from 'node:test';
 
 // Every component file in src/components names its outermost element with
 // data-testid="<FileName>", so a component can be pointed at by the name of its
-// file: in the browser's DevTools, in a pasted snippet, or in a Cypress test.
+// file: in the browser's DevTools, or in a pasted snippet.
 // A component with no outer element of its own (a fragment, or a wrapper around
 // another component) gets a `display: contents` Box that carries the name
 // without changing the layout. src/components/ui holds library snippets and is

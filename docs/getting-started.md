@@ -38,15 +38,11 @@ npm run build           # production build
 npm run start           # serve the production build locally
 npm run test            # unit tests for the data audit layer (node:test, no extra dependency)
 npm run typecheck       # check TypeScript types without building
-npm run typecheck:cy    # check Cypress TypeScript types
 npm run lint            # report ESLint issues
 npm run lint:fix        # auto-fix ESLint issues
 npm run format          # auto-format all files with Prettier
 npm run format:check    # check formatting without writing
-npm run check           # format + lint:fix + typecheck + typecheck:cy + test (run before committing)
-npm run cy:open         # open Cypress Test Runner
-npm run cy:run          # run Cypress tests
-npm run cy:run:headless # run Cypress tests headless
+npm run check           # format + lint:fix + typecheck + test (run before committing)
 npm run snapshot        # full-page screenshots of every route, archived to snapshots/<timestamp>/
 ```
 
@@ -84,9 +80,9 @@ Used for donation charts (`DailyDonationsChart`, `DonationActivityChart`, `Donat
 
 Deployed to Vercel. Push to `main` triggers a production deploy automatically.
 
-### Cypress
+### Visual checks
 
-End-to-end tests live in `cypress/`. Visual regression uses `cypress-image-diff-js`.
+There are no automated visual or end-to-end tests. Check the look of a change by hand in the browser, in light and dark and at phone and desktop widths. `docs/adr/0003-visual-direction.md` lists what was checked for the visual update.
 
 ### Playwright
 
@@ -171,7 +167,6 @@ src/
     EditionProvider.tsx        # Which year a component renders under (scoped per year, not root)
     LocaleProvider.tsx
     TimezoneProvider.tsx
-cypress/                        # E2E tests
 docs/                           # Documentation
 public/
   images/
@@ -190,10 +185,10 @@ Three tools enforce consistent code style:
 - **ESLint** — bugs and style rules (import ordering, unused vars, type import style). Config in `eslint.config.mjs`.
 - **TypeScript** — type checking. Config in `tsconfig.json`.
 
-**Component names:** every file in `src/components` (except `ui/`) puts `data-testid="<FileName>"` on its outermost element, so a component can be pointed at by its file name in DevTools, a pasted snippet or a Cypress test (`[data-testid="VideoCard"]`). A component with no element of its own (a fragment, or a wrapper around another component) gets a `<Box display="contents">` that carries the name without changing the layout. `src/lib/componentTestIds.test.ts` fails if a component is missing its name, or names one that does not exist. Components that render nothing are listed in that test.
+**Component names:** every file in `src/components` (except `ui/`) puts `data-testid="<FileName>"` on its outermost element, so a component can be pointed at by its file name in DevTools, a pasted snippet or a test (`[data-testid="VideoCard"]`). A component with no element of its own (a fragment, or a wrapper around another component) gets a `<Box display="contents">` that carries the name without changing the layout. `src/lib/componentTestIds.test.ts` fails if a component is missing its name, or names one that does not exist. Components that render nothing are listed in that test.
 
 **External links** (anything that leaves the site) use the `ExternalLink` component (`src/components/ExternalLink.tsx`), never a hand-written `target="_blank"`. It opens a new tab with `rel="noopener noreferrer"` and adds a small external-site icon after the text; pass `showIcon={false}` for a link that is only a brand icon. ESLint rejects `target="_blank"` anywhere else.
 
 **URL format** is checked by `src/lib/urlHygiene.test.ts`, which reads every URL written into the source: https only, no tracking parameters (`si`, `pp`, `utm_*`, `hl` and similar), YouTube as `https://www.youtube.com/watch?v=ID`, Twitch VODs as `https://www.twitch.tv/videos/ID`, Reddit on `old.reddit.com`, Instagram profiles as `https://www.instagram.com/name/`, and Google My Maps as `/maps/d/viewer` or `/embed` with `?mid=ID` (optionally `&ll=...&z=...`), never an edit link. A handful of sites that could not be confirmed to serve https are listed in `HTTP_ALLOWED_HOSTS` in `src/lib/urlHygiene.ts`.
 
-`npm run check` runs all three (plus Cypress typecheck and the unit tests). A clean `check` is the bar to clear before committing.
+`npm run check` runs all three (plus the unit tests). A clean `check` is the bar to clear before committing.

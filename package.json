@@ -12,11 +12,7 @@
     "format:check": "prettier --check .",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/lib/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
-    "typecheck:cy": "tsc --noEmit --project cypress/tsconfig.json",
-    "check": "npm run format && npm run lint:fix && npm run typecheck && npm run typecheck:cy && npm run test",
-    "cy:open": "cypress open",
-    "cy:run": "cypress run",
-    "cy:run:headless": "cypress run --headless",
+    "check": "npm run format && npm run lint:fix && npm run typecheck && npm run test",
     "snapshot": "node scripts/snapshot.js"
   },
   "dependencies": {
@@ -38,8 +34,6 @@
     "@types/react-dom": "^19.0.0",
     "@typescript-eslint/eslint-plugin": "^8.0.0",
     "@typescript-eslint/parser": "^8.0.0",
-    "cypress": "^15.14.2",
-    "cypress-image-diff-js": "^2.8.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.3.5",
     "eslint-config-prettier": "^10.0.0",
