@@ -1,7 +1,7 @@
 import './globals.css';
 
 import { Analytics } from '@vercel/analytics/next';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, Noto_Sans_JP } from 'next/font/google';
 
 import { BackToTop } from '@/components/BackToTop';
@@ -34,11 +34,15 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.png',
   },
+  title: 'Cyclethon Tracker',
+};
+
+// The browser bar colour follows the page colour (Next.js wants this outside metadata)
+export const viewport: Viewport = {
   themeColor: [
     { color: '#ffffff', media: '(prefers-color-scheme: light)' },
     { color: '#121110', media: '(prefers-color-scheme: dark)' },
   ],
-  title: 'Cyclethon Tracker',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -48,7 +52,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
     >
-      <body>
+      {/* Browser extensions add attributes to body before React loads */}
+      <body suppressHydrationWarning>
         <ChakraProvider>
           <AppearanceProvider>
             <LocaleProvider>
