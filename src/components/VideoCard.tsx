@@ -22,14 +22,28 @@ export function VideoCard({ badge, caption, size = 'large', title, videoId }: Pr
   const large = size === 'large';
   return (
     <ExternalLink
-      _hover={{ textDecoration: 'none', '& .thumb': { filter: 'brightness(1.08)' } }}
+      _hover={{
+        textDecoration: 'none',
+        '& .thumb': {
+          filter: 'brightness(1.08)',
+          '@media (prefers-reduced-motion: no-preference)': {
+            boxShadow: 'lift',
+            transform: 'translateY(-2px)',
+          },
+        },
+      }}
       color="fg"
       data-testid="VideoCard"
       display="block"
       href={`https://www.youtube.com/watch?v=${videoId}`}
       showIcon={false}
     >
-      <Box className="thumb" position="relative" transition="filter 0.15s">
+      <Box
+        borderRadius="media"
+        className="thumb"
+        position="relative"
+        transition="filter .2s ease-out, transform .2s ease-out, box-shadow .2s ease-out"
+      >
         <YouTubeThumbnail
           alt=""
           quality={large ? 'high' : 'standard'}

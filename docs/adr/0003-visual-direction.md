@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted. The first visual change (new tokens and fonts) was reviewed and approved, and the direction was then applied to every page. Motion (phase E) was not done.
+Accepted. The first visual change (new tokens and fonts) was reviewed and approved, and the direction was then applied to every page. Motion (phase E) was then added: a stats count-up, chart draw-in and a video card hover lift, all off under reduced motion.
 
 ## Context
 
@@ -34,4 +34,4 @@ A hybrid: adopt the reference's shapes, type behaviour and spacing, keep a warm 
 - **Names, not inline props:** components use `textStyle`, `layerStyle` and radius tokens. Chakra ships its own `label` text style, so `label` is redefined deliberately, and its own focus ring, which the global focus rule overrides with `!important`.
 - **Layout:** pages are stacks of full-width `Section` and `PageHeader` bands that bring their own 1072px container. The journey pages keep a sidebar column and use plain blocks instead of bands.
 - **Deviations from the first plan:** stat values use the `title` size (22px to 32px) instead of `display`, because 48px figures overflow a quarter-width card; Inter has no italic loaded, so italics were removed; the footer has a top border so it does not merge with a subtle band above it.
-- **Not done:** hover lift, count-up and chart motion (phase E). The `cardInteractive` layer style and the button `accent` variant exist for that and are unused.
+- **Motion (phase E):** the stats count up once, the donation bars and line draw in over 0.7s, and video cards lift 2px on hover. All of it stops under reduced motion. The `cardInteractive` layer style and the button `accent` variant stay unused.

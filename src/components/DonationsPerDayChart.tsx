@@ -15,11 +15,15 @@ import type { NameType, Payload, ValueType } from 'recharts/types/component/Defa
 import type { TooltipProps } from 'recharts/types/component/Tooltip';
 
 import { useCurrencyPrefix } from '@/hooks/useCurrencyPrefix';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useTranslations } from '@/hooks/useTranslations';
 import { CHART_COLORS } from '@/lib/chartColors';
 import { buildChartData, chartRowKind } from '@/lib/dailyDonationsChartData';
 import type { ChartRange } from '@/lib/dailyDonationsChartData';
 import type { DailyTotal } from '@/lib/types';
+
+// How long the bars and line take to draw in
+const ANIMATION_MS = 700;
 
 const fmt = (v: number, currencyPrefix: string) =>
   `${currencyPrefix}${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
@@ -99,6 +103,7 @@ export function DonationsPerDayChart({
   range,
 }: Props) {
   const barSize = useBreakpointValue({ base: 12, md: 18 });
+  const reducedMotion = usePrefersReducedMotion();
   const barColor = CHART_COLORS.bar;
   const barColorActive = CHART_COLORS.barActive;
   const lineColor = CHART_COLORS.line;
@@ -170,8 +175,10 @@ export function DonationsPerDayChart({
             cursor={{ fill: 'transparent' }}
           />
           <Line
+            animationDuration={ANIMATION_MS}
             dataKey="cumulative"
             dot={false}
+            isAnimationActive={!reducedMotion}
             stroke={lineColor}
             strokeWidth={2}
             type="monotone"
@@ -179,9 +186,11 @@ export function DonationsPerDayChart({
           />
           <Bar
             activeBar={{ fill: barColorActive }}
+            animationDuration={ANIMATION_MS}
             barSize={barSize}
             dataKey="dollars"
             fill={barColor}
+            isAnimationActive={!reducedMotion}
             radius={[2, 2, 0, 0]}
             yAxisId="bars"
           />

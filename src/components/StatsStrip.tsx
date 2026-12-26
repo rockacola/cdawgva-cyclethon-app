@@ -1,4 +1,8 @@
+'use client';
+
 import { Box, Grid, Text } from '@chakra-ui/react';
+
+import { useCountUpTexts } from '@/hooks/useCountUpTexts';
 
 export interface StatItem {
   label: string;
@@ -10,9 +14,11 @@ interface Props {
 }
 
 // The row of headline numbers under the hero (days, distance, donors,
-// donations), one card each. Shows whatever items it is given, so an edition
-// without a known distance simply has one card fewer.
+// donations), one card each, counting up from zero when it first shows. Shows
+// whatever items it is given, so an edition without a known distance simply has
+// one card fewer.
 export function StatsStrip({ items }: Props) {
+  const values = useCountUpTexts(items.map((item) => item.value));
   return (
     <Grid
       data-testid="StatsStrip"
@@ -23,11 +29,11 @@ export function StatsStrip({ items }: Props) {
       }}
       mt={{ base: 8, md: 10 }}
     >
-      {items.map(({ label, value }) => (
+      {items.map(({ label }, index) => (
         <Box key={label} layerStyle="card">
           <Text fontSize={{ base: '22px', md: '32px' }} textStyle="title">
             <Text as="span" textStyle="numeric">
-              {value}
+              {values[index]}
             </Text>
           </Text>
           <Text mt={1} textStyle="caption">

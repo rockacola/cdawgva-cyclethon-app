@@ -5,9 +5,13 @@ import { Bar, BarChart, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
 
 import { DonationBarChartTooltip } from '@/components/DonationBarChartTooltip';
 import type { ActivityBucket } from '@/hooks/useActivityBuckets';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { CHART_COLORS } from '@/lib/chartColors';
 import { formatTime, timezoneToIANA } from '@/lib/timezoneUtils';
 import { useTimezoneContext } from '@/providers/TimezoneProvider';
+
+// How long the bars take to rise in
+const ANIMATION_MS = 700;
 
 const BUCKET_SECONDS = 15 * 60;
 
@@ -34,6 +38,7 @@ interface Props {
 }
 
 export function DonationBarChart({ buckets, height = 90 }: Props) {
+  const reducedMotion = usePrefersReducedMotion();
   const { timezoneMode } = useTimezoneContext();
 
   const barColor = CHART_COLORS.bar;
@@ -75,8 +80,10 @@ export function DonationBarChart({ buckets, height = 90 }: Props) {
           />
           <Bar
             activeBar={{ fill: barColorActive }}
+            animationDuration={ANIMATION_MS}
             dataKey="scaledAmount"
             fill={barColor}
+            isAnimationActive={!reducedMotion}
             radius={[2, 2, 0, 0]}
           />
         </BarChart>
