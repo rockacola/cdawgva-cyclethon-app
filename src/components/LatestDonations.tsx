@@ -53,7 +53,7 @@ export function LatestDonations({ donations }: Props) {
           const isActive = activeFilter === key;
           return (
             <Box
-              _hover={isActive ? undefined : { bg: 'border', color: 'fg' }}
+              _hover={isActive ? undefined : { bg: 'tint.peachStrong', color: 'fg' }}
               as="button"
               cursor="pointer"
               key={key}
@@ -78,7 +78,7 @@ export function LatestDonations({ donations }: Props) {
             color="fg"
             pb={0.5}
             textDecoration="none"
-            textStyle="caption"
+            textStyle="captionPlain"
           >
             <NextLink href={`/${year}/donations/search`}>{t('viewAll')} →</NextLink>
           </Link>

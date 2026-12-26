@@ -16,7 +16,7 @@ export function HeaderNavLink({ active, children, href, segmented = false }: Pro
     <Link
       _hover={{ color: 'fg', textDecoration: 'none' }}
       asChild
-      bg={active ? (segmented ? 'bg' : 'bg.muted') : 'transparent'}
+      bg={active ? (segmented ? 'bg' : 'tint.peach') : 'transparent'}
       borderRadius="pill"
       boxShadow={active && segmented ? 'floating' : undefined}
       color={active ? 'fg' : 'fg.muted'}

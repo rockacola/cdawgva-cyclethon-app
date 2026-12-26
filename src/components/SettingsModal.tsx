@@ -48,7 +48,7 @@ function SettingRow({ label, last, options }: SettingRowProps) {
       <HStack gap={2}>
         {options.map((opt) => (
           <Box
-            _hover={opt.active ? undefined : { bg: 'border', color: 'fg' }}
+            _hover={opt.active ? undefined : { bg: 'tint.peachStrong', color: 'fg' }}
             as="button"
             cursor={opt.active ? 'default' : 'pointer'}
             key={opt.label}

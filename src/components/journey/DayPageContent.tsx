@@ -105,7 +105,7 @@ export function DayPageContent({ content, day }: Props) {
             {/* Fundraise stats */}
             {content?.amountRaised !== undefined && (
               <SimpleGrid columns={2} gap={4} mt={7}>
-                <Box layerStyle="card">
+                <Box layerStyle="cardTint">
                   <Text textStyle="caption">{t('dayRaised')}</Text>
                   <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                     <Text as="span" textStyle="numeric">
@@ -115,7 +115,7 @@ export function DayPageContent({ content, day }: Props) {
                   </Text>
                 </Box>
                 {content.totalAmountRaised !== undefined && (
-                  <Box layerStyle="card">
+                  <Box layerStyle="cardTint">
                     <Text textStyle="caption">{t('totalRaised')}</Text>
                     <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                       <Text as="span" textStyle="numeric">

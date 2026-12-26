@@ -68,12 +68,12 @@ export function DayNav({ availableDaySlugs, days }: Props) {
           return (
             <Link
               _hover={{
-                bg: isActive ? 'bg.muted' : 'bg.subtle',
+                bg: isActive ? 'tint.peach' : 'bg.subtle',
                 color: 'fg',
                 textDecoration: 'none',
               }}
               asChild
-              bg={isActive ? 'bg.muted' : undefined}
+              bg={isActive ? 'tint.peach' : undefined}
               borderRadius="pill"
               color={isActive ? 'fg' : 'fg.muted'}
               display="block"

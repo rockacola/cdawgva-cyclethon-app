@@ -37,7 +37,7 @@ interface StatCellProps {
 
 function StatCell({ label, sub, value, wide = false }: StatCellProps) {
   return (
-    <Box gridColumn={wide ? { base: 'span 2', md: 'auto' } : undefined} layerStyle="card">
+    <Box gridColumn={wide ? { base: 'span 2', md: 'auto' } : undefined} layerStyle="cardTint">
       <Text textStyle="caption">{label}</Text>
       <Text fontSize={{ base: '22px', md: '32px' }} mt={1} textStyle="title">
         <Text as="span" textStyle="numeric">
@@ -148,7 +148,9 @@ export function JourneyPageContent({
       {/* ── 04 / Donation curve ───────────────────── */}
       <Box py={{ base: 8, md: 10 }}>
         <SectionLabel>{t('sectionDonationCurve')}</SectionLabel>
-        <DailyDonationsChart />
+        <Box background="tint.card" borderRadius="card" p={{ base: 3, md: 4 }}>
+          <DailyDonationsChart />
+        </Box>
       </Box>
 
       {/* ── 05 / Donation wars ────────────────────── */}

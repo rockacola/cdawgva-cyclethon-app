@@ -96,7 +96,7 @@ export function EditionsMenu() {
         aria-expanded={open}
         aria-haspopup="true"
         as="button"
-        bg={active || open ? 'bg.muted' : 'transparent'}
+        bg={active || open ? 'tint.peach' : 'transparent'}
         borderRadius="pill"
         color={active || open ? 'fg' : 'fg.muted'}
         cursor="pointer"
@@ -142,7 +142,7 @@ export function EditionsMenu() {
             const current = pathname.startsWith(href);
             return (
               <Link
-                _hover={{ bg: 'bg.muted', textDecoration: 'none' }}
+                _hover={{ bg: 'tint.peach', textDecoration: 'none' }}
                 asChild
                 borderRadius="10px"
                 display="block"

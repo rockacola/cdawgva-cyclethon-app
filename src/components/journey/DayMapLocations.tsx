@@ -50,7 +50,7 @@ export function DayMapLocations({ locations }: Props) {
               px={3}
               py={1}
               textAlign="center"
-              textStyle="caption"
+              textStyle="captionPlain"
             >
               {categoryLabel}
             </Box>

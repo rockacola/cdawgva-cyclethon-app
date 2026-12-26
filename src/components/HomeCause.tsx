@@ -18,16 +18,20 @@ export function HomeCause() {
       templateColumns={{ base: '1fr', md: '1.2fr 1fr' }}
     >
       <Stack gap={5}>
-        <Text as="h2" color="fg" textStyle="title">
+        <Text as="h2" color="band.contrast" textStyle="title">
           {t('heading')}
         </Text>
-        <Text textStyle="body">{t('body1')}</Text>
-        <Text textStyle="body">{t('body2')}</Text>
+        <Text color="band.contrast" textStyle="bodyPlain">
+          {t('body1')}
+        </Text>
+        <Text color="band.contrast" textStyle="bodyPlain">
+          {t('body2')}
+        </Text>
         <HStack gap={6} mt={1}>
           <ExternalLink
             borderBottomWidth="1px"
-            borderColor="accent"
-            color="fg"
+            borderColor="band.contrast"
+            color="band.contrast"
             fontSize="sm"
             href="https://primaryimmune.org/get-involved"
             textDecoration="none"
@@ -35,7 +39,7 @@ export function HomeCause() {
             {t('learnMore')}
           </ExternalLink>
           <ExternalLink
-            color="fg.subtle"
+            color="band.contrast"
             fontSize="sm"
             href="https://primaryimmune.org/get-involved/raise-awareness-and-funds-idf/diy-gaming"
             textDecoration="none"

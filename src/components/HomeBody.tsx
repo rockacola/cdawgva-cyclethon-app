@@ -25,11 +25,11 @@ export function HomeBody({ donations }: HomeBodyProps) {
         <EditionVideos content={EDITION_CONTENT[2026]} vods={[]} />
       </Section>
 
-      <Section label={t('sectionJourneyIndex')} tone="subtle">
+      <Section label={t('sectionJourneyIndex')} tone="tint">
         <DailyDonationsChart />
       </Section>
 
-      <Section label={t('sectionCauseIndex')}>
+      <Section label={t('sectionCauseIndex')} tone="band">
         <HomeCause />
       </Section>
 

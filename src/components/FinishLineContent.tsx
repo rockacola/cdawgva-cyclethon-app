@@ -62,13 +62,19 @@ export function FinishLineContent() {
       <Section label={t('eventSectionLabel')}>
         <SimpleGrid columns={{ base: 1, md: 3 }} gap={2}>
           {EVENT_INFO.map(({ detailKey, icon, labelKey }) => (
-            <FlatCard body={t(detailKey)} icon={icon} key={labelKey} title={t(labelKey)} />
+            <FlatCard
+              body={t(detailKey)}
+              icon={icon}
+              key={labelKey}
+              tint="info"
+              title={t(labelKey)}
+            />
           ))}
         </SimpleGrid>
       </Section>
 
       {/* Location */}
-      <Section label={t('locationSectionLabel')}>
+      <Section label={t('locationSectionLabel')} tone="subtle">
         <DayMapEmbed embedUrl={MAP_EMBED_URL} title={t('venue')} />
         <ExternalLink
           _hover={{ color: 'fg' }}

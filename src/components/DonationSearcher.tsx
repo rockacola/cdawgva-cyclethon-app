@@ -117,7 +117,7 @@ export function DonationSearcher() {
   return (
     <Box data-testid="DonationSearcher">
       {/* ── Page header ───────────────────────────── */}
-      <PageHeader>
+      <PageHeader tone="tint">
         <Text mb={4} textStyle="label">
           {t('sectionLabel')}
         </Text>
@@ -135,7 +135,7 @@ export function DonationSearcher() {
       </PageHeader>
       <PageContainer>
         {/* ── Filter bar ────────────────────────────── */}
-        <Box layerStyle="card">
+        <Box layerStyle="card" mt={{ base: 8, md: 10 }}>
           <Grid gap={3} gridTemplateColumns={{ base: '1fr', md: '2fr 1fr 1fr' }}>
             <Box>
               <Text mb={1.5} textStyle="labelMuted">
@@ -190,7 +190,7 @@ export function DonationSearcher() {
               <Text textStyle="labelMuted">{t('activeFiltersLabel')}</Text>
               {activeChips.map(({ label, onRemove }) => (
                 <Box
-                  _hover={{ bg: 'border' }}
+                  _hover={{ bg: 'tint.peachStrong' }}
                   cursor="pointer"
                   key={label}
                   layerStyle="chip"
@@ -230,7 +230,7 @@ export function DonationSearcher() {
               </Text>
               {SORT_OPTIONS.map((opt) => (
                 <Box
-                  _hover={sort === opt.value ? undefined : { bg: 'border', color: 'fg' }}
+                  _hover={sort === opt.value ? undefined : { bg: 'tint.peachStrong', color: 'fg' }}
                   cursor="pointer"
                   key={opt.value}
                   layerStyle={sort === opt.value ? 'chipActive' : 'chip'}
@@ -296,7 +296,7 @@ export function DonationSearcher() {
 
               <Flex align="center" gap={1}>
                 <Box
-                  _hover={page > 1 ? { bg: 'border' } : undefined}
+                  _hover={page > 1 ? { bg: 'tint.peachStrong' } : undefined}
                   cursor={page > 1 ? 'pointer' : 'not-allowed'}
                   layerStyle="chip"
                   onClick={() => {
@@ -310,7 +310,7 @@ export function DonationSearcher() {
                   {t('prev')}
                 </Box>
                 <Box
-                  _hover={page < totalPages ? { bg: 'border' } : undefined}
+                  _hover={page < totalPages ? { bg: 'tint.peachStrong' } : undefined}
                   cursor={page < totalPages ? 'pointer' : 'not-allowed'}
                   layerStyle="chip"
                   onClick={() => {

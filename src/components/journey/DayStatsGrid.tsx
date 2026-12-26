@@ -86,7 +86,7 @@ export function DayStatsGrid({
   return (
     <SimpleGrid columns={{ base: 2, md: 3 }} data-testid="DayStatsGrid" gap={4}>
       {items.map((item) => (
-        <Box key={item.label} layerStyle="card">
+        <Box key={item.label} layerStyle="cardTint">
           <Text textStyle="caption">{item.label}</Text>
           <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
             <Text as="span" textStyle="numeric">

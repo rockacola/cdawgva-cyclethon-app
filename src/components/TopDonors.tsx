@@ -84,7 +84,7 @@ export function TopDonors() {
         {stats && topDonorAmount && topTxAmount && medianAmount ? (
           <Box py={8}>
             <SimpleGrid columns={{ base: 2, md: 4 }} gap={4}>
-              <Box layerStyle="card">
+              <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('topDonorTotal')}</Text>
                 <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {topDonorAmount.whole}
@@ -100,7 +100,7 @@ export function TopDonors() {
                 </Text>
               </Box>
 
-              <Box layerStyle="card">
+              <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('biggestSingleGift')}</Text>
                 <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {topTxAmount.whole}
@@ -113,7 +113,7 @@ export function TopDonors() {
                 </Text>
               </Box>
 
-              <Box layerStyle="card">
+              <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('medianGift')}</Text>
                 <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {medianAmount.whole}
@@ -123,7 +123,7 @@ export function TopDonors() {
                 </Text>
               </Box>
 
-              <Box layerStyle="card">
+              <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('under25Gifts')}</Text>
                 <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
                   {stats.under25Pct}

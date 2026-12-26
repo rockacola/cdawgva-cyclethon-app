@@ -29,7 +29,7 @@ export function EditionSubNav() {
     <nav aria-label={String(year)} data-testid="EditionSubNav">
       <PageContainer>
         <HStack
-          bg="bg.muted"
+          bg="tint.peach"
           borderRadius="pill"
           css={{ scrollbarWidth: 'none' }}
           gap={0.5}
