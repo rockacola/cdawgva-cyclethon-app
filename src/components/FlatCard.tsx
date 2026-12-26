@@ -8,12 +8,16 @@ export interface FlatCardProps {
   href?: string;
   icon: ReactNode;
   label?: string;
+  // Pale blue for facts (info), pale peach for things to do (action). Neutral when left out.
+  tint?: 'action' | 'info';
   title: string;
 }
 
-export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
+const LAYER_STYLES = { action: 'cardAction', info: 'cardTint' } as const;
+
+export function FlatCard({ body, href, icon, label, tint, title }: FlatCardProps) {
   return (
-    <Box data-testid="FlatCard" layerStyle="card">
+    <Box data-testid="FlatCard" layerStyle={tint ? LAYER_STYLES[tint] : 'card'}>
       <Flex align="center" color="accent.fg" gap={2} mb={3}>
         {icon}
         <Text textStyle="labelPlain">{title}</Text>
@@ -24,10 +28,10 @@ export function FlatCard({ body, href, icon, label, title }: FlatCardProps) {
       {href && label ? (
         <ExternalLink
           _hover={{ color: 'fg' }}
-          color="fg.subtle"
+          color={tint ? 'fg.muted' : 'fg.subtle'}
           href={href}
           mt={3}
-          textStyle="caption"
+          textStyle={tint ? 'captionPlain' : 'caption'}
         >
           {label}
         </ExternalLink>

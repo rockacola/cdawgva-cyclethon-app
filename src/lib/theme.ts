@@ -57,8 +57,8 @@ const buttonRecipe = defineRecipe({
         color: 'bg',
       },
       subtle: {
-        _hover: { bg: 'border' },
-        bg: 'bg.muted',
+        _hover: { bg: 'tint.peachStrong' },
+        bg: 'tint.peach',
         color: 'fg',
       },
     },
@@ -80,6 +80,22 @@ const config = defineConfig({
       card: {
         value: {
           background: 'bg.subtle',
+          borderRadius: 'card',
+          padding: { base: '5', md: '6' },
+        },
+      },
+      // A card for headline figures, tinted blue
+      cardTint: {
+        value: {
+          background: 'tint.card',
+          borderRadius: 'card',
+          padding: { base: '5', md: '6' },
+        },
+      },
+      // A card for things to do (links, actions), tinted peach
+      cardAction: {
+        value: {
+          background: 'tint.peach',
           borderRadius: 'card',
           padding: { base: '5', md: '6' },
         },
@@ -117,7 +133,7 @@ const config = defineConfig({
       // A filter or selector pill
       chip: {
         value: {
-          background: 'bg.muted',
+          background: 'tint.peach',
           borderRadius: 'pill',
           color: 'fg.muted',
           paddingBlock: '1.5',
@@ -192,6 +208,26 @@ const config = defineConfig({
           lineHeight: '1.55',
           // Japanese needs more air between lines
           '[lang="ja"] &': { lineHeight: '1.7' },
+        },
+      },
+      // Paragraph size with no colour, for text on a filled band
+      bodyPlain: {
+        value: {
+          fontFamily: 'body',
+          fontSize: { base: '16px', md: '17px' },
+          fontWeight: '400',
+          letterSpacing: '-0.01em',
+          lineHeight: '1.55',
+          '[lang="ja"] &': { lineHeight: '1.7' },
+        },
+      },
+      // Caption size with no colour, for text on a filled band
+      captionPlain: {
+        value: {
+          fontFamily: 'body',
+          fontSize: '13px',
+          fontWeight: '400',
+          lineHeight: '1.4',
         },
       },
       // The body face at the size and colour set on the element
@@ -304,12 +340,27 @@ const config = defineConfig({
         chart: {
           bar: { value: { _light: '#e56a3f', _dark: '#c4572f' } },
           barActive: { value: { _light: '#c2410c', _dark: '#f08a62' } },
+          // Earlier editions, next to the current edition in orange
+          barPast: { value: { _light: '#a9c8e2', _dark: '#2f5878' } },
           line: { value: { _light: P.ink, _dark: P.darkInk } },
         },
         fg: {
           DEFAULT: { value: { _light: P.ink, _dark: P.darkInk } },
           muted: { value: { _light: P.inkDim, _dark: P.darkInkDim } },
           subtle: { value: { _light: P.inkMuted, _dark: P.darkInkMuted } },
+        },
+        // A filled band for the cause, close to the Tiltify blue. Text on it is band.contrast
+        band: {
+          DEFAULT: { value: { _light: '#08395c', _dark: '#0f3a5c' } },
+          contrast: { value: { _light: '#ffffff', _dark: '#f2efe9' } },
+        },
+        // Pale colour fills for cards and chips, text on them is fg or fg.muted
+        tint: {
+          // Stat cards (information)
+          card: { value: { _light: '#e8f1f8', _dark: '#16293a' } },
+          // Chips (things you can act on, close to the orange accent)
+          peach: { value: { _light: '#ffe9df', _dark: '#3a1d12' } },
+          peachStrong: { value: { _light: '#ffd9c7', _dark: '#4a2616' } },
         },
         // Primary button fill, its text is bg
         ink: { value: { _light: '#171717', _dark: P.darkInk } },

@@ -8,20 +8,27 @@ import { MAIN_DONATION_URL } from '@/lib/constants';
 
 type DonateLinkButtonProps = Omit<LinkProps, 'href'> & {
   href?: string;
+  // For a button on an accent coloured band: page colour fill, accent text.
+  inverse?: boolean;
 };
 
-export function DonateLinkButton({ href = MAIN_DONATION_URL, ...props }: DonateLinkButtonProps) {
+export function DonateLinkButton({
+  href = MAIN_DONATION_URL,
+  inverse = false,
+  ...props
+}: DonateLinkButtonProps) {
   const t = useTranslations('aboutCyclethon');
 
   return (
     <ExternalLink
       _hover={{ opacity: 0.88, textDecoration: 'none' }}
+      background={inverse ? 'accent.contrast' : undefined}
       borderRadius="pill"
-      color="accent.contrast"
+      color={inverse ? 'accent.solid' : 'accent.contrast'}
       data-testid="DonateLinkButton"
       display="inline-block"
       href={href}
-      layerStyle="accentSolid"
+      layerStyle={inverse ? undefined : 'accentSolid'}
       px={5}
       py="10px"
       textStyle="ui"

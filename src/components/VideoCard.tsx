@@ -77,7 +77,7 @@ export function VideoCard({ badge, caption, size = 'large', title, videoId }: Pr
             px={2}
             py={1}
             right={1.5}
-            textStyle="caption"
+            textStyle="captionPlain"
           >
             {badge}
           </Text>

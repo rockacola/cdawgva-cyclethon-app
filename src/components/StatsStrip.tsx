@@ -30,13 +30,13 @@ export function StatsStrip({ items }: Props) {
       mt={{ base: 8, md: 10 }}
     >
       {items.map(({ label }, index) => (
-        <Box key={label} layerStyle="card">
+        <Box key={label} layerStyle="cardTint">
           <Text fontSize={{ base: '22px', md: '32px' }} textStyle="title">
             <Text as="span" textStyle="numeric">
               {values[index]}
             </Text>
           </Text>
-          <Text mt={1} textStyle="caption">
+          <Text color="fg.muted" mt={1} textStyle="captionPlain">
             {label}
           </Text>
         </Box>

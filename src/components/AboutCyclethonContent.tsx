@@ -104,22 +104,22 @@ export function AboutCyclethonContent() {
       </Section>
 
       {/* ── The charity ───────────────────────────── */}
-      <Section tone="subtle">
+      <Section tone="band">
         <Grid gap={{ base: 8, md: 16 }} templateColumns={{ base: '1fr', md: '1fr 1.3fr' }}>
           <Box>
-            <SectionLabel>{t('sectionCharity')}</SectionLabel>
-            <Text as="h2" textStyle="title">
+            <SectionLabel color="band.contrast">{t('sectionCharity')}</SectionLabel>
+            <Text as="h2" color="band.contrast" textStyle="title">
               {t('charityName')}
             </Text>
-            <Text mt={3} textStyle="caption">
+            <Text color="band.contrast" mt={3} textStyle="captionPlain">
               {t('charityUrl')}
             </Text>
           </Box>
 
-          <Box textStyle="body">
+          <Box color="band.contrast" textStyle="bodyPlain">
             <Text>{t('charityBody1')}</Text>
             <Text mt={4}>{t('charityBody2')}</Text>
-            <DonateLinkButton mt={5} />
+            <DonateLinkButton inverse mt={5} />
           </Box>
         </Grid>
       </Section>

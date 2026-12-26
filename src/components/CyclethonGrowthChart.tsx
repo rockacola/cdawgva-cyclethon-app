@@ -127,7 +127,7 @@ function CustomLegend({
                 width: 16,
               }}
             />
-            <Text color="fg.muted" textStyle="caption">
+            <Text color="fg.muted" textStyle="captionPlain">
               {s.label}
             </Text>
           </HStack>

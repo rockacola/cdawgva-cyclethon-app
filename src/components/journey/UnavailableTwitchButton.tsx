@@ -78,7 +78,7 @@ export function UnavailableTwitchButton() {
             maxW="64"
             px={3}
             py={2}
-            textStyle="caption"
+            textStyle="captionPlain"
           >
             {t('twitchVodUnavailable')}
           </Tooltip.Content>
