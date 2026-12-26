@@ -88,7 +88,7 @@ export function DayStatsGrid({
       {items.map((item) => (
         <Box key={item.label} layerStyle="cardTint">
           <Text textStyle="caption">{item.label}</Text>
-          <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+          <Text fontSize={{ base: '20px', md: '32px' }} mt={1} textStyle="headingTight">
             <Text as="span" textStyle="numeric">
               {item.value}
             </Text>

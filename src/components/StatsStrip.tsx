@@ -24,14 +24,27 @@ export function StatsStrip({ items }: Props) {
       data-testid="StatsStrip"
       gap={4}
       gridTemplateColumns={{
-        base: 'repeat(2, 1fr)',
+        base: 'repeat(2, minmax(0, 1fr))',
         md: `repeat(${Math.min(Math.max(items.length, 1), 4)}, 1fr)`,
       }}
       mt={{ base: 8, md: 10 }}
     >
       {items.map(({ label }, index) => (
-        <Box key={label} layerStyle="cardTint">
-          <Text fontSize={{ base: '22px', md: '32px' }} textStyle="title">
+        <Box
+          gridColumn={
+            // A lone last card spans both columns on a phone
+            items.length % 2 === 1 && index === items.length - 1
+              ? { base: 'span 2', md: 'auto' }
+              : undefined
+          }
+          key={label}
+          layerStyle="cardTint"
+        >
+          <Text
+            fontSize={{ base: '18px', md: '32px' }}
+            textStyle="headingTight"
+            whiteSpace="nowrap"
+          >
             <Text as="span" textStyle="numeric">
               {values[index]}
             </Text>

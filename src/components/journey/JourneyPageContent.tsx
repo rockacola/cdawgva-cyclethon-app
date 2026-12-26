@@ -39,7 +39,7 @@ function StatCell({ label, sub, value, wide = false }: StatCellProps) {
   return (
     <Box gridColumn={wide ? { base: 'span 2', md: 'auto' } : undefined} layerStyle="cardTint">
       <Text textStyle="caption">{label}</Text>
-      <Text fontSize={{ base: '22px', md: '32px' }} mt={1} textStyle="title">
+      <Text fontSize={{ base: '20px', md: '32px' }} mt={1} textStyle="headingTight">
         <Text as="span" textStyle="numeric">
           {value}
         </Text>

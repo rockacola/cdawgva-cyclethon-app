@@ -107,7 +107,7 @@ export function DayPageContent({ content, day }: Props) {
               <SimpleGrid columns={2} gap={4} mt={7}>
                 <Box layerStyle="cardTint">
                   <Text textStyle="caption">{t('dayRaised')}</Text>
-                  <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                  <Text fontSize={{ base: '20px', md: '32px' }} mt={1} textStyle="headingTight">
                     <Text as="span" textStyle="numeric">
                       {currencyPrefix}
                       {content.amountRaised.toLocaleString()}
@@ -117,7 +117,7 @@ export function DayPageContent({ content, day }: Props) {
                 {content.totalAmountRaised !== undefined && (
                   <Box layerStyle="cardTint">
                     <Text textStyle="caption">{t('totalRaised')}</Text>
-                    <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                    <Text fontSize={{ base: '20px', md: '32px' }} mt={1} textStyle="headingTight">
                       <Text as="span" textStyle="numeric">
                         {currencyPrefix}
                         {content.totalAmountRaised.toLocaleString()}

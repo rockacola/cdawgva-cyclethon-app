@@ -86,7 +86,12 @@ export function TopDonors() {
             <SimpleGrid columns={{ base: 2, md: 4 }} gap={4}>
               <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('topDonorTotal')}</Text>
-                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                <Text
+                  fontSize={{ base: '18px', md: '32px' }}
+                  mt={1}
+                  textStyle="headingTight"
+                  whiteSpace="nowrap"
+                >
                   {topDonorAmount.whole}
                   <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {topDonorAmount.cents}
@@ -102,7 +107,12 @@ export function TopDonors() {
 
               <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('biggestSingleGift')}</Text>
-                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                <Text
+                  fontSize={{ base: '18px', md: '32px' }}
+                  mt={1}
+                  textStyle="headingTight"
+                  whiteSpace="nowrap"
+                >
                   {topTxAmount.whole}
                   <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {topTxAmount.cents}
@@ -115,7 +125,12 @@ export function TopDonors() {
 
               <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('medianGift')}</Text>
-                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                <Text
+                  fontSize={{ base: '18px', md: '32px' }}
+                  mt={1}
+                  textStyle="headingTight"
+                  whiteSpace="nowrap"
+                >
                   {medianAmount.whole}
                   <Text as="span" color="fg.subtle" fontSize="sm" textStyle="numeric">
                     {medianAmount.cents}
@@ -125,7 +140,12 @@ export function TopDonors() {
 
               <Box layerStyle="cardTint">
                 <Text textStyle="caption">{t('under25Gifts')}</Text>
-                <Text fontSize={{ base: '20px', md: '26px' }} mt={1} textStyle="title">
+                <Text
+                  fontSize={{ base: '18px', md: '32px' }}
+                  mt={1}
+                  textStyle="headingTight"
+                  whiteSpace="nowrap"
+                >
                   {stats.under25Pct}
                   <Text as="span" color="fg.subtle" fontSize="lg" textStyle="numeric">
                     %
@@ -143,7 +163,7 @@ export function TopDonors() {
         <Grid
           gap={{ base: 10, md: 16 }}
           py={{ base: 8, md: 10 }}
-          templateColumns={{ base: '1fr', md: '1fr 1fr' }}
+          templateColumns={{ base: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }}
         >
           <Box>
             <Text mb={5} textStyle="label">
